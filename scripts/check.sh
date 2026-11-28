@@ -32,6 +32,7 @@ python3 scripts/check_paperV_counts.py
 lake env lean Q1Paper/PaperV/ThinCounterexample.lean > "${TMPDIR:-/tmp}/paperV_thin.log"
 lake env lean Q1Paper/PaperV/DiagonalComponents.lean > "${TMPDIR:-/tmp}/paperV_diag.log"
 lake env lean Q1Paper/PaperV/RhoCounterexample.lean > "${TMPDIR:-/tmp}/paperV_rho.log"
+lake env lean Q1Paper/PaperV/QuotientRank.lean > "${TMPDIR:-/tmp}/paperV_quotient.log"
 
 # 3. the generated indexes must match the sources
 python3 scripts/generate_paperI_claims.py --check

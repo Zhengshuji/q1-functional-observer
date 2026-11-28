@@ -43,6 +43,7 @@ jobs:
           lake env lean Q1Paper/PaperV/ThinCounterexample.lean
           lake env lean Q1Paper/PaperV/DiagonalComponents.lean
           lake env lean Q1Paper/PaperV/RhoCounterexample.lean
+          lake env lean Q1Paper/PaperV/QuotientRank.lean
       - name: Claim and module indexes (Paper I and Paper II)
         run: |
           lake env lean Q1Paper/PaperI/S00_Interface/ClaimsCheck.lean
