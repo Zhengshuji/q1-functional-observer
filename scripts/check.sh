@@ -34,6 +34,7 @@ lake env lean Q1Paper/PaperV/DiagonalComponents.lean > "${TMPDIR:-/tmp}/paperV_d
 lake env lean Q1Paper/PaperV/RhoCounterexample.lean > "${TMPDIR:-/tmp}/paperV_rho.log"
 lake env lean Q1Paper/PaperV/QuotientRank.lean > "${TMPDIR:-/tmp}/paperV_quotient.log"
 lake env lean Q1Paper/PaperV/MvDetDegree.lean > "${TMPDIR:-/tmp}/paperV_mvdet.log"
+lake env lean Q1Paper/PaperV/IncidenceFiberDim.lean > "${TMPDIR:-/tmp}/paperV_ifd.log"
 
 # 3. the generated indexes must match the sources
 python3 scripts/generate_paperI_claims.py --check
