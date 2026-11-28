@@ -40,10 +40,10 @@ compatibility is a genuine constraint.
 | Lemma 5 (specialisation) | `natDegree_map_eval_of_leadingCoeff_const`, `map_dvd_of_dvd` | `Q1Paper/PaperV/Specialize.lean` |
 | Corollary 10 (shape) | `specialized_common_factor` | `Q1Paper/PaperV/Specialize.lean` |
 
-The axiom audit is `Q1Paper/PaperV/Audit.lean` (71 declarations checked, all on
+The axiom audit is `Q1Paper/PaperV/Audit.lean` (78 declarations checked, all on
 `propext`, `Classical.choice`, `Quot.sound`); `scripts/check.sh` runs it.  The claims
 table is `Q1Paper/PaperV/Claims.lean` and its machine check is
-`Q1Paper/PaperV/ClaimsCheck.lean` (the same 71 declarations).  The 71 is the number of
+`Q1Paper/PaperV/ClaimsCheck.lean` (the same 78 declarations).  The 78 is the number of
 *audited declarations*, not the number of paper items: `Claims.lean` marks how many items are
 complete, which is a strictly smaller set.
 
@@ -89,7 +89,7 @@ CI.
 4. §V (examples) —run `python verification/fibre.py`.
 
 
-## Coverage at a glance (71 kernel-checked declarations)
+## Coverage at a glance (78 kernel-checked declarations)
 
 | Paper item | Lean declarations | Module |
 |---|---|---|
@@ -104,6 +104,7 @@ CI.
 | rank vs nonzero minor (both directions) | `exists_submatrix_det_ne_zero_of_le_rank`, `le_rank_of_det_submatrix_ne_zero` | `RankMinor.lean` |
 | Thm 8 counting step (nonzero polynomial has ≤ deg roots in a grid) | `card_roots_le_natDegree`, `exists_ne_root_of_card` | `RootBound.lean` |
 | Thm 8/19 counting core (Schwartz–Zippel + two-grid union bound) | `schwartz_zippel_zero_count`, `card_badPairs_le`, `two_grid_bad_bound`, `two_grid_good_bound`, `two_grid_failure_bound_of_schwartz_zippel` | `Probability.lean` |
+| Thm 8/19 resultant-degree kernel (`deg_t Res ≤ 2d'²`, coprimality ⇒ nonzero, Bézout form) | `resultant_natDegree_le`, `resultant_ne_zero_of_isCoprime`, `exists_bezout_C_resultant` | `ResultantBound.lean` |
 | spectral form: non-eigenvalues do not drop the rank | `rank_mul_of_det_ne_zero`, `rank_smul_sub_mul_of_det_ne_zero`, `exists_minor_ne_zero_of_det_ne_zero` | `SpectralRank.lean` |
 | Thm 13 covering step (finite union of proper zero sets is proper) | `eq_zero_of_forall_eval_eq_zero`, `exists_forall_eval_ne_zero`, `exists_eq_zero_of_forall_exists_eval_eq_zero` | `UnionZeros.lean` |
 | Bezout / unit ideal (gcd = 1 ⇒ ∑ Aᵢfᵢ = 1) | `exists_combination_eq_one_of_gcd_eq_one`, `ideal_span_eq_top_of_gcd_eq_one`, `exists_combination_eq_one` | `UnitIdeal.lean` |

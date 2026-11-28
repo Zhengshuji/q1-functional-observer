@@ -10,7 +10,7 @@ name below resolves, so a rename breaks the build instead of silently invalidati
 The three tiers, used for every item below and mirrored in `docs/PAPER_V_GUIDE.md`:
 
 * **complete** — the paper's statement of the item is formalised as stated (modulo the paper's
-  standing hypotheses), 71 declarations in total, audited in `Audit.lean`;
+  standing hypotheses), 78 declarations in total, audited in `Audit.lean`;
 * **partial** — the mathematical core of the item is formalised but the full statement is not
   (typically because assembling it needs multivariate gcds, Grassmannians, or probability);
 * **paper only** — not formalised, with the reason.
@@ -113,6 +113,12 @@ Theorem 15 (infeasibility, a logical consequence of the closedness statement).
 -/
 
 /-! ## §V  Algorithms
+
+* **Complete — Theorem 8/19 resultant-degree kernel** (`ResultantBound.lean`): for
+  `f g : ℂ[t][λ]` with `λ`-degree and coefficient `t`-degree at most `d'`,
+  `deg_t Res_λ(f,g) ≤ 2 d'²`; coprimality implies the resultant is nonzero; and the Bézout /
+  adjugate form `u f + v g = C (Res_λ(f,g))`.  Not formalised here: the pencil/fibre instantiation
+  and the geometric step from a bad fibre to a non-unit gcd.
 
 * **Partial — the probabilistic counting core of Theorem 8 / Theorem 19** (`Probability.lean`):
   Schwartz–Zippel for a constant grid in `ℂ` (`schwartz_zippel_zero_count`, a wrapper around

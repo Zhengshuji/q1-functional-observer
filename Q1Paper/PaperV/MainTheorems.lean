@@ -22,6 +22,7 @@ import Q1Paper.PaperV.Gauss
 import Q1Paper.PaperV.CriterionNecessity
 import Q1Paper.PaperV.Enumeration
 import Q1Paper.PaperV.Probability
+import Q1Paper.PaperV.ResultantBound
 
 /-!
 Q1Paper/PaperV/MainTheorems.lean

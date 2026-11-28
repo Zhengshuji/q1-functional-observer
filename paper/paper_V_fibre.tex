@@ -932,11 +932,13 @@ Theorem~\ref{thm:criterion}; the root step and the Gauss step of its necessity d
 matrix-form necessity as a single declaration (\texttt{rank\_lt\_of\_gcd\_pos}); the covering step
 in the proof of Theorem~\ref{thm:factor}; the counting step behind Theorem~\ref{thm:rp}; the
 counting core of the two-grid bound (Schwartz--Zippel and the union bound, \texttt{Probability.lean});
-and the enumeration skeleton of Theorem~\ref{thm:t1}. The axiom audit covers 71 declarations. What is
+the resultant-degree kernel ($\deg_t\operatorname{Res}_\lambda\le 2d'^2$, coprimality implies
+nonvanishing, and the Bézout form, \texttt{ResultantBound.lean});
+and the enumeration skeleton of Theorem~\ref{thm:t1}. The axiom audit covers 78 declarations. What is
 \emph{not} formalised is stated there too, item by item. The incidence-dimension count behind
 Theorem~\ref{thm:factor}, the stratum-wise closedness of Corollary~\ref{cor:closed} and
-Theorem~\ref{thm:closed}, and the resultant construction and bidegree bounds behind
-Theorem~\ref{thm:rp} are paper proofs and are not formalised. The examples of Section~\ref{sec:examples} are certified by exact
+Theorem~\ref{thm:closed}, and the instantiation of the resultant to the pencil together with its
+$c$-degree bound behind Theorem~\ref{thm:rp} are paper proofs and are not formalised. The examples of Section~\ref{sec:examples} are certified by exact
 rational scripts: the fibre's membership system is solved completely, the minors are computed
 symbolically over $\mathbb Q$ and the gcd is taken in $\mathbb Q[\lambda]$, all on the compressed data
 $(H,Z'',T)$. The realisation of the first example as an original $(A,C,L_0,L)$, and the check of

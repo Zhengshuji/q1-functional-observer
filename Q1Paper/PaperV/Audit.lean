@@ -8,8 +8,8 @@ The axiom footprint of every declaration of Paper V's Lean development.
 Hand-written (the Paper V tree is small; `scripts/generate_audit.py` generates the
 Paper II counterpart).  Every audited declaration must depend only on `propext`,
 `Classical.choice` and `Quot.sound`; `scripts/check_paperI_axioms.py` enforces this on
-the output of `lake env lean Q1Paper/PaperV/Audit.lean`.  The 71 lines here are
-exactly the 71 `#check`s of `ClaimsCheck.lean`.
+the output of `lake env lean Q1Paper/PaperV/Audit.lean`.  The 78 lines here are
+exactly the 78 `#check`s of `ClaimsCheck.lean`.
 -/
 
 -- Fibre.lean
@@ -120,6 +120,15 @@ exactly the 71 `#check`s of `ClaimsCheck.lean`.
 #print axioms Q1Paper.PaperV.one_sub_le_div_of_add_eq
 #print axioms Q1Paper.PaperV.two_grid_good_bound
 #print axioms Q1Paper.PaperV.two_grid_failure_bound_of_schwartz_zippel
+
+-- ResultantBound.lean (Theorem 8/19 resultant-degree kernel)
+#print axioms Q1Paper.PaperV.natDegree_det_le
+#print axioms Q1Paper.PaperV.sylvester_entry_natDegree_le
+#print axioms Q1Paper.PaperV.resultant_natDegree_le
+#print axioms Q1Paper.PaperV.resultant_natDegree_le_sq
+#print axioms Q1Paper.PaperV.resultant_ne_zero_of_isCoprime
+#print axioms Q1Paper.PaperV.not_isCoprime_of_resultant_eq_zero
+#print axioms Q1Paper.PaperV.exists_bezout_C_resultant
 
 -- Enumeration.lean (Theorem 22, enumerative skeleton)
 #print axioms Q1Paper.PaperV.exists_iff_exists_mem_finset
