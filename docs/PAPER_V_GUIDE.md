@@ -61,8 +61,9 @@ complete, which is a strictly smaller set.
   false (Example 27, §VI(E)).
 * **Theorem 7** — the rational witness with its height.
 * **Theorem 8 / Theorem 19's counting core** — the counting core is Lean (`Probability.lean`:
-  Schwartz–Zippel, the two-grid union bound, and their composition).  Still paper-side: the
-  resultant `D_c`, its bidegree bounds, the height bound, and the one-sidedness step.
+  Schwartz–Zippel, the two-grid union bound, and their composition).  The resultant's `t`-degree
+  bound, coprimality nonvanishing and Bézout form are Lean (`ResultantBound.lean`); still paper-side:
+  the instantiation to `D_c`, the `c`-degree bound, the height bound, and the one-sidedness step.
 * **Theorem 19 (regime) and Theorem 22 (enumeration)** — one-sided acceptance inside the generic
   stratum, and the combinatorial enumeration.  Theorem 22's *logical* skeleton is Lean
   (`Enumeration.lean`); what is paper-side is the construction of the finite list.
@@ -127,8 +128,8 @@ specialisation/root step (`Necessity.lean`) and the Gauss step (`Gauss.lean`, vi
 properties plus one minor with nonzero constant leading coefficient.
 
 **Paper only, with the reason stated in `Claims.lean`:** Theorem 7 (rational witness and its
-height), Theorem 8 (two-grid probability bound: its counting core is Lean, the resultant and
-bidegree bounds are paper), Theorem 13 (incidence dimension), Corollary 12 /
+height), Theorem 8 (two-grid probability bound: its counting core and the resultant `t`-degree
+bound are Lean, the `D_c` instantiation/`c`-degree bound and height are paper), Theorem 13 (incidence dimension), Corollary 12 /
 Theorem 14 (closedness — proved stratum by stratum; the global statement is false, Example 27 and
 §VI(E)), Theorem 15
 (infeasibility), Theorem 19 (regime — its counting core is Lean, the stratum assembly is paper),
