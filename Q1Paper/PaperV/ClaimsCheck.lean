@@ -4,8 +4,8 @@ import Q1Paper.PaperV.MainTheorems
 Q1Paper/PaperV/ClaimsCheck.lean
 
 Machine-checked index: one `#check` per formalised item of `Claims.lean`.  A rename
-breaks this build instead of silently invalidating the claims table.  The 78
-declarations here are exactly the 78 `#print axioms` lines of `Audit.lean`.
+breaks this build instead of silently invalidating the claims table.  The 79
+declarations here are exactly the 79 `#print axioms` lines of `Audit.lean`.
 -/
 
 -- §II  The fibre (Theorem 2)
@@ -125,6 +125,9 @@ declarations here are exactly the 78 `#print axioms` lines of `Audit.lean`.
 #check @Q1Paper.PaperV.resultant_ne_zero_of_isCoprime
 #check @Q1Paper.PaperV.not_isCoprime_of_resultant_eq_zero
 #check @Q1Paper.PaperV.exists_bezout_C_resultant
+
+-- ResultantSoundness.lean (Theorem 8/19 soundness kernel)
+#check @Q1Paper.PaperV.resultant_eq_zero_of_forall_common_root
 
 -- Enumeration.lean (Theorem 22, enumerative skeleton)
 #check @Q1Paper.PaperV.exists_iff_exists_mem_finset
