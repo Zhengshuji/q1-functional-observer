@@ -131,6 +131,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/AlgebraicDependence.lean` | 1 | 0 | — | nonzero polynomial relation over `K`. |
 | `Q1Paper/PaperV/Audit.lean` | 0 | 0 | — | The axiom footprint of every declaration of Paper V's Lean development. |
 | `Q1Paper/PaperV/ChartIndex.lean` | 4 | 0 | — | * `Fin q × Fin (a-1)` for the free entries of `Y` (one pivot column per row is solved). |
+| `Q1Paper/PaperV/ChartMap.lean` | 7 | 0 | — | `ParamFrac ℂ (paramCount q a d')`; the pivot column of `Y` is solved by `chartParam`. |
 | `Q1Paper/PaperV/ChartParam.lean` | 11 | 0 | — | The row-level linear-algebra kernel of the incidence chart in Theorem 13. |
 | `Q1Paper/PaperV/ChartRational.lean` | 4 | 0 | — | `j0.succAbove (vIndexOf ... j) = j` after the canonical cast. |
 | `Q1Paper/PaperV/Claims.lean` | 0 | 0 | — | unfolding `Q1Paper.PaperV.mem_fibre`. |
