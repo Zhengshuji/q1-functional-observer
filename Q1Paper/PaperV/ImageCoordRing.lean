@@ -7,13 +7,14 @@ The image coordinate ring of a rational parameterisation, as used in the dimensi
 Theorem 13 route:
 
 * `imageCoordRing K y = Algebra.adjoin K (Set.range y)`;
-* its trdeg is at most that of the ambient algebra.
-
-The surjectivity of `K[Y] → imageCoordRing` is the next step; it is not asserted here (the
-subtype/`aeval` coercion API still needs a small `AlgHom.codRestrict` wrapper).
+* `imageCoordEval : K[Y] →ₐ[K] imageCoordRing K y`, the codRestrict of `aeval y`;
+* `imageCoordEval_surjective`;
+* `trdeg_imageCoordRing_le`.
 
 No `sorry`, no custom axiom.
 -/
+
+open MvPolynomial
 
 namespace Q1Paper.PaperV
 
@@ -21,6 +22,28 @@ namespace Q1Paper.PaperV
 noncomputable def imageCoordRing (K L : Type*) [CommRing K] [CommRing L] [Algebra K L]
     {ι : Type*} (y : ι → L) : Subalgebra K L :=
   Algebra.adjoin K (Set.range y)
+
+/-- `aeval y` with codomain restricted to the image coordinate ring. -/
+noncomputable def imageCoordEval (K L : Type*) [CommRing K] [CommRing L] [Algebra K L]
+    {ι : Type*} (y : ι → L) :
+    MvPolynomial ι K →ₐ[K] imageCoordRing K L y :=
+  (MvPolynomial.aeval y).codRestrict (imageCoordRing K L y) (fun p => by
+    rw [imageCoordRing, Algebra.adjoin_range_eq_range_aeval K (f := y)]
+    exact ⟨p, rfl⟩)
+
+/-- The image coordinate evaluation is surjective. -/
+theorem imageCoordEval_surjective (K L : Type*) [CommRing K] [CommRing L] [Algebra K L]
+    {ι : Type*} (y : ι → L) : Function.Surjective (imageCoordEval K L y) := by
+  classical
+  intro z
+  have hz : z.val ∈ (MvPolynomial.aeval y : MvPolynomial ι K →ₐ[K] L).range := by
+    rw [← Algebra.adjoin_range_eq_range_aeval K (f := y)]
+    exact z.property
+  obtain ⟨p, hp⟩ := hz
+  refine ⟨p, ?_⟩
+  apply Subtype.ext
+  change (MvPolynomial.aeval y : MvPolynomial ι K →ₐ[K] L) p = z.val
+  exact hp
 
 /-- The trdeg of the image coordinate ring is at most that of the ambient algebra. -/
 theorem trdeg_imageCoordRing_le (K L : Type*) [Field K] [CommRing L] [Algebra K L]
@@ -31,4 +54,5 @@ theorem trdeg_imageCoordRing_le (K L : Type*) [Field K] [CommRing L] [Algebra K 
 
 end Q1Paper.PaperV
 
+#print axioms Q1Paper.PaperV.imageCoordEval_surjective
 #print axioms Q1Paper.PaperV.trdeg_imageCoordRing_le

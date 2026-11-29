@@ -39,6 +39,7 @@ lake env lean Q1Paper/PaperV/AlgebraicDependence.lean > "${TMPDIR:-/tmp}/paperV_
 lake env lean Q1Paper/PaperV/ParamField.lean > "${TMPDIR:-/tmp}/paperV_paramfield.log"
 lake env lean Q1Paper/PaperV/ChartParam.lean > "${TMPDIR:-/tmp}/paperV_chartparam.log"
 lake env lean Q1Paper/PaperV/ImageCoordRing.lean > "${TMPDIR:-/tmp}/paperV_icr.log"
+lake env lean Q1Paper/PaperV/Dependence.lean > "${TMPDIR:-/tmp}/paperV_dependence.log"
 
 # 3. the generated indexes must match the sources
 python3 scripts/generate_paperI_claims.py --check

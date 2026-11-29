@@ -138,6 +138,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/Criterion.lean` | 2 | 0 | — | §III, Theorem 4 in Lean form (sufficiency direction). |
 | `Q1Paper/PaperV/CriterionNecessity.lean` | 2 | 0 | — | §III, Theorem 4's necessity direction in matrix form. |
 | `Q1Paper/PaperV/CriticalSet.lean` | 2 | 0 | — | §IV, the finiteness of the critical set `A` in the proof of Theorem 13. |
+| `Q1Paper/PaperV/Dependence.lean` | 3 | 0 | — | since `q > d'` and `a ≤ d'`, `N < qa`, so the `qa` image coordinates are algebraically dependent. |
 | `Q1Paper/PaperV/DiagonalComponents.lean` | 25 | 0 | — | Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case). |
 | `Q1Paper/PaperV/Enumeration.lean` | 2 | 0 | — | §V, the logical skeleton of Theorem 22's enumeration. |
 | `Q1Paper/PaperV/FamilyGcd.lean` | 3 | 0 | — | §III, the finite-family form of the criterion's algebraic core. |
@@ -145,7 +146,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/FibreDim.lean` | 5 | 0 | — | subspace `S` has dimension `q * dim S`**. |
 | `Q1Paper/PaperV/Gauss.lean` | 4 | 0 | — | §III, the Gauss step of Theorem 4's necessity direction. |
 | `Q1Paper/PaperV/GcdRoot.lean` | 5 | 0 | — | §III, the algebraic core of the criterion: **no common root ⟺ the gcd is a unit**. |
-| `Q1Paper/PaperV/ImageCoordRing.lean` | 2 | 0 | — | * its trdeg is at most that of the ambient algebra. |
+| `Q1Paper/PaperV/ImageCoordRing.lean` | 4 | 0 | — | * `trdeg_imageCoordRing_le`. |
 | `Q1Paper/PaperV/IncidenceFiberDim.lean` | 3 | 0 | — | combination `Y * w` vanishes has dimension `q * (a - 1)`. |
 | `Q1Paper/PaperV/Invariant.lean` | 3 | 0 | — | `U` into `U`**, i.e. `U` is `Z''`-invariant. |
 | `Q1Paper/PaperV/KerRank.lean` | 2 | 0 | — | §IV, Proposition 17 — the linear-algebra kernel of **column dependence**. |
