@@ -55,7 +55,10 @@ complete, which is a strictly smaller set.
   (`Necessity.lean`) and the Gauss step (`Gauss.lean`) are all formalised.  The paper's matrix
   instance is assembled from `minor` and `coeff_det_smul_sub_X` rather than a single bundled
   declaration.
-* **Theorem 13 (fixed spectral factor)** — an incidence-variety dimension count.
+* **Theorem 13 (fixed spectral factor)** — an incidence-variety dimension count.  The
+  specialization/divisibility step is now documented by clearing denominators of the quotients
+  `h_j = f_j/g` (a finite product `E_0`); the dense open set is `D E_0 ≠ 0`.  Still paper-side,
+  not Lean.
 * **Corollary 12 / Theorem 14 (closedness of the bad set)** — quantifier elimination over the
   coefficient space of the coefficient test; stratum by stratum only, and the global statement is
   false (Example 27, §VI(E)).
