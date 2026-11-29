@@ -72,6 +72,10 @@ def main() -> int:
 
     for path in DOC_FILES:
         if not path.exists():
+            # LEAN_MAP.md is maintainer tooling and is deliberately .gitignore'd; it is
+            # checked when present locally, but its absence in the public artifact is fine.
+            if path.name == "LEAN_MAP.md":
+                continue
             problems.append(f"missing file: {path.relative_to(ROOT)}")
             continue
         text = path.read_text(encoding="utf-8")
