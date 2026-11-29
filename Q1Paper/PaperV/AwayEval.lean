@@ -1,4 +1,5 @@
 import Mathlib
+import Q1Paper.PaperV.ParamField
 
 /-!
 Q1Paper/PaperV/AwayEval.lean
@@ -25,7 +26,26 @@ theorem awayLift_eq {R : Type*} [CommRing R] (s : R) (φ : R →+* ℂ) (h : φ 
     (x : R) : awayLift s φ h (algebraMap R (Localization.Away s) x) = φ x :=
   IsLocalization.lift_eq (M := Submonoid.powers s) (S := Localization.Away s) (g := φ) _ x
 
+/-- The canonical map from `Away s` to the full fraction field. -/
+noncomputable def awayToFrac {N : ℕ} (s : Param ℂ N) (hs : s ≠ 0) :
+    Localization.Away s →+* ParamFrac ℂ N :=
+  IsLocalization.lift (M := Submonoid.powers s) (S := Localization.Away s)
+    (g := algebraMap (Param ℂ N) (ParamFrac ℂ N)) (by
+      rintro ⟨_, ⟨n, rfl⟩⟩
+      rw [map_pow]
+      exact isUnit_iff_ne_zero.mpr (pow_ne_zero n (by
+        intro h
+        exact hs (IsFractionRing.injective (Param ℂ N) (ParamFrac ℂ N) (by simpa using h)))))
+
+/-- `awayToFrac` agrees with the base map. -/
+theorem awayToFrac_eq {N : ℕ} (s : Param ℂ N) (hs : s ≠ 0) (x : Param ℂ N) :
+    awayToFrac s hs (algebraMap (Param ℂ N) (Localization.Away s) x) =
+      algebraMap (Param ℂ N) (ParamFrac ℂ N) x :=
+  IsLocalization.lift_eq (M := Submonoid.powers s) (S := Localization.Away s)
+    (g := algebraMap (Param ℂ N) (ParamFrac ℂ N)) _ x
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.awayLift
 #print axioms Q1Paper.PaperV.awayLift_eq
+#print axioms Q1Paper.PaperV.awayToFrac_eq
