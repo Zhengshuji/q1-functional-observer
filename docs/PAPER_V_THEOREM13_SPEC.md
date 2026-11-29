@@ -54,6 +54,7 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `scaleV`/`incidence_scale_iff` | projective scaling normalises `v_{j0}=1` and preserves incidence | done (`ChartScale.lean`) |
 | `flattenY`/`unflattenY` | flatten a `q × a` chart matrix to `Fin (q*a)` | done (`ChartFlatten.lean`) |
 | `aeval_comp_of_algHom` | specialize a polynomial identity along an algebra homomorphism | done (`Specialization.lean`) |
+| `awayLift` | evaluate `Localization.Away s` at a point with `s ≠ 0` | done (`AwayEval.lean`) |
 | `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | done (`ChartPoint.chartMap_surjective`) |
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | done in existential form (`ChartCover.cover_raw`, `cover_indexed`) |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
@@ -64,6 +65,13 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | finite monic factors / irreducibility | fixed spectral factor | **missing** (paper proof only) |
 
 ## Intended Lean route
+
+> **Architectural correction (2026-11-29, via ChatGPT).**  For `N > 0` there is no nonzero
+> `ℂ`-algebra homomorphism `ParamFrac ℂ N →ₐ[ℂ] ℂ`: a field homomorphism is injective, but the
+> chart variables can be specialised to algebraically dependent complex numbers.  The full
+> fraction field is therefore only the *generic* layer; pointwise specialisation must use
+> `Localization.Away hw` (see `AwayEval.lean`).  A `Localization.Away` refactor of the chart
+> field is required before the "vanishing on `Z`" step can be completed.
 
 1. Define the chart map `y : Fin (qa) → ParamFrac ℂ N` using `chartVar` and `chartParam`.
 2. Prove `chartMap_spec` (incidence) and `chartMap_surjective` (two-way).
