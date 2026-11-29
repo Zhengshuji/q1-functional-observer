@@ -51,6 +51,35 @@ noncomputable def chartParam {K : Type*} [Field K] {q a : ℕ} (l : Fin a)
     (yfree : Fin q → Fin a → K) : Fin q → Fin a → K :=
   fun i => pivotSolve l w (c i) hw (yfree i)
 
+/-- **Uniqueness of the pivot solution.**  Two rows with the same sum `c` and the same free
+coordinates agree everywhere. -/
+theorem pivotSolve_eq_of_sum_eq {K : Type*} [Field K] {a : ℕ} (l : Fin a)
+    (w : Fin a → K) (c : K) (hw : w l ≠ 0) {Y Z : Fin a → K}
+    (hY : (∑ r, Y r * w r) = c) (hZ : (∑ r, Z r * w r) = c)
+    (hfree : ∀ r, r ≠ l → Y r = Z r) : Y = Z := by
+  classical
+  funext r
+  by_cases hr : r = l
+  · rw [hr]
+    have hsingle : (∑ x, (Y x - Z x) * w x) = (Y l - Z l) * w l := by
+      apply Finset.sum_eq_single l
+      · intro x _ hxl
+        rw [hfree x hxl, sub_self, zero_mul]
+      · intro hnot
+        exact absurd (Finset.mem_univ l) hnot
+    have hzero : (∑ x, (Y x - Z x) * w x) = 0 := by
+      have hsub : (∑ x, (Y x - Z x) * w x) =
+          (∑ x, Y x * w x) - ∑ x, Z x * w x := by
+        rw [← Finset.sum_sub_distrib]
+        apply Finset.sum_congr rfl
+        intro x _
+        ring
+      rw [hsub, hY, hZ, sub_self]
+    rw [hsingle] at hzero
+    have : Y l - Z l = 0 := (mul_eq_zero.mp hzero).resolve_right hw
+    exact sub_eq_zero.mp this
+  · exact hfree r hr
+
 /-- **Surjectivity of the pivot chart.**  If a row `Y` satisfies `∑ r, Y r * w r = c` and
 `w l ≠ 0`, then it is recovered from its free coordinates by `pivotSolve`. -/
 theorem pivotSolve_surjective {K : Type*} [Field K] {a : ℕ} (l : Fin a)
@@ -130,6 +159,7 @@ end MatrixIdentity
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.pivotSolve_spec
+#print axioms Q1Paper.PaperV.pivotSolve_eq_of_sum_eq
 #print axioms Q1Paper.PaperV.pivotSolve_surjective
 #print axioms Q1Paper.PaperV.chartParam_spec
 #print axioms Q1Paper.PaperV.chartParam_surjective
