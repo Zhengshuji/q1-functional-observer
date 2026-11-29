@@ -99,7 +99,7 @@ be cited as part of the 79 audited declarations.
 | `ChartElimination.lean` | per-chart `F_c` and the nonzero total product |
 | `Specialization.lean` | specialization of polynomial identities along algebra homomorphisms |
 | `AwayEval.lean` | evaluation of `Localization.Away s` when `s ≠ 0` |
-| `AwayChart.lean` | first `Away hw` chart parameters (`α`, normalised `v`) |
+| `AwayChart.lean` | `Away hw` chart parameters, `awayChartY`, and its incidence |
 | `PivotUnit.lean` | pivot solve over a commutative ring with a unit pivot |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by

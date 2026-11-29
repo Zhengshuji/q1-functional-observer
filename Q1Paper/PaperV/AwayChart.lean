@@ -2,6 +2,8 @@ import Mathlib
 import Q1Paper.PaperV.AwayEval
 import Q1Paper.PaperV.ChartIndex
 import Q1Paper.PaperV.ChartRational
+import Q1Paper.PaperV.PivotUnit
+import Q1Paper.PaperV.ChartEmbed
 
 /-!
 Q1Paper/PaperV/AwayChart.lean
@@ -15,6 +17,8 @@ No `sorry`, no custom axiom.
 -/
 
 namespace Q1Paper.PaperV
+
+open scoped BigOperators
 
 /-- The `Away` chart field. -/
 abbrev AwayField (q a d' : ℕ) (s : Param ℂ (paramCount q a d')) : Type :=
@@ -57,7 +61,46 @@ theorem awayLift_awayV {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
   · simp [awayV, hj]
   · simp only [awayV, dif_neg hj, awayLift_eq]
 
+/-- `M v` in the `Away` chart field. -/
+noncomputable def awayChartW {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (M : Fin a → Fin d' → ℂ) (j0 : Fin d') :
+    Fin a → AwayField q a d' s :=
+  fun r => ∑ j, algebraMap ℂ (AwayField q a d' s) (M r j) * awayV ha1 ha s j0 j
+
+/-- `(αX - B₀) v` in the `Away` chart field. -/
+noncomputable def awayChartC {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (X B0 : Fin q → Fin d' → ℂ) (j0 : Fin d') :
+    Fin q → AwayField q a d' s :=
+  fun i => ∑ j,
+    (awayAlpha ha1 ha s * algebraMap ℂ (AwayField q a d' s) (X i j) -
+      algebraMap ℂ (AwayField q a d' s) (B0 i j)) * awayV ha1 ha s j0 j
+
+/-- The solved `Y` in the `Away` chart, with a unit pivot. -/
+noncomputable def awayChartY {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (X B0 : Fin q → Fin d' → ℂ)
+    (M : Fin a → Fin d' → ℂ) (j0 : Fin d') (l : Fin a)
+    (hw : IsUnit (awayChartW ha1 ha s M j0 l))
+    (yfree : Fin q → Fin (a - 1) → AwayField q a d' s) :
+    Fin q → Fin a → AwayField q a d' s :=
+  fun i => pivotSolveUnit l (awayChartW ha1 ha s M j0)
+    (awayChartC ha1 ha s X B0 j0 i) hw
+    (fun r => if hr : r = l then 0 else yfree i (vIndexOf l ha1 r hr))
+
+/-- The `Away` chart rows satisfy the incidence equation. -/
+theorem awayChartY_spec {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (X B0 : Fin q → Fin d' → ℂ)
+    (M : Fin a → Fin d' → ℂ) (j0 : Fin d') (l : Fin a)
+    (hw : IsUnit (awayChartW ha1 ha s M j0 l))
+    (yfree : Fin q → Fin (a - 1) → AwayField q a d' s) :
+    ∀ i, (∑ r, awayChartY ha1 ha s X B0 M j0 l hw yfree i r *
+      awayChartW ha1 ha s M j0 r) = awayChartC ha1 ha s X B0 j0 i := by
+  intro i
+  exact pivotSolveUnit_spec l (awayChartW ha1 ha s M j0)
+    (awayChartC ha1 ha s X B0 j0 i) hw
+    (fun r => if hr : r = l then 0 else yfree i (vIndexOf l ha1 r hr))
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.awayLift_awayAlpha
 #print axioms Q1Paper.PaperV.awayLift_awayV
+#print axioms Q1Paper.PaperV.awayChartY_spec
