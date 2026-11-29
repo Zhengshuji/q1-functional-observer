@@ -114,6 +114,27 @@ theorem awayToFrac_awayV {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
   · simp [awayV, chartV, hj]
   · simp [awayV, chartV, hj, awayToFrac_eq]
 
+/-- `awayChartW` maps to `chartW` in the fraction field. -/
+theorem awayToFrac_awayChartW {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (hs : s ≠ 0)
+    (M : Fin a → Fin d' → ℂ) (j0 : Fin d') (r : Fin a) :
+    awayToFrac s hs (awayChartW ha1 ha s M j0 r) =
+      chartW (fun r j => algebraMap ℂ (ParamFrac ℂ (paramCount q a d')) (M r j))
+        (chartV ha1 ha j0) r := by
+  simp [awayChartW, chartW, awayToFrac_awayV, map_sum, map_mul]
+
+/-- `awayChartC` maps to `chartC` in the fraction field. -/
+theorem awayToFrac_awayChartC {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (hs : s ≠ 0)
+    (X B0 : Fin q → Fin d' → ℂ) (j0 : Fin d') (i : Fin q) :
+    awayToFrac s hs (awayChartC ha1 ha s X B0 j0 i) =
+      chartC
+        (fun i j => algebraMap ℂ (ParamFrac ℂ (paramCount q a d')) (X i j))
+        (fun i j => algebraMap ℂ (ParamFrac ℂ (paramCount q a d')) (B0 i j))
+        (chartAlpha ha1 ha) (chartV ha1 ha j0) i := by
+  simp [awayChartC, chartC, awayToFrac_awayAlpha, awayToFrac_awayV,
+    map_sum, map_mul, map_sub]
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.awayLift_awayAlpha

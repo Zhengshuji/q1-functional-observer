@@ -44,6 +44,14 @@ theorem awayToFrac_eq {N : ℕ} (s : Param ℂ N) (hs : s ≠ 0) (x : Param ℂ 
   IsLocalization.lift_eq (M := Submonoid.powers s) (S := Localization.Away s)
     (g := algebraMap (Param ℂ N) (ParamFrac ℂ N)) _ x
 
+/-- `awayToFrac` sends complex constants to complex constants. -/
+@[simp] theorem awayToFrac_algebraMap {N : ℕ} (s : Param ℂ N) (hs : s ≠ 0) (c : ℂ) :
+    awayToFrac s hs (algebraMap ℂ (Localization.Away s) c) =
+      algebraMap ℂ (ParamFrac ℂ N) c := by
+  rw [IsScalarTower.algebraMap_apply ℂ (Param ℂ N) (Localization.Away s)]
+  rw [awayToFrac_eq]
+  rw [← IsScalarTower.algebraMap_apply ℂ (Param ℂ N) (ParamFrac ℂ N)]
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.awayLift
