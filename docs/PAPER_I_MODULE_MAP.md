@@ -176,6 +176,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/ResultantSoundness.lean` | 1 | 0 | — | degenerate points in the appendix, and the hypothesis records that deletion. |
 | `Q1Paper/PaperV/RhoCounterexample.lean` | 44 | 0 | — | `bad at some λ  ⟹  ∃ λ ∈ spec(Z), ρ(λ) < d'`. |
 | `Q1Paper/PaperV/RootBound.lean` | 2 | 0 | — | §V, the counting step behind Theorem 8's failure probability. |
+| `Q1Paper/PaperV/Specialization.lean` | 1 | 0 | — | `S` remains true after applying any `R`-algebra homomorphism `φ : S →ₐ[R] T`. |
 | `Q1Paper/PaperV/Specialize.lean` | 3 | 0 | — | §III, Lemma 5 (**specialisation does not drop the λ-degree**). |
 | `Q1Paper/PaperV/SpectralRank.lean` | 3 | 0 | — | The linear-algebra core of the spectral form of the thin-stratum criterion. |
 | `Q1Paper/PaperV/ThinCounterexample.lean` | 10 | 0 | — | touched or imported beyond `Mathlib`. |

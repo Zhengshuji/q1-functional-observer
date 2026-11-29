@@ -63,6 +63,7 @@ jobs:
           lake env lean Q1Paper/PaperV/ChartCover.lean
           lake env lean Q1Paper/PaperV/ChartFlatten.lean
           lake env lean Q1Paper/PaperV/ChartElimination.lean
+          lake env lean Q1Paper/PaperV/Specialization.lean
       - name: Claim and module indexes (Paper I and Paper II)
         run: |
           lake env lean Q1Paper/PaperI/S00_Interface/ClaimsCheck.lean

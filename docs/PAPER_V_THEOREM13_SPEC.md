@@ -53,6 +53,7 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `prod_ne_zero_of_ne_zero` | finite product of nonzero elimination polynomials | done (`EliminationProduct.lean`) |
 | `scaleV`/`incidence_scale_iff` | projective scaling normalises `v_{j0}=1` and preserves incidence | done (`ChartScale.lean`) |
 | `flattenY`/`unflattenY` | flatten a `q × a` chart matrix to `Fin (q*a)` | done (`ChartFlatten.lean`) |
+| `aeval_comp_of_algHom` | specialize a polynomial identity along an algebra homomorphism | done (`Specialization.lean`) |
 | `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | done (`ChartPoint.chartMap_surjective`) |
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | done in existential form (`ChartCover.cover_raw`, `cover_indexed`) |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
