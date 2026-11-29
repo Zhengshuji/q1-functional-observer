@@ -6,7 +6,7 @@
 
 ## 一、概述
 
-给定线性时不变系统 $\dot{x}=Ax+Bu$、$y=Cx$、$z=L_0x$ 与待估计的函数行 $L_0$，阶为 $q$ 的函数观测器是矩阵 $L=[L_0;R]$：$L_0$ 的 $r_0$ 行指定，$R$ 的 $r=q-r_0$ 行自由，并要求式 (1)（代数）与式 (2)（谱）两个秩条件成立。给定阶是否可行已有完整刻画：设计条件取自 [3,5]，逐阶可达性与最小阶处的构造见 [1,2]；判定本身及其复杂度在配套论文 [8] 中解决，本文把它当作接口使用。本文问的是优化问题：可行阶的最小值是多少，最小阶观测器又如何构造？
+给定线性时不变系统 $\dot{x}=Ax+Bu$、$y=Cx$、$z=L_0x$ 与待估计的函数行 $L_0$，阶为 $q$ 的函数观测器是矩阵 $L=[L_0;R]$：$L_0$ 的 $r_0$ 行指定，$R$ 的 $r=q-r_0$ 行自由，并要求式 (1)（代数）与式 (2)（谱）两个秩条件成立。给定阶是否可行已有完整刻画：设计条件取自 [3,5]，逐阶可达性与最小阶处的构造见 [1,2]；判定本身及其复杂度在配套论文 [9] 中解决，本文把它当作接口使用。本文问的是优化问题：可行阶的最小值是多少，最小阶观测器又如何构造？
 
 难处在于 $R$ 是连续参数，可行阶的集合与最小阶都不是显式的。本文的支点是一个观察：自由行只通过压缩行对的行空间 $W$ 进入这两条条件，于是可行设计恰是满足 $W_0\subseteq W\subseteq\mathcal T$ 与 $\dim(W/W_0)\le r$ 的子空间 $W$，最小阶问题变成带约束的维数最小化；配套论文的结构界 $\omega+1\le\dim W\le2\omega$ 又把可行 $W$ 的商维数压到 $2\ell$ 以内，$\ell=\operatorname{rank}(AN)$，搜索因而有限。第二章 2.2 说明本篇与 Paper I 的分工，2.3–2.4 集中列出复用的全局符号与结论；读完 Paper I 的读者扫一眼 2.4 的编号对照说明，即可从第三章读起。主要结论如下。
 
@@ -14,11 +14,11 @@
 
 2. **谱下界**（第 3.2 节）。取 $U_0=\operatorname{row}(L_0N)$、$V_0=\operatorname{row}(L_0AN)$、$s_0=\dim W_0$，当 $W_0\neq0$ 时 $q_{\min}\ge r_0+\max\bigl(0,\operatorname{rank}[U_0;V_0]-s_0+1\bigr)$。文献 [1,2] 的界 $q_0$ 只用到式 (1)，此界只用到式 (2) 在 $\lambda=0$ 处的条件与结构界，两者依赖不同的必要条件、互不支配，取较大者；在附录 A 的实例上前者给 $q_0=3$，后者给出 $4$，故严格更强。
 
-3. **计算与构造**（第 4 节）。给定针对指定阶的判定过程，最小阶可在 $O(\log(\ell+2))$ 次调用中求出（定理 4、算法 1、推论 5）；最小阶观测器由 $W/W_0$ 的一组基提升为自由行而恢复，提升是精确的有理运算，求 $W$ 的代数求解只在算术模型中受界（推论 6）。
+3. **计算与构造**（第 4 节）。给定针对指定阶的判定过程，最小阶可在 $O(\log(\ell+2))$ 次调用中求出（定理 4、算法 1、推论 5）；在最小阶处，用与论文一相同的图册做精确采样并提升，得到精确实代数形式的观测器 $R$，其运行时间与输出总位长同为 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$（引理 1、推论 6）。
 
 4. **一个被更正的在先数值**（附录 A）。在文献 [2] 第 VII 节的实例上，所报告的最小阶为 $5$；上述下界给出 $q_{\min}\ge4$，而一个显式的四行观测器矩阵满足两条条件，故 $q_{\min}=4$。
 
-边界：本文不重证判定问题及其有限证书与复杂度界；不声称式 (9) 的下界一般地紧；构造的位复杂度未决；除命题 1 的刻画与命题 2、命题 3 的界之外，不给出 $q_{\min}$ 的闭式表达。
+边界：本文不重证判定问题及其有限证书与复杂度界；不声称式 (9) 的下界一般地紧；构造的位上界来自精确采样算法（引理 1），把判定神谕的任意改进转成构造的改进还需要额外的见证提取论证；除命题 1 的刻画与命题 2、命题 3 的界之外，不给出 $q_{\min}$ 的闭式表达。
 
 ## 二、问题、记号与 Paper I 的前置结论
 
@@ -41,13 +41,13 @@ $$
 
 这是 Fernando–Trinh–Jennings 条件（[3] 的 (5a) 与 (5b)）：式 (1) 是代数的，式 (2) 是谱的，要求对每个 $\lambda\in\mathbb C$ 成立，特别对 $A$ 的所有有限特征值成立。
 
-**三个问题。** $\mathrm{DEC}(A,C,L_0,q)$ 问是否存在某个 $R$ 满足式 (1) 与式 (2)，不要求给出见证；$\mathrm{OPT}$ 要求最小可行阶 $q_{\min}=\min\{q:\mathrm{DEC}(q)\}$，其中 $\mathrm{DEC}(q)$ 是 $\mathrm{DEC}(A,C,L_0,q)$ 的简写；$\mathrm{FIND}$ 要求在 $q=q_{\min}$ 处给出一个见证 $R$。阈值问题是
+**三个问题。** $\mathrm{DEC}(A,C,L_0,q)$ 问是否存在某个 $R$ 满足式 (1) 与式 (2)，不要求给出见证；$\mathrm{OPT}$ 要求最小可行阶 $q_{\min}=\min\{q:\mathrm{DEC}(q)\}$，其中 $\mathrm{DEC}(q)$ 是 $\mathrm{DEC}(A,C,L_0,q)$ 的简写；$\mathrm{FIND}$ 要求在 $q=q_{\min}$ 处给出一个见证 $R$：不可行时 $\mathrm{OPT}$ 返回 $+\infty$、$\mathrm{FIND}$ 返回 $\bot$；否则返回 $(q_{\min},R)$，其中 $R$ 用精确实代数数表示。阈值问题是
 
 $$
 \mathrm{MINDEC}(Q)=\bigvee_{q=r_0}^{\min(Q,n)}\mathrm{DEC}(q),\tag{3}
 $$
 
-即判定实例的有限析取。本篇研究 $\mathrm{OPT}$ 与 $\mathrm{FIND}$，$\mathrm{DEC}$ 取 [8] 的判定过程为接口。新增的内容是可行阶的结构：它们关于 $q$ 单调并在 $r_0+m$ 处饱和，这把式 (3) 归约为单个实例，并把 $\mathrm{OPT}$ 限制在 $t=q-r_0$ 的至多 $2\ell+1$ 个取值上。
+即判定实例的有限析取。本篇研究 $\mathrm{OPT}$ 与 $\mathrm{FIND}$，$\mathrm{DEC}$ 取 [9] 的判定过程为接口。新增的内容是可行阶的结构：它们关于 $q$ 单调并在 $r_0+m$ 处饱和，这把式 (3) 归约为单个实例，并把 $\mathrm{OPT}$ 限制在 $t=q-r_0$ 的至多 $2\ell+1$ 个取值上。
 
 **已发表的两个界。** 设 $q_0$ 为 [1,2] 的代数下界，即使式 (1) 成立的最小阶；它由函数可观测性指数 $\eta_j$ 经贪心秩递推算出（$q_0=\sum_j\eta_j$），可在多项式时间内得到。每个可行阶满足
 
@@ -124,7 +124,7 @@ $$
 \operatorname{rank}(\lambda H-H_A)=\omega\qquad\forall\lambda\in\mathbb C,\tag{5}
 $$
 
-而 $(\lambda H-H_A)=(\lambda I-F)H$ 表明 $\operatorname{rank}P(\lambda)\le\omega$ 恒成立，因此式 (5) 要求的是等号，即 $P(\lambda)$ 的 $\omega\times\omega$ 极大子式没有公共复根（[7, 第 IV 章]）；两式同时成立时还有 $\operatorname{rank}H_A=\operatorname{rank}H$。
+而 $(\lambda H-H_A)=(\lambda I-F)H$ 表明 $\operatorname{rank}P(\lambda)\le\omega$ 恒成立，因此式 (5) 要求的是等号，即 $P(\lambda)$ 的 $\omega\times\omega$ 极大子式没有公共复根（[8, 第 IV 章]）；两式同时成立时还有 $\operatorname{rank}H_A=\operatorname{rank}H$。
 
 **注记 1**（基不变性；Paper I 注记 1）
 
@@ -234,13 +234,13 @@ $$
 
 ## 四、计算与构造
 
-两个问题都通过一个显式接口归约到判定问题，因此无需在此重复 [8] 的任何复杂度论证。接口只在节正文中陈述一次，两个小节都依赖它：4.1 搜索阶，4.2 在找到的阶上提升见证。
+判定接口足以求出最小阶；在这个阶上构造观测器，还需要论文一图册系统给出的一个见证。4.1 用二分求最小阶，4.2 做精确采样与提升。
 
 **定理 4**（接口）
 
 假定对窗口式 (4) 中的每个阶 $q$，$\mathrm{DEC}(q)$ 都能在时间 $T(q)$ 内判定，并令 $\ell=\operatorname{rank}(AN)$。则：*(i)* $t_{\min}$、从而 $q_{\min}$，可由 $O(\log(\ell+2))$ 次对 $\mathrm{DEC}$ 的调用算出；*(ii)* 给定一个被接受的阶和实现它的子空间 $W$，通过求解 $t$ 个规模为 $n\times2k$ 的有理线性方程组，可得到恰有 $t=\dim(W/W_0)$ 行且满足 $R[N\ AN]=Z$ 的观测器矩阵 $R$，其中 $Z$ 是 $W/W_0$ 的一组基按行排成的矩阵。
 
-> **思路**：由命题 1，可行阶关于 $q$ 单调且 $t_{\min}\le2\ell$，故在窗口式 (4) 上二分，$O(\log(\ell+2))$ 次调用即定位最小可行阶；构造则是断言 3 的提升：$W/W_0$ 的一组基 $w_1,\dots,w_t$ 解 $u_iM=w_i$ 得自由行，再补零行即用恰好 $t$ 行实现 $W$。整个接口不重证 [8] 的判定过程。
+> **思路**：由命题 1，可行阶关于 $q$ 单调且 $t_{\min}\le2\ell$，故在窗口式 (4) 上二分，$O(\log(\ell+2))$ 次调用即定位最小可行阶；构造则是断言 3 的提升：$W/W_0$ 的一组基 $w_1,\dots,w_t$ 解 $u_iM=w_i$ 得 $t$ 个自由行，这 $t$ 行就实现 $W$（阶为 $r_0+t$）。整个接口不重证 [9] 的判定过程。
 > **Lean**：`bisectGo`, `bisectGo_spec`, `bisectGo_collapses`, `lt_two_pow_log2_succ`（(i) 的调用计数）；(ii) 的提升那一半由断言 3 的 `rowSpan_fromRows_left` 覆盖
 
 ### 4.1 二分搜索求最小阶
@@ -279,33 +279,57 @@ $\mathrm{OPT}$ 可在 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(
 
 ### 4.2 构造最小阶观测器
 
-过程 FIND 陈述该构造；第 1 步是唯一非初等的步骤，且它是一个引用而非描述。
+构造与论文一的固定参数算法共用同一套 Grassmann 图册；区别只在最后一步：判定问"某个分支是否有解"，构造要把解算出来并提升为自由行。
 
-**过程 FIND（算术模型）**
+**坐标卡。** 记 $M=[N\ AN]$、$S=\operatorname{row}(AN)$、$\mathcal V=\operatorname{row}M\cap(S\times S)$。设 $W_0\subseteq\mathcal V$，取 $W_0$ 的有理基矩阵 $E_0$，再用 $E_Q$ 的行把它补成 $\mathcal V$ 的一组基；置 $m'=\dim\mathcal V-\dim W_0$。对 $t$ 元主元集 $J\subseteq[m']$，令 $C_J(Y)$ 在 $J$ 列为单位阵、在其余列取 $Y\in\mathbb R^{t\times(m'-t)}$，则
 
-1. 对 $\mathrm{DEC}$ 接受的最小 $t$ 以及某个能成功的 $\omega$，用文献 [6] 第 13 章的采样点算法求解见证系统 $\Psi_{t,\omega}$。这以精确实代数数的形式返回解，并带有 [6] 第 13 章的算术界；我们既不描述该算法，也不给其位代价定界（注记 4）。
-2. 由 $\Psi_{t,\omega}$ 的解读出 $W$，取 $W/W_0$ 的一组基 $w_1,\dots,w_t$，并对 $i=1,\dots,t$ 求解线性方程组 $u_iM=w_i$：系数矩阵 $M$ 有理，右端是代数的，按 [8] 的位长估计这花费 $\operatorname{poly}(\mathcal L)$ 次算术运算。
-3. 返回 $R=[u_1;\dots;u_t;0]$，并补上 $Q-r_0-t$ 个零行。
+$$
+Z_{\rm ch}(Y)=[E_0;\,C_J(Y)E_Q],\qquad W=\operatorname{row}Z_{\rm ch}(Y),
+$$
 
-**见证系统 $\Psi_{t,\omega}$**
+其后 $t$ 行对每个 $Y$ 都投影成 $W/W_0$ 的一组基。
 
-第 1 步以某个实现被接受阶的子空间 $W$ 为已知，本段记录产生这样一个 $W$ 的代数系统，以便不读 [8] 也能读懂该构造；这里不重证任何东西。固定阶 $q=r_0+t$ 与秩 $\omega\le\min(q,k)$，并取坐标卡 $J\subseteq[k]$（$\lvert J\rvert=\omega$）。$\Psi_{t,\omega}$ 由下列五组条件对 $J$ 取析取而成：(i) 坐标卡矩阵满秩，故 $\dim W=\omega$；(ii) [8] 的秩相容方程，使第二分块由第一分块唯一确定；(iii) 指定行的行对等于 $W_0$ 的行；(iv) 其余行对落在 $\mathcal T$ 中；(v) 束的 $\omega\times\omega$ 极大子式没有公共复根，即式 (5) 的有限形式。前两组使 $W$ 成为坐标卡中一个良定的 $\omega$ 维子空间，第三、四组把它置于夹逼 $W_0\subseteq W\subseteq\mathcal T$ 中且商维数为 $t$，第五组就是谱条件。因此该系统是式 (1)–式 (2) 在阶 $q=r_0+t$ 处的压缩形式：它的实解恰是该阶满足 $\dim\pi_1(W)=\omega$ 的可行 $W$，而实解存在当且仅当 $\mathrm{DEC}(r_0+t)$ 成立且 $\omega$ 是压缩分块的秩——这就是 [8] 所证的等价性。其解集是 $O(\ell^2)$ 个次数为 $O(\ell)$ 的多项式定义的实代数集（变量数取决于参数化：按本节所写的 $X,G,x$ 系统是 $2t\omega+2\omega$，按 Paper I 的图册坐标是 $t(m'-t)+2\omega$，见第 6.1 节的审计），故存在采样点，其坐标为次数 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)$ 的代数数（即变量个数取 $\ell^2+2\ell$、次数取 $O(\ell)$ 时的采样点界），这正是推论 6 所引用的界。
+**图册系统。** 对 $Z_{\rm ch}(Y)$ 的两个列块同时施加论文一对 $S$ 的有理换基，删去换基后为零的列，得到两块 $H(Y)$、$G(Y)$，并取论文一的系数窗口矩阵 $Z(Y)$（对应 $\lambda H(Y)-G(Y)$）。对 $1\le\omega\le\ell$，系统为
 
-**推论 6**（$\mathrm{FIND}$，算术模型）
+$$
+e_\omega(H(Y)H(Y)^{\mathsf T})>0,\qquad
+e_{\omega+1}([H(Y);G(Y)][H(Y);G(Y)]^{\mathsf T})=0,\qquad
+Z(Y)^{\mathsf T}Z(Y)x=e_0 .
+$$
 
-若实例可行，则可在 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ 次算术运算内算出一个见证 $R$，其形式为精确实代数数，个数与次数均为 $f(\ell)$。
+前两式给出 $\operatorname{rank}H=\operatorname{rank}[H;G]=\omega$，第三式是有限谱证书；于是系统的实解恰好编码该图册中第一投影秩为 $\omega$ 的可行子空间，而每个这样的 $W$ 按图册构造满足 $\dim(W/W_0)=t$。变量数、标量约束数与最大次数满足
 
-> **思路**：第 1 步是 [6] 第 13 章的采样点界：非空实代数集若由有限个多项式定义（变量个数、多项式个数与次数都给定），则它有一个采样点，其坐标是代数数，其次数与隔离区间的位长都由这些量以指数方式界住；按 [8] 的参数计数就是 $f(\ell)\operatorname{poly}(\mathcal L)$ 次算术运算与 $f(\ell)\operatorname{poly}(\mathcal L)$ 个输出位。第 2、3 步就是断言 3 的提升：$W/W_0$ 的基经 $uM=w$ 变为自由行，补零行即用恰好 $t$ 行实现 $W$；因 $W$ 满足两条条件，$L=[L_0;R]$ 也满足，阶为 $r_0+t$。
-> **Lean**：论文层面，无对应声明。
+$$
+K=t(m'-t)+2\omega\le\ell^2+2\ell,\qquad s,d=O(\ell+1),
+$$
 
-**注记 4**（未声称的内容）
+清除分母后的系数位长为 $\beta=\operatorname{poly}(\mathcal L)$（论文一的系数估计）。
 
-推论 6 是对该构造的算术界，连同对输出长度的界。对于产出见证，位模型中的界并未被断言：文献 [6] 的通常分析只给出算术运算，其第 8 章明确指出位长估计不能由算术分析推出。因此我们在算术模型中陈述 $\mathrm{FIND}$，并让其位复杂度保持未决（第 5.1 节）。
+**引理 1**（精确采样与见证提升）
 
-> **思路**：采样点定理本身是算术的，位长界需要另立定理，故 $\mathrm{FIND}$ 只在算术模型中被声称。
-> **Lean**：论文层面，无对应声明。
+图册分支可判定；分支可行时，可在 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ 次位运算内算出实现它的 $t$ 行分块 $R$，其条目共享一个实单变量表示，总位长也在同一界内。
 
-判定最小阶在位模型中受界，构造只在算术模型中受界、其位复杂度未决；两个论断都以 2.1 节的 $\mathrm{DEC}$ 为条件。推论 5 的界等于 [8] 判定过程的界乘以定理 4 的 $O(\log(\ell+2))$ 次调用，推论 6 的算术界继承了 [6] 的采样点代价。离开该谓词，对 $\mathrm{OPT}$ 不声称任何界。
+> **思路**：采样用 [7] 第 2.1 节的精确半代数采样接口（基于 [6] 第 3 节）：它对 $s$ 个整系数多项式、含等式与严格不等式、允许奇异或零维情形，在 $\beta^{O(1)}s^{K+1}d^{O(K)}$ 次位运算内返回满足公式的样本，空表即不可行；样本的单变量表示次数 $d^{O(K)}$、系数位长 $\beta d^{O(K)}$，以公分母加 Thom 编码给出。提升：在 $\mathbb Q$ 上取秩分解 $M=UV$，令 $U_LU=I$、$VV_R=I$、$M^\sharp=V_RU_L$，则 $MM^\sharp M=M$，故 $wM^\sharp M=w$ 对 $w\in\operatorname{row}M$ 成立；置 $R=C_J(Y^*)E_QM^\sharp$，则 $RM=C_J(Y^*)E_Q$，$\operatorname{row}[L_0M;RM]=W$，由断言 3 即可行。表示：把采样坐标写成 $Y^*_j=g_j(\theta)/g_0(\theta)$，$R$ 的每个条目是它们的仿射有理组合；用多项式位长的正整数 $b$ 清分母后，每个条目形如 $(a_0g_0+\sum_j a_jg_j)/(bg_0)$，次数、根与 Thom 编码都不变；输出条目至多 $tn\le2\ell n$ 个。
+> **Lean**：`exists_generalizedInverse`、`lift_chart_coordinates`、`affine_lift_sharedDenominator`（要素级：广义逆、提升后的矩阵等式、清分母与仿射提升的交换）
+
+**过程 FIND。**
+
+1. 运行 $\mathrm{OPT}$ 得 $t_{\min}=q_{\min}-r_0$；不可行则返回 $\bot$。
+2. 若 $t_{\min}=0$，返回 $(q_{\min},R)$，$R$ 为 $0\times n$ 空矩阵。
+3. 否则对 $t=t_{\min}$、$1\le\omega\le\ell$ 枚举图册分支，返回第一个可行分支给出的 $(q_{\min},R)$。
+
+图册覆盖保证可行分支存在；第一投影秩为零会迫使 $W=0$，从而 $t=0$。
+
+**推论 6**（$\mathrm{FIND}$，位模型）
+
+对有理输入，该过程返回精确实代数形式的最小阶设计，无解时返回 $\bot$；其运行时间与输出总位长都不超过
+
+$$
+\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).
+$$
+
+> **思路**：阶搜索由推论 5 计入；图册与秩分支至多 $\ell2^{m'}\le\ell4^\ell$ 个，每个分支的代价由引理 1 给出，合起来即所述位界；采样到的图册商维数为 $t_{\min}$，故提升出的 $t_{\min}$ 行实现最小阶。
+> **Lean**：论文层面，无对应声明（采样与位成本属算法后端；提升的线性代数部分见引理 1 的 Lean 行）。
 
 ## 五、讨论、局限与证据
 
@@ -313,11 +337,11 @@ $\mathrm{OPT}$ 可在 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(
 
 ### 5.1 局限与不声称的内容
 
-该构造在三种模型中被分别描述：判定最小阶在位模型中受界（$f(\ell)\operatorname{poly}(\mathcal L)$）；求 $W$ 的代数参数在算术模型中受界（同样的 $f(\ell)$ 因子）；由 $W$ 恢复自由行是精确有理提升（$\operatorname{poly}(\mathcal L)$）；而位模型中的整个构造是唯一未决的那一条。有三点限定约束了所声称的内容。
+判定与构造在位模型中都受同一个参数化上界约束；构造额外依赖引理 1 的精确采样接口。有三点限定约束了所声称的内容。
 
 1. **不声称该下界是紧的。** 式 (9) 在附录 A 的实例上取等号，那里它给出 $4$ 且 $q_{\min}=4$，但差 $q_{\min}-\bigl(r_0+\max(0,\operatorname{rank}[U_0;V_0]-s_0+1)\bigr)$ 在一般情况下可能为正。该界确实提供的是对位于其下的那些阶的检验，而这些阶于是不必考察。
-2. **该构造在算术模型中受界。** 推论 6 界的是算术运算与输出长度，而不是位运算：它所引用的 [6] 的采样点分析是算术的，需要一个位模型的采样点定理（注记 4；第 6.4 节记录了一条可能补上该缺口的路线，待核实）。
-3. **复杂度陈述是继承来的。** 关于 $\mathrm{OPT}$ 的一切定量陈述都经由定理 4 继承自 [8] 的判定过程；本文除命题 1 的刻画与命题 2 的界之外，不给出 $q_{\min}$ 的闭式表达式。
+2. **见证提取用精确采样算法。** 推论 6 给出与判定相同的参数化位上界；但把判定神谕的任意改进转成构造的改进，还需要额外的见证提取论证（引理 1 的采样接口是外部算法，本文不重证其正确性）。
+3. **复杂度陈述是继承来的。** 关于 $\mathrm{OPT}$ 的一切定量陈述都经由定理 4 继承自 [9] 的判定过程；本文除命题 1 的刻画与命题 2 的界之外，不给出 $q_{\min}$ 的闭式表达式。
 
 **参数的规模。** 两个量描述自由数据：写出这 $r$ 个自由行所需的坐标数
 
@@ -329,12 +353,13 @@ $$
 
 ### 5.2 证据分层与验证
 
-表 III 逐条给出本文每条陈述在哪里得到验证。*逐字（Literal）*：Lean 陈述就是论文的陈述；*抽象核心（Abstract core）*：Lean 陈述是线性映射或子模版本，到矩阵的翻译停留在论文层面；*要素（Ingredient）*：证明中的一步，而非陈述本身。表中未列出的陈述全程停留在论文层面。本文唯一的*要素*级内容是断言 5 证明中的一步，未单列成行。
+表 III 逐条给出本文每条陈述在哪里得到验证。*逐字（Literal）*：Lean 陈述就是论文的陈述；*抽象核心（Abstract core）*：Lean 陈述是线性映射或子模版本，到矩阵的翻译停留在论文层面；*要素（Ingredient）*：证明中的一步，而非陈述本身。表中未列出的陈述全程停留在论文层面；标*要素*的是证明中的一步，而不是陈述本身。
 
 **表 III**：本文每条陈述的证据。覆盖一栏指出该行覆盖陈述的哪一部分，桥接一栏指出实设计与复设计之间、或线性映射与矩阵之间的转换落在论文层面的部分。
 
 | 陈述 | 覆盖 | 表述 | 桥接 | Lean 声明 |
 |---|---|---|---|---|
+| 精确矩阵提升与公分母（引理 1） | 要素 | 要素 | — | `lift_chart_coordinates`, `affine_lift_sharedDenominator` |
 | 夹逼与可实现性（断言 3(i)） | 全部 | 逐字 | — | `rowSpan_fromRows_left`, `mem_rowSpan_iff_exists_vecMul` |
 | 由式 (1) 与式 (2) 在 $\lambda=0$ 处得 $\pi_1(W)=\pi_2(W)$（断言 1、断言 4） | 投影相等那一半 | 抽象核心 | 线性映射到矩阵的翻译 | `pi1_eq_pi2_of_le_of_finrank_eq` |
 | 结构界，上半（断言 4），式 (7) | $\dim W\le2\omega$ | 逐字 | — | `finrank_le_two_mul_of_pi1_eq_pi2` |
@@ -371,28 +396,28 @@ $$
 
 有两类证据支持上述陈述，而工件记录了哪条陈述依赖哪一类。
 
-1. *Lean 4 与 Mathlib。* 2.4 节的结构性陈述、命题 2 与命题 3 的维数部分、命题 3 的数值那一半连同它的两个方向（在 $\mathbb C$ 上与在本文的实设计上，各自打包为单个等价）、定理 4 中关于阶的那一半及其背后的计数论证（二分过程、终止性、正确性、调用次数）、以及推论 5 的复形式与实形式，都已形式化；表 III 逐条列出它们，并给出表述等级与声明名称。覆盖范围有两点。第一，断言 4 的下半 $\omega+1\le\dim W$ 是在代数闭域上形式化的，故“谱条件排除可行 $W$ 满足 $\dim W=\dim\pi_1(W)$”这一图论证已被覆盖。第二，留在形式化之外的是论文以引用形式陈述的内容：$\Psi_{t,\omega}$ 的坐标卡参数化连同采样点算法及其位代价（注记 4），以及推论 5 与推论 6 的算术代价核算。$\Psi_{t,\omega}$ 自身的数学内容（它对 $W$ 的条件等价于 $W$ 的可行性）已形式化，接口定理的调用次数亦然。每个声明都只在内核中针对（`propext`、`Classical.choice`、`Quot.sound`）进行检查，而可计算的二分是无公理的；把 $\dim W=\dim\pi_1(W)$ 转成核条件的 Popov–Belevitch–Hautus 判据仍停留在论文层面。
+1. *Lean 4 与 Mathlib。* 2.4 节的结构性陈述、命题 2 与命题 3 的维数部分、命题 3 的数值那一半连同它的两个方向（在 $\mathbb C$ 上与在本文的实设计上，各自打包为单个等价）、定理 4 中关于阶的那一半及其背后的计数论证（二分过程、终止性、正确性、调用次数）、以及推论 5 的复形式与实形式，都已形式化；表 III 逐条列出它们，并给出表述等级与声明名称。覆盖范围有两点。第一，断言 4 的下半 $\omega+1\le\dim W$ 是在代数闭域上形式化的，故“谱条件排除可行 $W$ 满足 $\dim W=\dim\pi_1(W)$”这一图论证已被覆盖。第二，留在形式化之外的是精确采样算法本身与位成本核算。引理 1 的线性代数部分由 `exists_generalizedInverse`、`lift_chart_coordinates`、`affine_lift_sharedDenominator` 检查（要素级）；采样接口的正确性与复杂度是外部引用的内容。接口定理的调用次数与判定的证书仍已形式化。每个声明都只在内核中针对（`propext`、`Classical.choice`、`Quot.sound`）进行检查，而可计算的二分是无公理的；把 $\dim W=\dim\pi_1(W)$ 转成核条件的 Popov–Belevitch–Hautus 判据仍停留在论文层面。
 2. *精确有理算术。* 附录 A 的实例由 `scripts/verify_paperII_example.py` 在精确有理算术中验证：它重算 $k=4$、$d_0=6$、$s_0=2$、$\ell=4$、式 (1) 的两个秩，以及束的行列式消失连同其 $64$ 个 $7$ 阶子式的最大公因式 $1$，还有进入式 (9) 的 $[U_0;V_0]$ 的秩；同一脚本还固定一个整数向量，某个 Lean 声明会把它重新检查为束在 $\lambda=0$ 处的核向量，因此两层不会彼此漂移。这排除了算术失误，但并不替代证明。
 
 Lean 开发与精确算术脚本构成位于 <https://github.com/Zhengshuji/q1-functional-observer> 的工件。在以引用形式调用的经典事实中，断言 1 背后的秩恒等式也在工件中得到证明（那里它在线性映射的层面上使用）；其余被引用的事实仅作为参考，并未形式化。
 
-## 六、FIND 的构造：接口审计与新线索（讨论稿，未进论文）
+## 六、FIND 的构造：接口审计与新线索（讨论稿，部分已并入正文）
 
-**说明。** 本章不是论文内容：它记录对第 4.2 节 FIND 接口的审计结果与后续推导，尚未进入 `paper/paper_II_minorder.tex`，也没有 Lean 覆盖。每条结论标注状态：*[已核对]* 表示本章给出证明或与既有条目逐条对上；*[待核实]* 表示依赖外部文献的界，本仓库未核；*[待完成]* 表示只有推导思路。
+**说明。** 本章记录对 4.2 节 FIND 接口的审计与后续推导。其中两条已并入正文：4.2 改用图册坐标（解决了 6.1 的计数不一致），引理 1 与推论 6 给出位模型上界（取代原来的算术模型陈述）。仍属论文外推导的是 6.2 的关系表示、6.3 的 excess 分层与 6.6 的 Lean 接口规划。状态标记：*[已并入正文]*、*[已核对]*、*[待核实]*、*[待完成]*。
 
-### 6.1 变量计数：两种参数化不能混用 [已核对]
+### 6.1 变量计数：两种参数化不能混用 [已并入正文]
 
-4.2 节把见证系统 $\Psi_{t,\omega}$ 的未知量写成 $X,G\in\mathbb R^{q\times\omega}$ 与 $x\in\mathbb R^{2\omega}$，原始计数是 $2q\omega+2\omega$；同一段又引用"$\ell^2+2\ell$ 个变量"。这两个数字来自不同的参数化，不能互相替换。
+上一版 4.2 节把见证系统 $\Psi_{t,\omega}$ 的未知量写成 $X,G\in\mathbb R^{q\times\omega}$ 与 $x\in\mathbb R^{2\omega}$（原始计数 $2q\omega+2\omega$），同一段又引用"$\ell^2+2\ell$ 个变量"；这两个数字来自不同的参数化，不能互相替换。
 
 - **(X,G,x) 系统。** 对 $i\le r_0$，等式 $X_iB=h_i^0$、$G_iB=g_i^0$ 由已知的 $h^0,g^0$ 唯一确定 $X_i$、$G_i$（$B$ 行满秩，故 $X_i\mapsto X_iB$ 是单射），真正自由的只有 $i>r_0$ 的 $t$ 行，再加证书向量：$N_{\rm pivot}=2t\omega+2\omega\le4\ell^2+2\ell$。
 - **Grassmann 图册系统。** Paper I 的固定参数算法用 $Y\in\mathbb R^{t\times(m'-t)}$ 参数化 $W/W_0$，其中 $m'=\dim\mathcal V-s_0\le2\ell$，故 $t(m'-t)\le(m')^2/4\le\ell^2$，变量数为 $N_{\rm chart}=t(m'-t)+2\omega\le\ell^2+2\ell$。
 
 | 参数化 | 未知量 | 变量数 | 出处 |
 |---|---|---|---|
-| 主元块 | $X,G\in\mathbb R^{q\times\omega}$，$x\in\mathbb R^{2\omega}$ | $2t\omega+2\omega\le4\ell^2+2\ell$ | 4.2 节 $\Psi_{t,\omega}$ |
+| 主元块 | $X,G\in\mathbb R^{q\times\omega}$，$x\in\mathbb R^{2\omega}$ | $2t\omega+2\omega\le4\ell^2+2\ell$ | 上一版 4.2 节的 $\Psi_{t,\omega}$ |
 | 图册坐标 | $Y\in\mathbb R^{t\times(m'-t)}$，$x\in\mathbb R^{2\omega}$ | $\le\ell^2+2\ell$ | Paper I 第 4.2 节 |
 
-两点结论。第一，引用变量数时必须写明参数化；第二，量级不受影响（$4\ell^2$ 放进指数仍是 $\exp(O(\ell^2\log\ell))$），但 6.3 的 excess 细化与 6.4 的位界都要用对应参数化的计数。这里只核对了变量数这一侧；约束的条数（采样界中的 $s$）同样要按参数化重算——消除 $i\le r_0$ 的确定行之后，约束是 $O(t\ell)+O(\ell^2)$ 条，与图册坐标下的 $s=O(\ell)$ 不是同一个计数。正文（以及不再维护的 tex）中"$O(\ell^2)$ 个多项式、$\ell^2+2\ell$ 个变量"这句应按此改写。
+结论：引用变量数时必须写明参数化。现行的 4.2 节已改用图册坐标，$K=t(m'-t)+2\omega$ 与 $s,d=O(\ell+1)$ 同属一套计数，与复杂度陈述一致；主元块计数只剩固定阶算法那一侧还在用。这张表保留下来，是因为 6.3 的 excess 分层仍以图册坐标为准，而两种计数不能混算。
 
 ### 6.2 关系表示：谱条件就是可控性 [已核对]
 
@@ -462,23 +487,21 @@ $$
 
 **状态。** 恒等式、参数化与图册数已核对；把这三层写成半代数系统并给系数位长估计是 *[待完成]*，由此得到的 $\varepsilon$-敏感复杂度界（形如 $\operatorname{poly}(\mathcal L)(\varepsilon+1)(2\ell)^{\varepsilon+1}\exp(O(N_\varepsilon\log(\ell+2)))$）同样只是 *[待完成]*。
 
-### 6.4 位复杂度：能否与 DEC 同阶 [待核实]
+### 6.4 位复杂度：已并入正文 [外部引用待核实]
 
-论文的注记 4 说所引分析只给算术运算、位界要另立定理。核对文献后，这个说法至少要修正为"引用没有落到具体定理"：
+上一版的注记 4 说"位界要另立定理"。并行线的更新已把这条补进正文：引理 1 与推论 6 现在直接给位模型上界，证明把采样归到 [7] 第 2.1 节的精确半代数采样接口（基于 [6] 第 3 节），其界为 $\beta^{O(1)}s^{K+1}d^{O(K)}$，样本的单变量表示次数 $d^{O(K)}$、系数位长 $\beta d^{O(K)}$，覆盖等式、严格不等式与奇异或零维情形。
 
-- BPR 第二版（2006）第 13 章即"Sample Points on an Algebraic Set"（§13.3，p. 479 起）；文献在引用其 Theorem 13.22 时明确写出 **$d^{O(n)}$ 次算术运算与 $\tau d^{O(n)}$ 次位运算**（$\tau$ 为系数位长，$d$ 为次数）；[见相关讲义](http://www-spiral.lip6.fr/~safey/Reports/sing_hyp.pdf)。
-- BPR 第三版（2016）另有 Algorithm 12.64 "Algebraic Sampling"，已被后续文献按名字引用（例如 [arXiv:1608.06828](https://arxiv.org/abs/1608.06828)），说明采样点算法本身带位复杂度分析。
-- 与本题结构更接近的是 Elliott–Giesbrecht–Schost（JSC 2023）对**光滑**实代数集逐连通分支取点的位复杂度分析（[arXiv:2207.04289](https://arxiv.org/abs/2207.04289)）；但它要求光滑、等维、根理想，$\Psi_{t,\omega}$ 的秩退化分支不满足，不能直接套用。
+我核对到的旁证：BPR 第二版（2006）第 13 章含 §13.3 "Sample Points on an Algebraic Set"（p. 479 起），文献在引用其 Theorem 13.22 时写出 $d^{O(n)}$ 次算术运算与 $\tau d^{O(n)}$ 次位运算（[讲义](http://www-spiral.lip6.fr/~safey/Reports/sing_hyp.pdf)）；BPR 第三版（2016）另有 Algorithm 12.64 "Algebraic Sampling"（被 [arXiv:1608.06828](https://arxiv.org/abs/1608.06828) 按名字引用）。与本题最接近的位复杂度分析是 Elliott–Giesbrecht–Schost（JSC 2023，[arXiv:2207.04289](https://arxiv.org/abs/2207.04289)），但它要求光滑、等维、根理想，不覆盖 4.2 图册系统的秩退化分支。
 
-因此，"FIND 只有算术界"是引用层面的缺口，而不是数学上的障碍：若把 $\Psi_{t,\omega}$（或 6.2 的 $\Theta$ 系统）代入 BPR 的采样点位界，$N=O(\ell^2)$、$s=O(\ell)$、$D=O(\ell)$、$\beta=\operatorname{poly}(\mathcal L)$ 给出
+代入图册参数 $K\le\ell^2+2\ell$、$s,d=O(\ell+1)$、$\beta=\operatorname{poly}(\mathcal L)$ 即得
 
 $$
 T_{\mathrm{FIND}}\ \le\ \exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L),
 $$
 
-与 DEC、OPT 同阶。**待核实的具体点**只有两处：(i) 同时含等式与严格不等式、且允许奇异分支时，引用的是哪一条定理（第二版 §13.3 的定理号，或第三版第 12 章的算法与其复杂度定理）；(ii) 该定理对多多项式输入（$s>1$）的位界中 $s$ 出现在什么位置。确认之前，正文按算术模型陈述，位界只作"很可能成立"记录。
+与 DEC、OPT 同阶。**[待核实] 只针对外部引用本身**：sz10 第 2.1 节的接口表述与 bpr96 第 3 节的具体定理，我没能独立打开原文核对（PDF 不可取），所以"引用哪一条、界里 $s$ 与 $K$ 的确切位置"仍需对照原文。正文的数学推导与 6.1、6.2 的核对一致。
 
-**提升不引入新的代数数 [已核对]。** 取 $M$ 的 $d_0$ 阶非零子式 $M_{I,J}$。对任意 $w\in\operatorname{row}M$，令 $u$ 在指标集 $I$ 上等于 $w_{J}M_{I,J}^{-1}$、其余位置为零，则 $uM=w$；这是固定的有理线性截面 $\sigma_M:\mathcal T\to\mathbb Q^{1\times n}$。因此 $u_i=\sigma_M(w_i)$ 与采样点同属一个代数数域，位代价被采样输出支配。
+**提升两种写法 [已核对]。** 正文用广义逆 $M^\sharp=V_RU_L$（由秩分解 $M=UV$ 给出）；等价的坐标写法是取 $M$ 的一个 $d_0$ 阶非零子式 $M_{I,J}$，令 $u$ 在 $I$ 上等于 $w_JM_{I,J}^{-1}$、其余为零，则 $uM=w$。两者都是固定的有理线性截面，故提升不引入新的代数数，位代价被采样输出支配。
 
 ### 6.5 边界与待办
 
@@ -488,7 +511,9 @@ $$
 
 ### 6.6 形式化落点（Lean）
 
-仓库里已有 `Q1Subspace.pi1/pi2/piLam`、`graphMap/graphExt` 与 `graphExt_pi1`、`graphExt_pi2_le`、`graphExt_piLam`、`graphExt_feasible`（`Q1Paper/PaperII/GraphExtension.lean`），6.2 的引理 C 正好是这条链的推广：把一维 $\mathcal B=\operatorname{span}\{b\}$ 换成任意子空间。建议新增一个模块，接口按下列顺序：
+**已落地的部分。** 随正文更新新增了 `Q1Paper/PaperII/FindLift.lean`，提供三个要素级声明：`exists_generalizedInverse`（秩分解给出广义逆，含秩为零）、`lift_chart_coordinates`（提升后的矩阵等式）、`affine_lift_sharedDenominator`（清分母与仿射提升交换），并已进入 `ClaimsCheck` 与 `Audit`。
+
+**尚未落地的部分。** 仓库里已有 `Q1Subspace.pi1/pi2/piLam`、`graphMap/graphExt` 与 `graphExt_pi1`、`graphExt_pi2_le`、`graphExt_piLam`、`graphExt_feasible`（`Q1Paper/PaperII/GraphExtension.lean`），6.2 的引理 C 正好是这条链的推广：把一维 $\mathcal B=\operatorname{span}\{b\}$ 换成任意子空间。建议新增一个模块，接口按下列顺序：
 
 | 顺序 | 接口 | 内容 | 依赖 |
 |---|---|---|---|
@@ -503,9 +528,9 @@ $$
 
 第 7 条接上 PBH 与 Kalman 判据需要可控性理论（`Module.End`、`LinearMap.range` 的迭代、`Matrix` 的秩），这是本仓库目前没有的部分，按"只形式化关键核心"的原则可以暂缓；第 8 条只是维数记账，最省力。
 
-**状态。** 上述接口尚未编译（本地暂缺 Lean 工具链，待 CI 或具备环境时落地）。也不该把 6.2–6.3 全部 Lean 化：按"只形式化关键核心"的原则，只有"关系表示 + 维数记账"这一层值得先做。
+**状态。** 上表接口尚未编译（本地暂缺 Lean 工具链，待 CI 或具备环境时落地）。也不该把 6.2–6.3 全部 Lean 化：按"只形式化关键核心"的原则，只有"关系表示 + 维数记账"这一层值得先做；引理 1 的提升部分已由 `FindLift.lean` 覆盖。
 
-**与正文的关系。** 本章不改变命题 1–3、定理 4、推论 5–6 的陈述；正文中"$O(\ell^2)$ 个多项式、$\ell^2+2\ell$ 个变量"这句已按 6.1 改写为区分参数化的表述。
+**与正文的关系。** 6.1 与 6.4 的结论已并入正文（4.2 改用图册坐标，引理 1 与推论 6 给位界）；6.2 的关系表示与 6.3 的 excess 分层仍是论文外的推导，不改变命题 1–3、定理 4、推论 5–6 的陈述。
 
 ## 附录 A 一个被更正的在先数值
 
@@ -535,7 +560,7 @@ $$
 
 2.4 节的压缩给出 $k=\dim\ker[C;CA]=4$、$d_0=\operatorname{rank}[N\ AN]=6$、$s_0=\dim\operatorname{row}(L_0M)=2$，并且按式 (6) 的记号 $S=\operatorname{row}(AN)=\mathbb R^4$、$\ell=4$。这里 $\ell=k$，所以子空间归约是空的，该例的内容仅是证书本身；在 $r=2$ 时坐标数已经是 $\kappa_{\rm obs}=rd_0=12$，而配套论文的参数是 $\ell=4$。
 
-在 $t=2$ 处，即阶 $q=r_0+t=4$，[8] 的判定过程接受。一个显式见证是四行观测器矩阵 $L=[L_0;R]$，其中
+在 $t=2$ 处，即阶 $q=r_0+t=4$，[9] 的判定过程接受。一个显式见证是四行观测器矩阵 $L=[L_0;R]$，其中
 
 $$
 R=\begin{bmatrix}
@@ -558,7 +583,7 @@ $$
 
 *OPT。* 取 $Q=6$ 的算法 1 计算 $\mathrm{DEC}(6)$，它可行，故答案是有限的；搜索区间为 $[0,\min(4,2\ell)]=[0,4]$。$t=2$ 处即阶 $4$ 的调用就是上面的证书，它接受。$t=0$ 处即 $L=L_0$ 的调用拒绝：对 $L_0$ 有 $\operatorname{rank}[L_0;CA;C]=6$，但 $\operatorname{rank}[L_0A;L_0;CA;C]=7$，故式 (1) 不成立。在 $t=1$ 处即阶 $3$，不存在可行 $W$，而命题 2 无需任何谱检验就判定了这一点：$W_0$ 的两个分块是 $U_0=L_0N$ 与 $V_0=L_0AN$，满足 $\operatorname{rank}U_0=2$ 且 $\operatorname{rank}[\,U_0;\,V_0\,]=3$，故式 (9) 给出 $t\ge3-2+1=2$，即每个可行 $W$ 的商维数至少为 $2$。（$t=1$ 的候选会有 $\dim W=3$，由断言 4 迫使 $\omega=2$，从而 $U=U_0\supseteq V_0$，而这不成立。）因此没有任何候选使 $\mathrm{DEC}(3)$ 成立，而 $\mathrm{DEC}(4)$ 由上面的证书成立，于是 $q_{\min}=4$ 对该实例成立：文献 [2] 第 VII 节所报告的数值 $5$ 不是 $q_{\min}$。
 
-*FIND。* 对被接受的 $L$，子空间 $W=\operatorname{row}[H\ H_A]$ 是四维的，$W_0$ 是二维的，故 $t=\dim(W/W_0)=2$；此外 $W_0\subseteq W$，且两个自由行的行 $r_1M$ 与 $r_2M$ 连同 $W_0$ 的两行张成 $W$，即 $\dim W=4$、$\dim W_0=2$、$\operatorname{rank}[\,W_0;\,r_1M;\,r_2M\,]=4$。因此过程 FIND 的第 2 步由 $u_i=r_i$ 实现，第 3 步补上 $Q-r_0-t=6-2-2=2$ 个零行；只有第 1 步在此未被演练，因为见证 $W$ 是直接找到的，而不是通过求解代数系统得到的。
+*FIND。* 对被接受的 $L$，子空间 $W=\operatorname{row}[H\ H_A]$ 是四维的，$W_0$ 是二维的，故 $t=\dim(W/W_0)=2$；此外 $W_0\subseteq W$，且两个自由行的行 $r_1M$ 与 $r_2M$ 连同 $W_0$ 的两行张成 $W$，即 $\dim W=4$、$\dim W_0=2$、$\operatorname{rank}[\,W_0;\,r_1M;\,r_2M\,]=4$。所列的 $r_i$ 就是最小阶处商基的一次提升；再用两行零行把设计补到阶 $Q=6$。该例用的是显式 $W$，因此演练了过程 FIND 的提升步骤。
 
 关于 $U_0$ 与 $[U_0;V_0]$ 的两次精确秩计算就是阶 $3$ 处论证的全部；它们由随工件归档的脚本重现，连同上面所用的秩与子式计算。
 
@@ -569,8 +594,9 @@ $$
 3. J. A. Fernando, H. Trinh, L. Jennings. Functional observability and the design of minimum order linear functional observers. *IEEE Trans. Automat. Control* 55(5):1268–1273, 2010.
 4. R. A. Horn, C. R. Johnson. *Matrix Analysis*. 2nd ed. Cambridge University Press, 2013.
 5. M. Darouach, J. A. Fernando. On functional observability and functional observer design. *Automatica*, vol. 173, Art. no. 112115, 2025, doi: 10.1016/j.automatica.2025.112115.
-6. S. Basu, R. Pollack, M.-F. Roy. *Algorithms in Real Algebraic Geometry*, 2nd ed. Berlin, Germany: Springer, 2006, Algorithms and Computation in Mathematics, vol. 10.
-7. S. Lang. *Algebra*. Revised 3rd ed. Graduate Texts in Mathematics 211, Springer, 2002.
-8. Deciding functional observer feasibility: compression, certificates, and parameterized algorithms. Companion manuscript, 2026. Cited for the decision procedure, its finite certificate and its complexity bounds.
+6. S. Basu, R. Pollack, M.-F. Roy. On the combinatorial and algebraic complexity of quantifier elimination. *J. ACM*, 43(6):1002–1045, 1996, doi: 10.1145/235809.235813.
+7. M. Safey El Din, L. Zhi. Computing rational points in convex semialgebraic sets and sum of squares decompositions. *SIAM J. Optim.*, 20(6):2876–2889, 2010, doi: 10.1137/090772459.
+8. S. Lang. *Algebra*. Revised 3rd ed. Graduate Texts in Mathematics 211, Springer, 2002.
+9. Deciding functional observer feasibility: compression, certificates, and parameterized algorithms. Companion manuscript, 2026. Cited for the decision procedure, its finite certificate and its complexity bounds.
 9. S. Basu, R. Pollack, M.-F. Roy. *Algorithms in Real Algebraic Geometry*, 3rd ed. Berlin, Germany: Springer, 2016, Algorithms and Computation in Mathematics, vol. 10.
 10. J. Elliott, M. Giesbrecht, É. Schost. Bit complexity for computing one point in each connected component of a smooth real algebraic set. *J. Symbolic Comput.*, vol. 120, pp. 72–97, 2023, doi: 10.1016/j.jsc.2022.08.010.
