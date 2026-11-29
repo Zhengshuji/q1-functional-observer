@@ -4,6 +4,7 @@ import Q1Paper.PaperV.ChartIndex
 import Q1Paper.PaperV.ChartRational
 import Q1Paper.PaperV.PivotUnit
 import Q1Paper.PaperV.ChartEmbed
+import Q1Paper.PaperV.ChartMap
 
 /-!
 Q1Paper/PaperV/AwayChart.lean
@@ -98,6 +99,20 @@ theorem awayChartY_spec {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
   exact pivotSolveUnit_spec l (awayChartW ha1 ha s M j0)
     (awayChartC ha1 ha s X B0 j0 i) hw
     (fun r => if hr : r = l then 0 else yfree i (vIndexOf l ha1 r hr))
+
+/-- `awayAlpha` maps to `chartAlpha` in the fraction field. -/
+theorem awayToFrac_awayAlpha {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (hs : s ≠ 0) :
+    awayToFrac s hs (awayAlpha ha1 ha s) = chartAlpha ha1 ha := by
+  simp [awayAlpha, chartAlpha, awayToFrac_eq]
+
+/-- `awayV` maps to `chartV` in the fraction field. -/
+theorem awayToFrac_awayV {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (hs : s ≠ 0) (j0 j : Fin d') :
+    awayToFrac s hs (awayV ha1 ha s j0 j) = chartV ha1 ha j0 j := by
+  by_cases hj : j = j0
+  · simp [awayV, chartV, hj]
+  · simp [awayV, chartV, hj, awayToFrac_eq]
 
 end Q1Paper.PaperV
 
