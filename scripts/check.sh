@@ -25,6 +25,7 @@ python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperII_audit.log" Q1Pap
 
 # 2c. Paper V
 lake build Q1Paper.PaperV.MainTheorems
+lake build Q1Paper.PaperV.ParamField Q1Paper.PaperV.AlgebraicDependence Q1Paper.PaperV.Dependence Q1Paper.PaperV.ChartIndex
 lake env lean Q1Paper/PaperV/ClaimsCheck.lean
 lake build Q1Paper.PaperV.Read.All
 lake env lean Q1Paper/PaperV/Audit.lean > "${TMPDIR:-/tmp}/paperV_audit.log"
