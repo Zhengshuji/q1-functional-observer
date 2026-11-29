@@ -95,9 +95,10 @@ be cited as part of the 79 audited declarations.
 | `EliminationProduct.lean` | finite product of nonzero elimination polynomials |
 | `ChartScale.lean` | projective scaling of `v` preserves incidence and normalises `v_{j0}=1` |
 | `ChartCover.lean` | raw point normalization, `cover_raw`, and the chosen finite chart index |
+| `ChartFlatten.lean` | flattening `q × a` chart coordinates to `Fin (q*a)` |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by
-`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All thirteen
+`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All fourteen
 files above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
 parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
 chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich

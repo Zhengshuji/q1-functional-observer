@@ -50,6 +50,7 @@ lake env lean Q1Paper/PaperV/ChartPoint.lean > "${TMPDIR:-/tmp}/paperV_chartpoin
 lake env lean Q1Paper/PaperV/EliminationProduct.lean > "${TMPDIR:-/tmp}/paperV_elimprod.log"
 lake env lean Q1Paper/PaperV/ChartScale.lean > "${TMPDIR:-/tmp}/paperV_chartscale.log"
 lake env lean Q1Paper/PaperV/ChartCover.lean > "${TMPDIR:-/tmp}/paperV_chartcover.log"
+lake env lean Q1Paper/PaperV/ChartFlatten.lean > "${TMPDIR:-/tmp}/paperV_chartflatten.log"
 
 # 3. the generated indexes must match the sources
 python3 scripts/generate_paperI_claims.py --check
