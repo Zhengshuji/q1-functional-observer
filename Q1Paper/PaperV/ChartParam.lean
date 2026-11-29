@@ -59,7 +59,42 @@ theorem chartParam_spec {K : Type*} [Field K] {q a : ℕ} (l : Fin a)
   intro i
   exact pivotSolve_spec l w (c i) hw (yfree i)
 
+section MatrixIdentity
+
+variable {K : Type*} [Field K] {q a d' : ℕ}
+
+/-- The vector `M v` in the incidence equation. -/
+noncomputable def chartW (M : Fin a → Fin d' → K) (v : Fin d' → K) : Fin a → K :=
+  fun r => ∑ j, M r j * v j
+
+/-- The vector `(α X - B₀) v` in the incidence equation. -/
+noncomputable def chartC (X B0 : Fin q → Fin d' → K) (α : K) (v : Fin d' → K) :
+    Fin q → K :=
+  fun i => ∑ j, (α * X i j - B0 i j) * v j
+
+/-- Row identity `(αX - B₀) v = Y (M v)` for the chart parameterisation. -/
+theorem chartParam_row_identity (X B0 : Fin q → Fin d' → K)
+    (M : Fin a → Fin d' → K) (l : Fin a) (α : K) (v : Fin d' → K)
+    (hw : chartW M v l ≠ 0) (yfree : Fin q → Fin a → K) :
+    ∀ i, chartC X B0 α v i =
+      ∑ r, chartParam l (chartW M v) (chartC X B0 α v) hw yfree i r * chartW M v r := by
+  intro i
+  exact (chartParam_spec l (chartW M v) (chartC X B0 α v) hw yfree i).symm
+
+/-- Incidence form: `(αX - B₀ - Y M) v = 0` row by row. -/
+theorem chartParam_incidence (X B0 : Fin q → Fin d' → K)
+    (M : Fin a → Fin d' → K) (l : Fin a) (α : K) (v : Fin d' → K)
+    (hw : chartW M v l ≠ 0) (yfree : Fin q → Fin a → K) :
+    ∀ i, chartC X B0 α v i -
+      ∑ r, chartParam l (chartW M v) (chartC X B0 α v) hw yfree i r * chartW M v r = 0 := by
+  intro i
+  rw [chartParam_row_identity X B0 M l α v hw yfree i, sub_self]
+
+end MatrixIdentity
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.pivotSolve_spec
 #print axioms Q1Paper.PaperV.chartParam_spec
+#print axioms Q1Paper.PaperV.chartParam_row_identity
+#print axioms Q1Paper.PaperV.chartParam_incidence
