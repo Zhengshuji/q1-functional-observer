@@ -128,6 +128,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/S08_ChartEquivalence/ReindexAlgebraic.lean` | 2 | 0 | — | Gram field needs `minorFamily`, which wants `Fin` indices. |
 | `Q1Paper/PaperI/S08_ChartEquivalence/ReindexSpectral.lean` | 1 | 0 | — | scalar multiplication and the subtraction. |
 | `Q1Paper/PaperI/S08_ChartEquivalence/Soundness.lean` | 2 | 0 | — | certificate, which characterises the complex-λ condition — complex implies real). |
+| `Q1Paper/PaperV/AlgebraicDependence.lean` | 1 | 0 | — | nonzero polynomial relation over `K`. |
 | `Q1Paper/PaperV/Audit.lean` | 0 | 0 | — | The axiom footprint of every declaration of Paper V's Lean development. |
 | `Q1Paper/PaperV/Claims.lean` | 0 | 0 | — | unfolding `Q1Paper.PaperV.mem_fibre`. |
 | `Q1Paper/PaperV/ClaimsCheck.lean` | 0 | 0 | — | declarations here are exactly the 79 `#print axioms` lines of `Audit.lean`. |
@@ -151,6 +152,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/MinorEval.lean` | 1 | 0 | — | §III, the evaluation bridge for minors. |
 | `Q1Paper/PaperV/MvDetDegree.lean` | 1 | 0 | — | determinant has total degree at most `#N * D`. |
 | `Q1Paper/PaperV/Necessity.lean` | 2 | 0 | — | §III, the specialisation step of Theorem 4's necessity direction (Corollary 10). |
+| `Q1Paper/PaperV/ParamField.lean` | 3 | 0 | — | `trdeg_K ParamFrac K N = N`. |
 | `Q1Paper/PaperV/Probability.lean` | 9 | 0 | — | roots — a proportion of at most `deg_t D_c/\|S\| ≤ 2d'²/\|S\|`. |
 | `Q1Paper/PaperV/QuotientRank.lean` | 12 | 0 | — | finite-dimensional linear algebra over `ℂ`. |
 | `Q1Paper/PaperV/RankMinor.lean` | 2 | 0 | — | §III, the rank-minor bridge. |

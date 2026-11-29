@@ -46,6 +46,8 @@ jobs:
           lake env lean Q1Paper/PaperV/QuotientRank.lean
           lake env lean Q1Paper/PaperV/MvDetDegree.lean
           lake env lean Q1Paper/PaperV/IncidenceFiberDim.lean
+          lake env lean Q1Paper/PaperV/AlgebraicDependence.lean
+          lake env lean Q1Paper/PaperV/ParamField.lean
       - name: Claim and module indexes (Paper I and Paper II)
         run: |
           lake env lean Q1Paper/PaperI/S00_Interface/ClaimsCheck.lean
