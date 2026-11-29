@@ -40,6 +40,24 @@ theorem awayLift_awayAlpha {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
     awayLift s φ h (awayAlpha ha1 ha s) = φ (chartVar ha1 ha (Sum.inl ())) :=
   awayLift_eq s φ h (chartVar ha1 ha (Sum.inl ()))
 
+/-- The pivot coordinate of `awayV` is `1`. -/
+@[simp] theorem awayV_self {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (j0 : Fin d') :
+    awayV ha1 ha s j0 j0 = 1 := by
+  simp [awayV]
+
+/-- Evaluation of `awayV` at a point where `s` does not vanish. -/
+theorem awayLift_awayV {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (s : Param ℂ (paramCount q a d')) (φ : Param ℂ (paramCount q a d') →+* ℂ)
+    (h : φ s ≠ 0) (j0 j : Fin d') :
+    awayLift s φ h (awayV ha1 ha s j0 j) =
+      if hj : j = j0 then 1
+      else φ (chartVar ha1 ha (Sum.inr (Sum.inl (vIndexOf j0 (le_trans ha1 ha) j hj)))) := by
+  by_cases hj : j = j0
+  · simp [awayV, hj]
+  · simp only [awayV, dif_neg hj, awayLift_eq]
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.awayLift_awayAlpha
+#print axioms Q1Paper.PaperV.awayLift_awayV
