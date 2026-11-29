@@ -1,0 +1,72 @@
+# Theorem 13 proof specification (paper-level; Lean bridge status)
+
+> This file records the exact mathematical interfaces needed to finish Theorem 13 in Lean.
+> It is a specification, not a proof and not an audited theorem.  The audited count remains 79.
+
+## Statement
+
+Let `U` satisfy `F_U ≠ ∅`, `q > d'`, and let `H = X V` be a full-row-rank factorisation with
+right inverse `V⁺`.  Suppose the fibre direction is common to all rows:
+`H_A V⁺ = B₀ + Y M`, with `Y ∈ ℂ^{q×a}`, `M ∈ ℂ^{a×d'}`.  If every fibre point fails (5b), then
+`U` is uniformly bad: there is a fixed `α₀` with `rank P(Y,α₀) < d'` for every `Y`.
+
+## Side conditions and edge cases
+
+- `q > d'` is used only for the parameter count `qa - q + d' < qa`.
+- `a = 0`: there are no fibre parameters; the incidence argument degenerates.  Handled
+  separately (the fibre is a single point), not by `ChartParams`.
+- `a ≥ 1`, `a ≤ d'` are needed for `card_chartParams` and `paramCount_lt`.
+- `d' = 0`: then `a = 0`; the theorem's conclusion is vacuous.
+- The chart needs `(Mv)_ℓ ≠ 0`; if this linear form is identically zero on the chart, the chart
+  is empty and is discarded.
+
+## Charts and parameters
+
+For `j : Fin d'` (the projective chart `v_j = 1`) and `ℓ : Fin a` (the pivot with `(Mv)_ℓ ≠ 0`),
+the free parameters are
+
+- `α` (1),
+- `v` with `v_j = 1` and the other `d'-1` coordinates free,
+- `Y_{i,r}` for `i : Fin q`, `r ≠ ℓ` (`q(a-1)` entries).
+
+Total `N = 1 + (d'-1) + q(a-1) = qa - q + d'`.  The pivot column is solved by
+
+```
+Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
+```
+
+## Interface decomposition
+
+| Interface | Content | Lean status |
+|---|---|---|
+| `paramCount_lt` | `qa - q + d' < qa` | done (`Dependence.lean`) |
+| `chartParam_row_identity` | `(αX−B₀)v = Y(Mv)` | done (`ChartParam.lean`) |
+| `chartParam_incidence` | `(αX−B₀−YM)v = 0` | done (`ChartParam.lean`) |
+| `chartMap_spec` | the rational chart map satisfies incidence | **missing** |
+| `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | **missing** |
+| `chartCover_incidence` | finitely many charts cover `Mv≠0` | **missing** |
+| `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
+| `exists_dependence_of_chart` | nonzero `F` from the trdeg count | done (`Dependence.lean`) |
+| `chart_image_polynomial_relation` | nonzero `F_c` vanishes on chart image | **missing** (needs `chartMap` + dependence) |
+| `incidence_image_proper` | `Z ⊊ 𝔸^{qa}` via `∏ F_c ≠ 0` | **missing** |
+| specialization/denominator clearing | rational identity at actual points | **missing** |
+| finite monic factors / irreducibility | fixed spectral factor | **missing** (paper proof only) |
+
+## Intended Lean route
+
+1. Define the chart map `y : Fin (qa) → ParamFrac ℂ N` using `chartVar` and `chartParam`.
+2. Prove `chartMap_spec` (incidence) and `chartMap_surjective` (two-way).
+3. Apply `exists_dependence_of_chart` to obtain `F_c ≠ 0` for each chart.
+4. Multiply over the finite chart set: `F = ∏ F_c ≠ 0`, and `F` vanishes on
+   `π(I°)`; hence `Z ⊆ {F = 0} ⊊ 𝔸^{qa}`.
+5. Specialise the rational identities (clear denominators; `D E₀ ≠ 0`), then run the finite
+   monic-factor and irreducibility arguments.
+
+## Status discipline
+
+- *Experimental*: standalone compiled kernel, not imported by `MainTheorems`.
+- *Integrated*: imported and used by the paper theorem entry.
+- *Audited*: in `ClaimsCheck` / `Audit` and in the 79 count.
+
+All Theorem 13 research files below are **Experimental**:
+`ParamField`, `AlgebraicDependence`, `ChartParam`, `ImageCoordRing`, `Dependence`, `ChartIndex`.

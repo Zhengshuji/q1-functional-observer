@@ -94,7 +94,8 @@ Status language: **Experimental** = compiles standalone; **Integrated** = import
 above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
 parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
 chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich
-factor/irreducibility argument.
+factor/irreducibility argument.  The detailed interface list is in
+[PAPER_V_THEOREM13_SPEC.md](PAPER_V_THEOREM13_SPEC.md).
 
 ## What is certified exactly
 
