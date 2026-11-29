@@ -136,6 +136,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/ChartParam.lean` | 11 | 0 | — | The row-level linear-algebra kernel of the incidence chart in Theorem 13. |
 | `Q1Paper/PaperV/ChartPoint.lean` | 11 | 0 | — | row incidence equations.  `chartMap` sends a domain point to a chart point. |
 | `Q1Paper/PaperV/ChartRational.lean` | 7 | 0 | — | `j0.succAbove (vIndexOf ... j) = j` after the canonical cast. |
+| `Q1Paper/PaperV/ChartScale.lean` | 5 | 0 | — | behind the finite chart cover (`chartCover`). |
 | `Q1Paper/PaperV/Claims.lean` | 0 | 0 | — | unfolding `Q1Paper.PaperV.mem_fibre`. |
 | `Q1Paper/PaperV/ClaimsCheck.lean` | 0 | 0 | — | declarations here are exactly the 79 `#print axioms` lines of `Audit.lean`. |
 | `Q1Paper/PaperV/CoeffTest.lean` | 4 | 0 | — | fibre" is the same as "every coefficient polynomial `q_{I,m}` vanishes at `λ₀`". |
