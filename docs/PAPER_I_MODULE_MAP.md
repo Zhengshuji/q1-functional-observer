@@ -130,7 +130,8 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/S08_ChartEquivalence/Soundness.lean` | 2 | 0 | — | certificate, which characterises the complex-λ condition — complex implies real). |
 | `Q1Paper/PaperV/AlgebraicDependence.lean` | 1 | 0 | — | nonzero polynomial relation over `K`. |
 | `Q1Paper/PaperV/Audit.lean` | 0 | 0 | — | The axiom footprint of every declaration of Paper V's Lean development. |
-| `Q1Paper/PaperV/ChartParam.lean` | 4 | 0 | — | The row-level linear-algebra kernel of the incidence chart in Theorem 13. |
+| `Q1Paper/PaperV/ChartIndex.lean` | 2 | 0 | — | * `Fin q × Fin (a-1)` for the free entries of `Y` (one pivot column per row is solved). |
+| `Q1Paper/PaperV/ChartParam.lean` | 8 | 0 | — | The row-level linear-algebra kernel of the incidence chart in Theorem 13. |
 | `Q1Paper/PaperV/Claims.lean` | 0 | 0 | — | unfolding `Q1Paper.PaperV.mem_fibre`. |
 | `Q1Paper/PaperV/ClaimsCheck.lean` | 0 | 0 | — | declarations here are exactly the 79 `#print axioms` lines of `Audit.lean`. |
 | `Q1Paper/PaperV/CoeffTest.lean` | 4 | 0 | — | fibre" is the same as "every coefficient polynomial `q_{I,m}` vanishes at `λ₀`". |
