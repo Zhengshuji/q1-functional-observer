@@ -31,6 +31,16 @@ theorem card_chartParams {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d') :
   simp [ChartParams, paramCount, hmul]
   omega
 
+/-- An equivalence from the chart index type to `Fin (paramCount q a d')`. -/
+noncomputable def chartEquiv {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d') :
+    ChartParams q a d' ≃ Fin (paramCount q a d') :=
+  Fintype.equivFinOfCardEq (card_chartParams ha1 ha)
+
+/-- The parameter variable attached to a chart index. -/
+noncomputable def chartVar {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
+    (p : ChartParams q a d') : Param ℂ (paramCount q a d') :=
+  MvPolynomial.X (chartEquiv ha1 ha p)
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.card_chartParams
