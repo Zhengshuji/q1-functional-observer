@@ -168,6 +168,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/MvDetDegree.lean` | 1 | 0 | — | determinant has total degree at most `#N * D`. |
 | `Q1Paper/PaperV/Necessity.lean` | 2 | 0 | — | §III, the specialisation step of Theorem 4's necessity direction (Corollary 10). |
 | `Q1Paper/PaperV/ParamField.lean` | 3 | 0 | — | `trdeg_K ParamFrac K N = N`. |
+| `Q1Paper/PaperV/PivotUnit.lean` | 2 | 0 | — | Pivot solving over a commutative ring when the pivot is a unit (not necessarily a field). |
 | `Q1Paper/PaperV/Probability.lean` | 9 | 0 | — | roots — a proportion of at most `deg_t D_c/\|S\| ≤ 2d'²/\|S\|`. |
 | `Q1Paper/PaperV/QuotientRank.lean` | 12 | 0 | — | finite-dimensional linear algebra over `ℂ`. |
 | `Q1Paper/PaperV/RankMinor.lean` | 2 | 0 | — | §III, the rank-minor bridge. |
