@@ -42,6 +42,31 @@ theorem vIndexOf_spec {d' : ℕ} (j0 : Fin d') (h : 1 ≤ d')
   have heq := (finSuccAboveEquiv p).apply_symm_apply x
   exact congrArg Subtype.val heq
 
+/-- Build a `v` with `v_{j0}=1` from its `d'-1` free coordinates (aligned to `Fin (n+1)`). -/
+noncomputable def vOfFree {K : Type*} [One K] {n : ℕ} (j0 : Fin (n + 1))
+    (vFree : Fin n → K) : Fin (n + 1) → K :=
+  Fin.insertNth j0 1 vFree
+
+@[simp] theorem vOfFree_self {K : Type*} [One K] {n : ℕ} (j0 : Fin (n + 1))
+    (vFree : Fin n → K) : vOfFree j0 vFree j0 = 1 := by
+  simp [vOfFree, Fin.insertNth_apply_same]
+
+@[simp] theorem vOfFree_succAbove {K : Type*} [One K] {n : ℕ} (j0 : Fin (n + 1))
+    (vFree : Fin n → K) (i : Fin n) :
+    vOfFree j0 vFree (j0.succAbove i) = vFree i := by
+  simp [vOfFree, Fin.insertNth_apply_succAbove]
+
+/-- Any `v` with `v_{j0}=1` is recovered from its free coordinates. -/
+theorem vOfFree_extract {K : Type*} [One K] {n : ℕ} (j0 : Fin (n + 1)) (v : Fin (n + 1) → K)
+    (hv : v j0 = 1) :
+    vOfFree j0 (fun i => v (j0.succAbove i)) = v := by
+  funext j
+  rcases Fin.eq_self_or_eq_succAbove j0 j with rfl | ⟨i, rfl⟩
+  · rw [vOfFree_self]
+    exact hv.symm
+  · simp
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.vIndexOf_spec
+#print axioms Q1Paper.PaperV.vOfFree_extract
