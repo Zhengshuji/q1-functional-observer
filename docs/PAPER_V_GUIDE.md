@@ -99,9 +99,10 @@ be cited as part of the 79 audited declarations.
 | `ChartElimination.lean` | per-chart `F_c` and the nonzero total product |
 | `Specialization.lean` | specialization of polynomial identities along algebra homomorphisms |
 | `AwayEval.lean` | evaluation of `Localization.Away s` when `s ≠ 0` |
+| `AwayChart.lean` | first `Away hw` chart parameters (`α`, normalised `v`) |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by
-`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All seventeen
+`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All eighteen
 files above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
 parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
 chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich
