@@ -74,6 +74,28 @@ complete, which is a strictly smaller set.
 `Q1Paper/PaperV/MainTheorems.lean` records this split; `Q1Paper/PaperV/Claims.lean` says it
 item by item.  Nothing is silently omitted.
 
+## Theorem 13 research progress (experimental, outside the 79)
+
+The following files are compiled in CI as **standalone research kernels**.  They are *not*
+imported by `MainTheorems.lean`, *not* in `ClaimsCheck.lean`/`Audit.lean`, and therefore must not
+be cited as part of the 79 audited declarations.
+
+| File | Content |
+|---|---|
+| `ParamField.lean` | `trdeg_ℂ ℂ(t₁,…,t_N) = N` |
+| `AlgebraicDependence.lean` | `#ι > trdeg ⇒` a nonzero polynomial relation |
+| `ChartParam.lean` | pivot row solve and the matrix identity `(αX−B₀)v = Y(Mv)` |
+| `ImageCoordRing.lean` | `K[Y] ↠ adjoin(range y)` and its trdeg bound |
+| `Dependence.lean` | `paramCount = qa−q+d' < qa` and the resulting nonzero relation |
+| `ChartIndex.lean` | parameter index type, cardinality, `chartEquiv`/`chartVar` |
+
+Status language: **Experimental** = compiles standalone; **Integrated** = imported by
+`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All six files
+above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
+parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
+chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich
+factor/irreducibility argument.
+
 ## What is certified exactly
 
 `verification/fibre.py` decides the three examples of §V in exact rational arithmetic:

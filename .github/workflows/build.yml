@@ -28,6 +28,7 @@ jobs:
       - name: Paper II entry point and audit
         run: |
           lake build Q1Paper.PaperII.MainTheorems
+          lake build Q1Paper.PaperII.Complexity Q1Paper.PaperII.Appendix
           lake env lean Q1Paper/PaperII/ClaimsCheck.lean
           lake build Q1Paper.PaperII.Read.All
           lake env lean Q1Paper/PaperII/Audit.lean > paperII_audit.log
