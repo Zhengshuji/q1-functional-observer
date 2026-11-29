@@ -88,9 +88,10 @@ be cited as part of the 79 audited declarations.
 | `ImageCoordRing.lean` | `K[Y] ↠ adjoin(range y)` and its trdeg bound |
 | `Dependence.lean` | `paramCount = qa−q+d' < qa` and the resulting nonzero relation |
 | `ChartIndex.lean` | parameter index type, cardinality, `chartEquiv`/`chartVar` |
+| `ChartRational.lean` | `vIndexOf`: free `v` index in the chart `v_{j0}=1` |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by
-`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All six files
+`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All seven files
 above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
 parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
 chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich

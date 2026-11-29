@@ -44,7 +44,8 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `chartParam_incidence` | `(αX−B₀−YM)v = 0` | done (`ChartParam.lean`) |
 | `pivotSolve_surjective` | a row satisfying `Σ Y_r w_r = c` is recovered from its free entries | done (`ChartParam.lean`) |
 | `chartParam_surjective` | any matrix satisfying all row equations is recovered by the chart | done (`ChartParam.lean`) |
-| rational chart map | `α, v, Y_free` as functions of `ChartParams` in `ParamFrac` | **missing** |
+| `vIndexOf` | free index of `v_j` in the chart `v_{j0}=1` | done (`ChartRational.lean`) |
+| rational chart map | `α, v, Y_free` as functions of `ChartParams` in `ParamFrac` | **missing** (`v` index done) |
 | `chartMap_spec` | the rational chart map satisfies incidence | **missing** (field-level done) |
 | `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | **missing** (field-level done) |
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | **missing** |
