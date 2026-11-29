@@ -42,8 +42,11 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `paramCount_lt` | `qa - q + d' < qa` | done (`Dependence.lean`) |
 | `chartParam_row_identity` | `(αX−B₀)v = Y(Mv)` | done (`ChartParam.lean`) |
 | `chartParam_incidence` | `(αX−B₀−YM)v = 0` | done (`ChartParam.lean`) |
-| `chartMap_spec` | the rational chart map satisfies incidence | **missing** |
-| `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | **missing** |
+| `pivotSolve_surjective` | a row satisfying `Σ Y_r w_r = c` is recovered from its free entries | done (`ChartParam.lean`) |
+| `chartParam_surjective` | any matrix satisfying all row equations is recovered by the chart | done (`ChartParam.lean`) |
+| rational chart map | `α, v, Y_free` as functions of `ChartParams` in `ParamFrac` | **missing** |
+| `chartMap_spec` | the rational chart map satisfies incidence | **missing** (field-level done) |
+| `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | **missing** (field-level done) |
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | **missing** |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
 | `exists_dependence_of_chart` | nonzero `F` from the trdeg count | done (`Dependence.lean`) |
