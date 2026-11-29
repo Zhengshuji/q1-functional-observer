@@ -51,6 +51,41 @@ noncomputable def chartParam {K : Type*} [Field K] {q a : ℕ} (l : Fin a)
     (yfree : Fin q → Fin a → K) : Fin q → Fin a → K :=
   fun i => pivotSolve l w (c i) hw (yfree i)
 
+/-- **Surjectivity of the pivot chart.**  If a row `Y` satisfies `∑ r, Y r * w r = c` and
+`w l ≠ 0`, then it is recovered from its free coordinates by `pivotSolve`. -/
+theorem pivotSolve_surjective {K : Type*} [Field K] {a : ℕ} (l : Fin a)
+    (w : Fin a → K) (c : K) (hw : w l ≠ 0) (Y : Fin a → K)
+    (hY : (∑ r, Y r * w r) = c) :
+    pivotSolve l w c hw (fun r => if r = l then 0 else Y r) = Y := by
+  classical
+  funext r
+  by_cases hr : r = l
+  · rw [hr]
+    simp only [pivotSolve, if_pos]
+    have hfree : (∑ x ∈ Finset.univ.erase l, (if x = l then 0 else Y x) * w x) =
+        ∑ x ∈ Finset.univ.erase l, Y x * w x := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      have hxl : x ≠ l := (Finset.mem_erase.mp hx).1
+      simp [hxl]
+    rw [hfree]
+    have hsplit : c = Y l * w l + ∑ x ∈ Finset.univ.erase l, Y x * w x := by
+      rw [← hY, ← Finset.sum_erase_add _ _ (Finset.mem_univ l)]
+      ring
+    rw [hsplit]
+    field_simp [hw]
+    ring
+  · simp [pivotSolve, hr]
+
+/-- **Chart surjectivity.**  Any matrix `Y` satisfying all row equations is recovered by
+`chartParam` from its free entries. -/
+theorem chartParam_surjective {K : Type*} [Field K] {q a : ℕ} (l : Fin a)
+    (w : Fin a → K) (c : Fin q → K) (hw : w l ≠ 0) (Y : Fin q → Fin a → K)
+    (hY : ∀ i, (∑ r, Y i r * w r) = c i) :
+    chartParam l w c hw (fun i r => if r = l then 0 else Y i r) = Y := by
+  funext i
+  exact pivotSolve_surjective l w (c i) hw (Y i) (hY i)
+
 /-- Every row of the chart parameterisation satisfies its incidence equation. -/
 theorem chartParam_spec {K : Type*} [Field K] {q a : ℕ} (l : Fin a)
     (w : Fin a → K) (c : Fin q → K) (hw : w l ≠ 0)
@@ -95,6 +130,8 @@ end MatrixIdentity
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.pivotSolve_spec
+#print axioms Q1Paper.PaperV.pivotSolve_surjective
 #print axioms Q1Paper.PaperV.chartParam_spec
+#print axioms Q1Paper.PaperV.chartParam_surjective
 #print axioms Q1Paper.PaperV.chartParam_row_identity
 #print axioms Q1Paper.PaperV.chartParam_incidence
