@@ -57,8 +57,8 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | done in existential form (`ChartCover.cover_raw`, `cover_indexed`) |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
 | `exists_dependence_of_chart` | nonzero `F` from the trdeg count | done (`Dependence.lean`) |
-| `chart_image_polynomial_relation` | nonzero `F_c` vanishes on chart image | **missing** (needs `chartMap` + dependence) |
-| `incidence_image_proper` | `Z ⊊ 𝔸^{qa}` via `∏ F_c ≠ 0` | **missing** |
+| `chart_image_polynomial_relation` | nonzero `F_c` vanishes on chart image | done in parameter-field form (`exists_chart_elimination`) |
+| `incidence_image_proper` | `Z ⊊ 𝔸^{qa}` via `∏ F_c ≠ 0` | **partial**: `totalElimination_ne_zero` done; vanishing on `Z` missing |
 | specialization/denominator clearing | rational identity at actual points | **missing** |
 | finite monic factors / irreducibility | fixed spectral factor | **missing** (paper proof only) |
 

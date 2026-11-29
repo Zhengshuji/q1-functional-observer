@@ -131,6 +131,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/AlgebraicDependence.lean` | 1 | 0 | — | nonzero polynomial relation over `K`. |
 | `Q1Paper/PaperV/Audit.lean` | 0 | 0 | — | The axiom footprint of every declaration of Paper V's Lean development. |
 | `Q1Paper/PaperV/ChartCover.lean` | 11 | 0 | — | `v_{j0}=1`, `(Mv)_l ≠ 0`.  The finite choice of `j0,l` is a separate coordinate-existence step. |
+| `Q1Paper/PaperV/ChartElimination.lean` | 5 | 0 | — | (in the fraction field). |
 | `Q1Paper/PaperV/ChartEmbed.lean` | 3 | 0 | — | `extractYFree` reads them back via `l.succAbove`. |
 | `Q1Paper/PaperV/ChartFlatten.lean` | 2 | 0 | — | kernel (`exists_dependence_of_chart`) can be applied to the chart parameterisation. |
 | `Q1Paper/PaperV/ChartIndex.lean` | 4 | 0 | — | * `Fin q × Fin (a-1)` for the free entries of `Y` (one pivot column per row is solved). |

@@ -36,7 +36,7 @@ jobs:
       - name: Paper V entry point and audit
         run: |
           lake build Q1Paper.PaperV.MainTheorems
-          lake build Q1Paper.PaperV.ParamField Q1Paper.PaperV.AlgebraicDependence Q1Paper.PaperV.ChartParam Q1Paper.PaperV.Dependence Q1Paper.PaperV.ChartIndex Q1Paper.PaperV.ChartRational Q1Paper.PaperV.ChartMap Q1Paper.PaperV.ChartEmbed Q1Paper.PaperV.ChartPoint Q1Paper.PaperV.ChartScale Q1Paper.PaperV.ChartCover
+          lake build Q1Paper.PaperV.ParamField Q1Paper.PaperV.AlgebraicDependence Q1Paper.PaperV.ChartParam Q1Paper.PaperV.Dependence Q1Paper.PaperV.ChartIndex Q1Paper.PaperV.ChartRational Q1Paper.PaperV.ChartMap Q1Paper.PaperV.ChartEmbed Q1Paper.PaperV.ChartPoint Q1Paper.PaperV.ChartScale Q1Paper.PaperV.ChartCover Q1Paper.PaperV.ChartElimination
           lake env lean Q1Paper/PaperV/ClaimsCheck.lean
           lake build Q1Paper.PaperV.Read.All
           lake env lean Q1Paper/PaperV/Audit.lean > paperV_audit.log
@@ -62,6 +62,7 @@ jobs:
           lake env lean Q1Paper/PaperV/ChartScale.lean
           lake env lean Q1Paper/PaperV/ChartCover.lean
           lake env lean Q1Paper/PaperV/ChartFlatten.lean
+          lake env lean Q1Paper/PaperV/ChartElimination.lean
       - name: Claim and module indexes (Paper I and Paper II)
         run: |
           lake env lean Q1Paper/PaperI/S00_Interface/ClaimsCheck.lean
