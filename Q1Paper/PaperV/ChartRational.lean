@@ -66,6 +66,16 @@ theorem vOfFree_extract {K : Type*} [One K] {n : ℕ} (j0 : Fin (n + 1)) (v : Fi
     exact hv.symm
   · simp
 
+/-- Version of `vOfFree` for an arbitrary `d'` (with the canonical cast to `(d'-1)+1`). -/
+noncomputable def vOfFree' {K : Type*} [One K] {d' : ℕ} (hd : 1 ≤ d')
+    (j0 : Fin d') (vFree : Fin (d' - 1) → K) : Fin d' → K :=
+  let hn : (d' - 1) + 1 = d' := Nat.sub_add_cancel hd
+  fun j => vOfFree (j0.cast hn.symm) vFree (j.cast hn.symm)
+
+@[simp] theorem vOfFree'_self {K : Type*} [One K] {d' : ℕ} (hd : 1 ≤ d')
+    (j0 : Fin d') (vFree : Fin (d' - 1) → K) : vOfFree' hd j0 vFree j0 = 1 := by
+  simp [vOfFree']
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.vIndexOf_spec
