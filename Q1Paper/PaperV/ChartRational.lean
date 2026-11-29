@@ -76,6 +76,25 @@ noncomputable def vOfFree' {K : Type*} [One K] {d' : ℕ} (hd : 1 ≤ d')
     (j0 : Fin d') (vFree : Fin (d' - 1) → K) : vOfFree' hd j0 vFree j0 = 1 := by
   simp [vOfFree']
 
+/-- Read the free coordinates of `v` (with `v_{j0}=1`). -/
+noncomputable def extractVFree' {K : Type*} {d' : ℕ} (hd : 1 ≤ d')
+    (j0 : Fin d') (v : Fin d' → K) : Fin (d' - 1) → K :=
+  let hn : (d' - 1) + 1 = d' := Nat.sub_add_cancel hd
+  fun i => v (Fin.cast hn ((j0.cast hn.symm).succAbove i))
+
+/-- `vOfFree'` is a left inverse of `extractVFree'` on the chart `v_{j0}=1`. -/
+theorem vOfFree'_extract {K : Type*} [One K] {d' : ℕ} (hd : 1 ≤ d')
+    (j0 : Fin d') (v : Fin d' → K) (hv : v j0 = 1) :
+    vOfFree' hd j0 (extractVFree' hd j0 v) = v := by
+  funext j
+  let hn : (d' - 1) + 1 = d' := Nat.sub_add_cancel hd
+  let v' : Fin ((d' - 1) + 1) → K := fun x => v (Fin.cast hn x)
+  have hv' : v' (j0.cast hn.symm) = 1 := by
+    simpa [v'] using hv
+  have h := vOfFree_extract (K := K) (n := d' - 1) (j0 := j0.cast hn.symm) (v := v') hv'
+  have hj := congrFun h (j.cast hn.symm)
+  simpa [vOfFree', extractVFree', v', hn] using hj
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.vIndexOf_spec
