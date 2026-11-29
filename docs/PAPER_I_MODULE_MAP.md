@@ -145,6 +145,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/CriticalSet.lean` | 2 | 0 | — | §IV, the finiteness of the critical set `A` in the proof of Theorem 13. |
 | `Q1Paper/PaperV/Dependence.lean` | 3 | 0 | — | since `q > d'` and `a ≤ d'`, `N < qa`, so the `qa` image coordinates are algebraically dependent. |
 | `Q1Paper/PaperV/DiagonalComponents.lean` | 25 | 0 | — | Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case). |
+| `Q1Paper/PaperV/EliminationProduct.lean` | 2 | 0 | — | polynomials have a nonzero product, and the product vanishes wherever one factor vanishes. |
 | `Q1Paper/PaperV/Enumeration.lean` | 2 | 0 | — | §V, the logical skeleton of Theorem 22's enumeration. |
 | `Q1Paper/PaperV/FamilyGcd.lean` | 3 | 0 | — | §III, the finite-family form of the criterion's algebraic core. |
 | `Q1Paper/PaperV/Fibre.lean` | 6 | 0 | — | §II, Theorem 2 (**the fibre is a coset of `T ⊓ U`**). |
