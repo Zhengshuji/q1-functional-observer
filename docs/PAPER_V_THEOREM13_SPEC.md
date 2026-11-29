@@ -53,7 +53,7 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `prod_ne_zero_of_ne_zero` | finite product of nonzero elimination polynomials | done (`EliminationProduct.lean`) |
 | `scaleV`/`incidence_scale_iff` | projective scaling normalises `v_{j0}=1` and preserves incidence | done (`ChartScale.lean`) |
 | `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | done (`ChartPoint.chartMap_surjective`) |
-| `chartCover_incidence` | finitely many charts cover `Mv≠0` | done in existential form (`ChartCover.cover_raw`) |
+| `chartCover_incidence` | finitely many charts cover `Mv≠0` | done in existential form (`ChartCover.cover_raw`, `cover_indexed`) |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
 | `exists_dependence_of_chart` | nonzero `F` from the trdeg count | done (`Dependence.lean`) |
 | `chart_image_polynomial_relation` | nonzero `F_c` vanishes on chart image | **missing** (needs `chartMap` + dependence) |

@@ -94,7 +94,7 @@ be cited as part of the 79 audited declarations.
 | `ChartPoint.lean` | `ChartInput`/`ChartDomain`/`ChartPoint`, `chartMap`, `chartMap_surjective` |
 | `EliminationProduct.lean` | finite product of nonzero elimination polynomials |
 | `ChartScale.lean` | projective scaling of `v` preserves incidence and normalises `v_{j0}=1` |
-| `ChartCover.lean` | raw point normalization and `cover_raw` (every raw point lies in some chart) |
+| `ChartCover.lean` | raw point normalization, `cover_raw`, and the chosen finite chart index |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by
 `MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All thirteen

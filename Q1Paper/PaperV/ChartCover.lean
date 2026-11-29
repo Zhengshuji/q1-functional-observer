@@ -67,8 +67,50 @@ theorem cover_raw {q a d' : ℕ} {ha1 : 1 ≤ a} {ha : a ≤ d'}
     (normalizePoint (ha1 := ha1) (ha := ha) p j0 l hvj hwl)
   exact ⟨j0, l, hvj, hwl, x, hx⟩
 
+/-- The finite chart index. -/
+abbrev ChartIndex (d' a : ℕ) : Type := Fin d' × Fin a
+
+/-- A chosen nonzero coordinate of `v`. -/
+noncomputable def chosenJ0 {q a d' : ℕ} {X B0 : Fin q → Fin d' → ℂ}
+    {M : Fin a → Fin d' → ℂ} (p : RawChartPoint X B0 M) : Fin d' :=
+  Classical.choose (exists_apply_ne_zero p.hv)
+
+theorem chosenJ0_spec {q a d' : ℕ} {X B0 : Fin q → Fin d' → ℂ}
+    {M : Fin a → Fin d' → ℂ} (p : RawChartPoint X B0 M) :
+    p.v (chosenJ0 p) ≠ 0 :=
+  Classical.choose_spec (exists_apply_ne_zero p.hv)
+
+/-- A chosen nonzero coordinate of `Mv`. -/
+noncomputable def chosenL {q a d' : ℕ} {X B0 : Fin q → Fin d' → ℂ}
+    {M : Fin a → Fin d' → ℂ} (p : RawChartPoint X B0 M) : Fin a :=
+  Classical.choose (exists_apply_ne_zero p.hw)
+
+theorem chosenL_spec {q a d' : ℕ} {X B0 : Fin q → Fin d' → ℂ}
+    {M : Fin a → Fin d' → ℂ} (p : RawChartPoint X B0 M) :
+    chartW (liftM M) p.v (chosenL p) ≠ 0 :=
+  Classical.choose_spec (exists_apply_ne_zero p.hw)
+
+/-- Every raw point lies in the image of its chosen chart. -/
+theorem cover_indexed {q a d' : ℕ} {ha1 : 1 ≤ a} {ha : a ≤ d'}
+    {X B0 : Fin q → Fin d' → ℂ} {M : Fin a → Fin d' → ℂ}
+    (p : RawChartPoint X B0 M) :
+    ∃ x : ChartDomain (q := q) ha1 ha M (chosenJ0 p) (chosenL p),
+      chartMap (q := q) ha1 ha X B0 M (chosenJ0 p) (chosenL p) x =
+        normalizePoint (ha1 := ha1) (ha := ha) p (chosenJ0 p) (chosenL p)
+          (chosenJ0_spec p) (chosenL_spec p) := by
+  obtain ⟨x, hx⟩ := chartMap_surjective (q := q) ha1 ha X B0 M (chosenJ0 p) (chosenL p)
+    (normalizePoint (ha1 := ha1) (ha := ha) p (chosenJ0 p) (chosenL p)
+      (chosenJ0_spec p) (chosenL_spec p))
+  exact ⟨x, hx⟩
+
+/-- The chosen chart index of a raw point. -/
+noncomputable def chartIndex {q a d' : ℕ} {X B0 : Fin q → Fin d' → ℂ}
+    {M : Fin a → Fin d' → ℂ} (p : RawChartPoint X B0 M) : ChartIndex d' a :=
+  (chosenJ0 p, chosenL p)
+
 end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.exists_apply_ne_zero
 #print axioms Q1Paper.PaperV.normalizePoint
 #print axioms Q1Paper.PaperV.cover_raw
+#print axioms Q1Paper.PaperV.cover_indexed
