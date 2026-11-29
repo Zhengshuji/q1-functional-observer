@@ -94,9 +94,10 @@ be cited as part of the 79 audited declarations.
 | `ChartPoint.lean` | `ChartInput`/`ChartDomain`/`ChartPoint`, `chartMap`, `chartMap_surjective` |
 | `EliminationProduct.lean` | finite product of nonzero elimination polynomials |
 | `ChartScale.lean` | projective scaling of `v` preserves incidence and normalises `v_{j0}=1` |
+| `ChartCover.lean` | raw point normalization and `cover_raw` (every raw point lies in some chart) |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by
-`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All twelve
+`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All thirteen
 files above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
 parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
 chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich

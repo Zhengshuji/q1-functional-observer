@@ -25,7 +25,7 @@ python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperII_audit.log" Q1Pap
 
 # 2c. Paper V
 lake build Q1Paper.PaperV.MainTheorems
-lake build Q1Paper.PaperV.ParamField Q1Paper.PaperV.AlgebraicDependence Q1Paper.PaperV.ChartParam Q1Paper.PaperV.Dependence Q1Paper.PaperV.ChartIndex Q1Paper.PaperV.ChartRational Q1Paper.PaperV.ChartMap Q1Paper.PaperV.ChartEmbed Q1Paper.PaperV.ChartPoint
+lake build Q1Paper.PaperV.ParamField Q1Paper.PaperV.AlgebraicDependence Q1Paper.PaperV.ChartParam Q1Paper.PaperV.Dependence Q1Paper.PaperV.ChartIndex Q1Paper.PaperV.ChartRational Q1Paper.PaperV.ChartMap Q1Paper.PaperV.ChartEmbed Q1Paper.PaperV.ChartPoint Q1Paper.PaperV.ChartScale Q1Paper.PaperV.ChartCover
 lake env lean Q1Paper/PaperV/ClaimsCheck.lean
 lake build Q1Paper.PaperV.Read.All
 lake env lean Q1Paper/PaperV/Audit.lean > "${TMPDIR:-/tmp}/paperV_audit.log"
@@ -49,6 +49,7 @@ lake env lean Q1Paper/PaperV/ChartEmbed.lean > "${TMPDIR:-/tmp}/paperV_chartembe
 lake env lean Q1Paper/PaperV/ChartPoint.lean > "${TMPDIR:-/tmp}/paperV_chartpoint.log"
 lake env lean Q1Paper/PaperV/EliminationProduct.lean > "${TMPDIR:-/tmp}/paperV_elimprod.log"
 lake env lean Q1Paper/PaperV/ChartScale.lean > "${TMPDIR:-/tmp}/paperV_chartscale.log"
+lake env lean Q1Paper/PaperV/ChartCover.lean > "${TMPDIR:-/tmp}/paperV_chartcover.log"
 
 # 3. the generated indexes must match the sources
 python3 scripts/generate_paperI_claims.py --check
