@@ -50,7 +50,7 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `chartMap_spec` | the rational chart map satisfies incidence | done (`chartY_incidence`) |
 | `embedYFree`/`extractYFree` | free `Y` embedding and recovery away from the pivot | done (`ChartEmbed.lean`) |
 | `ChartInput`/`ChartDomain`/`ChartPoint` | parameter assignment, open domain, chart point; `chartMap` on the domain | done (`ChartPoint.lean`) |
-| `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | **missing** (field-level done) |
+| `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | done (`ChartPoint.chartMap_surjective`) |
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | **missing** |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
 | `exists_dependence_of_chart` | nonzero `F` from the trdeg count | done (`Dependence.lean`) |

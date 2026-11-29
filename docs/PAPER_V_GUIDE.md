@@ -91,7 +91,7 @@ be cited as part of the 79 audited declarations.
 | `ChartRational.lean` | `vIndexOf`: free `v` index in the chart `v_{j0}=1` |
 | `ChartMap.lean` | rational chart map `α,v,Y_free` from `ChartParams`, with `chartY_incidence` |
 | `ChartEmbed.lean` | `embedYFree`/`extractYFree` and their recovery lemma |
-| `ChartPoint.lean` | `ChartInput`/`ChartDomain`/`ChartPoint` and `chartMap` |
+| `ChartPoint.lean` | `ChartInput`/`ChartDomain`/`ChartPoint`, `chartMap`, `chartMap_surjective` |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by
 `MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All ten files
