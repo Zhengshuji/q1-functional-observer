@@ -449,7 +449,9 @@ the rows having disjoint sets of unknowns. \emph{(ii) The open part.} Let
 \mathcal I^{\circ}=\{(Y,\alpha,[v])\in\mathcal I:\ Mv\ne0\}.
 \end{equation}
 On $\mathcal I^{\circ}$ the projection to $\mathbb A^{1}\times\mathbb P^{d'-1}$ has all fibres of
-dimension $qa-q$, and the base has dimension $1+(d'-1)=d'$; hence
+dimension $qa-q$, and the base has dimension $1+(d'-1)=d'$. By the standard fibre-dimension
+inequality for constructible sets (the fibre dimension is upper semicontinuous, so the total
+dimension is at most base plus fibre),
 \begin{equation}\label{eq:dimI}
 \dim\mathcal I^{\circ}\le qa-q+d'<qa .
 \end{equation}
@@ -476,8 +478,12 @@ root of a point outside $Z$ is a root of $\varphi$. Let $g$ be the gcd over $F$ 
 $k=\deg g\le d'$. Since $U$ is bad, $k\ge1$: if $k=0$ then Theorem~\ref{thm:criterion} would give a
 fibre point at which the minors are coprime, contradicting badness. Let $G=Dg\in\mathbb C[Y][\lambda]$
 be a representative with denominator $D\ne0$ and $\operatorname{lc}_\lambda G=D$ (clearing denominators
-of the monic $g$; no primitivity is needed). For $Y$ outside $Z$ and outside the zero set
-of $D$ --- a dense open set --- the normalised polynomial $G(Y,\cdot)/D(Y)$ is monic of degree $k$ and is a
+of the monic $g$; no primitivity is needed). For each minor $f_j$ we have $g\mid f_j$ in $F[\lambda]$;
+write $f_j=g\,h_j$ and choose a nonzero $E_j\in\mathbb C[Y]$ with $E_jh_j\in\mathbb C[Y][\lambda]$.
+Put $E_0=\prod_j E_j$ (a finite product, hence nonzero). Then
+$E_0D\,f_j=G\,H_j$ with $H_j\in\mathbb C[Y][\lambda]$, so on the dense open set where $D E_0\ne0$
+the specialised $G(Y,\cdot)$ divides every $f_j(Y,\cdot)$; as $\operatorname{lc}_\lambda G(Y,\cdot)=D(Y)\ne0$,
+the normalised polynomial $G(Y,\cdot)/D(Y)$ is monic of degree $k$ and is a
 \emph{common divisor} of the specialised minors (not necessarily their gcd, which can be strictly larger);
 each of its roots lies in $A$ by the previous paragraph, so it divides $\varphi$. A monic polynomial of
 degree $k$ that divides a fixed polynomial has only finitely many possibilities; hence $G(Y,\cdot)$
@@ -488,8 +494,8 @@ It remains to produce a single parameter-free root, and here irreducibility does
 $\alpha\in A$ let
 $$E_\alpha=\{Y\in\mathbb C^{qa}:\ \text{every }d'\text{-minor of }P(Y,\cdot)\text{ vanishes at }
 \alpha\}.$$
-Each $E_\alpha$ is closed, and by the previous paragraph the dense open set $O:=\{Y\notin Z\}$ is
-contained in $\bigcup_{\alpha\in A}E_\alpha$. Since $\overline O=\mathbb C^{qa}$ and the union is closed,
+Each $E_\alpha$ is closed, and by the previous paragraph the dense open set
+$O:=\{Y\notin Z,\ D(Y)E_0(Y)\ne0\}$ is contained in $\bigcup_{\alpha\in A}E_\alpha$. Since $\overline O=\mathbb C^{qa}$ and the union is closed,
 $\bigcup_{\alpha\in A}E_\alpha=\mathbb C^{qa}$; as $\mathbb C^{qa}$ is irreducible and $A$ is finite, one of
 the closed sets $E_{\alpha_0}$ must be all of $\mathbb C^{qa}$. Hence every
 $d'$-minor vanishes \emph{identically} at $\alpha_0$, i.e.\ $\lambda-\alpha_0$ divides $g$ in
