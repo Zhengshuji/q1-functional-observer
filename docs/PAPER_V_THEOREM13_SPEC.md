@@ -48,6 +48,7 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `vOfFree` | normalization `v_{j0}=1` and recovery from free coordinates | done (`ChartRational.lean`) |
 | rational chart map | `α, v, Y_free` as functions of `ChartParams` in `ParamFrac` | done (`ChartMap.lean`, conditional `(Mv)_l≠0`) |
 | `chartMap_spec` | the rational chart map satisfies incidence | done (`chartY_incidence`) |
+| `embedYFree`/`extractYFree` | free `Y` embedding and recovery away from the pivot | done (`ChartEmbed.lean`) |
 | `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | **missing** (field-level done) |
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | **missing** |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
