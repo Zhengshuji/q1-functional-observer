@@ -143,6 +143,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/FibreDim.lean` | 5 | 0 | — | subspace `S` has dimension `q * dim S`**. |
 | `Q1Paper/PaperV/Gauss.lean` | 4 | 0 | — | §III, the Gauss step of Theorem 4's necessity direction. |
 | `Q1Paper/PaperV/GcdRoot.lean` | 5 | 0 | — | §III, the algebraic core of the criterion: **no common root ⟺ the gcd is a unit**. |
+| `Q1Paper/PaperV/IncidenceFiberDim.lean` | 3 | 0 | — | combination `Y * w` vanishes has dimension `q * (a - 1)`. |
 | `Q1Paper/PaperV/Invariant.lean` | 3 | 0 | — | `U` into `U`**, i.e. `U` is `Z''`-invariant. |
 | `Q1Paper/PaperV/KerRank.lean` | 2 | 0 | — | §IV, Proposition 17 — the linear-algebra kernel of **column dependence**. |
 | `Q1Paper/PaperV/LeadingCoeff.lean` | 4 | 0 | — | §III, the leading coefficient step behind Theorem 4. |
