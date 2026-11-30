@@ -23,6 +23,7 @@ paper/          the paper: .tex and .pdf only
                 paper_I_dec            decision complexity (Paper I)
                 paper_II_minorder      minimum order (Paper II)
                 paper_V_fibre          the free-row fibre (Paper V)
+                zh/                    Chinese reading versions (must track the .tex/PDF)
 docs/           five documents: the entry point, the mathematics, and the two maps
                 START_HERE.md                  **start here** — what this repo is, how to verify it
                 CONVENTIONS.md                 the rules: what is published, how to name, verify

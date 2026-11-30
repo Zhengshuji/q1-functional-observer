@@ -19,6 +19,15 @@ published**; they stay in the working copy and are listed in `.gitignore`:
 
 `paper/` holds `.tex` and `.pdf` only.  The `.tex` is the single source of truth for the paper.
 
+### 1.1 Bilingual Chinese reports
+
+`paper/zh/*.zh.md` are reading/report versions, not sources.  They must track the English
+`.tex`/PDF: same section order, same theorem and equation numbers, same claims, hypotheses and
+limitations.  When the English source changes, update the corresponding Chinese section in the same
+commit, or mark the affected section as stale in the Chinese file; never let the Chinese version
+state a stronger claim than the PDF.  `scripts/check_zh_md.py` checks formatting only; semantic
+alignment is a review obligation.
+
 ## 2. How the Lean is written
 
 * **No `sorry`, ever.**  A statement that is not proved is not committed, and a half-finished file is
