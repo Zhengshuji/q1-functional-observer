@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/Sandwich.lean
+Q1Paper/PaperII/Reduction/Sandwich/Forward.lean
 
 Paper II's sandwich in the pair encoding: the forward direction, from a feasible
 design to a feasible subspace `W`, together with the dimension bound `t ≤ r`.
@@ -25,7 +25,7 @@ Reuses: `Q1Paper.claim4_sandwich` (`PaperI/S02_Subspace/Claims38.lean`),
 The converse (`feasible_to_decC`) and saturation are in `PaperII/Converse.lean`.
 -/
 
-import Q1Paper.PaperII.Interface
+import Q1Paper.PaperII.Bridges.PaperI.Encoding
 
 open Module Matrix
 

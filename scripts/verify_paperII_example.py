@@ -126,7 +126,7 @@ def main() -> int:
     assert g.is_number and sp.simplify(g) != 0, g
 
     # ---- the lambda = 0 slice, in the form Lean re-checks ----
-    # Q1Paper/PaperII/Appendix.lean records `appendixPencil0` (the pencil at lambda = 0) and the
+    # Q1Paper/PaperII/Appendix/Main.lean records `appendixPencil0` (the pencil at lambda = 0) and the
     # integer kernel vector below, and proves that the matrix kills it.  Pin that vector here so
     # the two layers cannot drift apart.
     LEAN_KERNEL = [-390, 97, -22, 272, -419, 58, -252, 55]

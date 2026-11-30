@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/GraphExtract.lean
+Q1Paper/PaperII/Tightness/GraphExtraction/Main.lean
 
 Paper II, Proposition `prop:tight`, the converse direction — the setup.
 
@@ -24,7 +24,7 @@ Reuses: `Q1Subspace.mem_pi1`, `Q1Subspace.mem_pi2`,
 `LinearMap.finrank_range_add_finrank_ker`, `Submodule.exists_mem_ne_zero_of_ne_bot`.
 -/
 
-import Q1Paper.PaperII.GraphExtension
+import Q1Paper.PaperII.Tightness.GraphConstruction.Main
 
 open Module Matrix
 

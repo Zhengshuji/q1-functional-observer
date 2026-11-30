@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/Realification.lean
+Q1Paper/PaperII/RealDesigns/Realification.lean
 
 Real-design bridges: the real-compression lemma `real_compress` (upgrade of the
 complex-design results to the paper's real-design specification `DECℂ`), the
@@ -24,10 +24,10 @@ Next step: the compression itself — a real design of `r` rows re-realised with
 row space and complexifying.
 -/
 
-import Q1Paper.PaperII.Saturate
-import Q1Paper.PaperII.MinOrder
-import Q1Paper.PaperII.Tightness
-import Q1Paper.PaperII.Monotone
+import Q1Paper.PaperII.MinimumOrder.Saturation.Complex
+import Q1Paper.PaperII.MinimumOrder.Characterization.Complex
+import Q1Paper.PaperII.Tightness.Characterization
+import Q1Paper.PaperII.MinimumOrder.Monotonicity.Complex
 import Q1Paper.PaperI.API
 
 set_option maxHeartbeats 1000000

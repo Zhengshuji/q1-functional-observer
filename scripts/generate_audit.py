@@ -38,36 +38,39 @@ Generated from the `PaperII/` sources (declaration names only) by
 depend only on `propext`, `Classical.choice` and `Quot.sound`.
 -/
 
-import Q1Paper.PaperII.Interface
-import Q1Paper.PaperII.Sandwich
-import Q1Paper.PaperII.Monotone
-import Q1Paper.PaperII.LowerBound
-import Q1Paper.PaperII.Converse
-import Q1Paper.PaperII.Saturate
-import Q1Paper.PaperII.MinOrder
-import Q1Paper.PaperII.GraphExtension
-import Q1Paper.PaperII.GraphExtract
-import Q1Paper.PaperII.Realification
-import Q1Paper.PaperII.Tightness
-import Q1Paper.PaperII.RealGraph
-import Q1Paper.PaperII.FindLift
-import Q1Paper.PaperII.Complexity
-import Q1Paper.PaperII.Appendix
+import Q1Paper.PaperII.Bridges.PaperI.Encoding
+import Q1Paper.PaperII.Reduction.Sandwich.Forward
+import Q1Paper.PaperII.MinimumOrder.Monotonicity.Complex
+import Q1Paper.PaperII.SpectralLowerBound.Main
+import Q1Paper.PaperII.Reduction.Sandwich.Converse
+import Q1Paper.PaperII.MinimumOrder.Saturation.Complex
+import Q1Paper.PaperII.MinimumOrder.Characterization.Complex
+import Q1Paper.PaperII.Tightness.GraphConstruction.Main
+import Q1Paper.PaperII.Tightness.GraphExtraction.Main
+import Q1Paper.PaperII.RealDesigns.Realification
+import Q1Paper.PaperII.Tightness.Characterization
+import Q1Paper.PaperII.RealDesigns.Graph
+import Q1Paper.PaperII.Algorithms.FIND.Lift
+import Q1Paper.PaperII.Algorithms.OPT.BinarySearch
+import Q1Paper.PaperII.Appendix.Main
 
 """
 
 
 def collect() -> dict[str, list[str]]:
     per_file: dict[str, list[str]] = {}
-    for name in sorted(os.listdir(DIR)):
-        if not name.endswith(".lean") or name in SKIP:
-            continue
-        got = []
-        for line in io.open(os.path.join(DIR, name), encoding="utf-8"):
-            m = DECL.match(line)
-            if m:
-                got.append(m.group(1))
-        per_file[name] = got
+    for base, dirs, files in os.walk(DIR):
+        dirs.sort()
+        for name in sorted(files):
+            if not name.endswith(".lean") or name in SKIP:
+                continue
+            got = []
+            for line in io.open(os.path.join(base, name), encoding="utf-8"):
+                m = DECL.match(line)
+                if m:
+                    got.append(m.group(1))
+            rel = os.path.relpath(os.path.join(base, name), DIR).replace(os.sep, "/")
+            per_file[rel] = got
     return per_file
 
 

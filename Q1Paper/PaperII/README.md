@@ -48,18 +48,18 @@ readers who do not know Lean) and `MODULES.md` (module → declarations).
 
 | module | role |
 |---|---|
-| `Interface.lean` | the interface: `IsFeasible`, the pair encoding, `t` |
-| `Sandwich.lean` | `W₀`, `T`, `W`, the sandwich, the real-compression lemma |
-| `Monotone.lean`, `Saturate.lean` | monotonicity and saturation of the decision predicate |
-| `MinOrder.lean` | `tMin`, `tMinSet`, `t_min ≤ r ↔ DEC (r₀+r)`, `t_min ≤ 2ℓ` |
-| `LowerBound.lean` | the spectral lower bound |
-| `Tightness.lean` | Proposition 3 for complex designs, both directions and the packaging |
-| `GraphExtension.lean`, `GraphExtract.lean` | `W(G,b)`, its pencil and its feasibility; the converse |
-| `Converse.lean` | the converse sandwich for complex designs |
-| `Realification.lean` | `DECℂ`, `UC`, `tMinC`, the real-compression step |
-| `RealGraph.lean` | the real↔complex bridges, the real sandwich converse, Proposition 3 for real designs |
-| `Complexity.lean` | the call count, the bisection algorithm and its correctness, `OPT` |
-| `Appendix.lean` | the appendix instance at `λ = 0` |
+| `Bridges/PaperI/Encoding.lean` | the interface: `IsFeasible`, the pair encoding, `t` |
+| `Reduction/Sandwich/Forward.lean` | `W₀`, `T`, `W`, the sandwich, the real-compression lemma |
+| `MinimumOrder/Monotonicity/Complex.lean`, `MinimumOrder/Saturation/Complex.lean` | monotonicity and saturation of the decision predicate |
+| `MinimumOrder/Characterization/Complex.lean` | `tMin`, `tMinSet`, `t_min ≤ r ↔ DEC (r₀+r)`, `t_min ≤ 2ℓ` |
+| `SpectralLowerBound/Main.lean` | the spectral lower bound |
+| `Tightness/Characterization.lean` | Proposition 3 for complex designs, both directions and the packaging |
+| `Tightness/GraphConstruction/Main.lean`, `Tightness/GraphExtraction/Main.lean` | `W(G,b)`, its pencil and its feasibility; the converse |
+| `Reduction/Sandwich/Converse.lean` | the converse sandwich for complex designs |
+| `RealDesigns/Realification.lean` | `DECℂ`, `UC`, `tMinC`, the real-compression step |
+| `RealDesigns/Graph.lean` | the real↔complex bridges, the real sandwich converse, Proposition 3 for real designs |
+| `Algorithms/OPT/BinarySearch.lean` | the call count, the bisection algorithm and its correctness, `OPT` |
+| `Appendix/Main.lean` | the appendix instance at `λ = 0` |
 | `Claims.lean`, `ClaimsCheck.lean` | the narrative claim table and its `#check`s |
 | `Audit.lean` | the generated axiom audit |
 
@@ -77,6 +77,6 @@ Not formalised, with reasons:
   pivot set), the sampling-point algorithm and its bit cost — the paper states all three as
   citations to the companion paper (`Remark rem:find-bit`), not as results of this paper;
 * the appendix instance's full certificate — exact rational arithmetic over 64 minors, done by
-  `scripts/verify_paperII_example.py`; `Appendix.lean` re-checks in Lean the `λ = 0` slice.
+  `scripts/verify_paperII_example.py`; `Appendix/Main.lean` re-checks in Lean the `λ = 0` slice.
 
 The paper-level map, including which item is proved where, is `docs/PAPER_II_PROOF_MAP.md`.

@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/GraphExtension.lean
+Q1Paper/PaperII/Tightness/GraphConstruction/Main.lean
 
 Paper II, Proposition `prop:tight`, the `(G, b)` construction: the graph-like subspace
 
@@ -22,7 +22,7 @@ Reuses: `Q1Subspace.pi1`, `pi2`, `piLam`, `mem_piLam`, `mem_pi2`,
 `LinearMap.finrank_range_add_finrank_ker`, `Submodule.mem_sup`.
 -/
 
-import Q1Paper.PaperII.LowerBound
+import Q1Paper.PaperII.SpectralLowerBound.Main
 
 open Module Matrix
 

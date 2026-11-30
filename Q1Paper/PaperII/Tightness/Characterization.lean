@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/Tightness.lean
+Q1Paper/PaperII/Tightness/Characterization.lean
 
 Paper II, Proposition `prop:tight`, the composed criterion (complex designs):
 `t_min = a − s₀ + 1` if and only if the prescribed subspace admits a one-dimensional
@@ -15,9 +15,9 @@ Contents.
 * `exists_graph_of_tMin_eq` — the `(⇒)` direction.
 -/
 
-import Q1Paper.PaperII.MinOrder
-import Q1Paper.PaperII.GraphExtension
-import Q1Paper.PaperII.GraphExtract
+import Q1Paper.PaperII.MinimumOrder.Characterization.Complex
+import Q1Paper.PaperII.Tightness.GraphConstruction.Main
+import Q1Paper.PaperII.Tightness.GraphExtraction.Main
 
 set_option maxHeartbeats 800000
 

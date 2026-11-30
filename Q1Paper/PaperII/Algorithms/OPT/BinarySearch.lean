@@ -1,7 +1,7 @@
 import Q1Paper.PaperII.MainTheorems
 
 /-!
-Q1Paper/PaperII/Complexity.lean
+Q1Paper/PaperII/Algorithms/OPT/BinarySearch.lean
 
 The numerical core of the paper's `O(log(l+2))` counting claim in the interface theorem:
 bisection over `N` candidates needs at most `Nat.log2 N + 1` halvings.

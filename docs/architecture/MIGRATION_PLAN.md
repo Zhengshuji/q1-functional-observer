@@ -1,6 +1,8 @@
 # 重构施工图：把 q1-functional-observer 变成以论文为主线的研究仓库
 
-状态：**Phase 0 完成，Phase 1 完成**（2026-11-30）。Phase 2 起为执行计划，尚未动文件。
+状态：**Phase 0–4 完成**（2026-11-30）。Phase 5 起为执行计划，文件尚未动。
+已落地：Phase 0 基线、Phase 1 清单、Phase 2a/2b（API + Core 7 个）、Phase 3（Paper I 五段式）、
+Phase 4（Paper II 分层，15 个文件）。
 配套材料：`LEAN_MODULE_INVENTORY.md`（217 行逐文件表）、`PYTHON_MODULE_INVENTORY.md`（34 行）、
 `IMPORT_GRAPH.md`（真实依赖证据）、`REFACTOR_BASELINE.md`（Phase 0 基线）。
 

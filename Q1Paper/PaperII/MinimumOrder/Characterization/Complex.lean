@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/MinOrder.lean
+Q1Paper/PaperII/MinimumOrder/Characterization/Complex.lean
 
 Paper II, Proposition `prop:minorder` (minimum order): `q_min = r₀ + t_min`, with
 `t_min = min { dim (W/W₀) : W feasible }`, and the a priori bound `t_min ≤ 2ℓ`,
@@ -28,8 +28,8 @@ Reuses: `DEC_to_feasible_c`, `feasible_to_DEC` (`Saturate.lean`, `Converse.lean`
 `pi2_pairRowSpace`, `rowSpace_mul_le`, `Nat.sInf_mem`, `Nat.sInf_le`.
 -/
 
-import Q1Paper.PaperII.Saturate
-import Q1Paper.PaperII.LowerBound
+import Q1Paper.PaperII.MinimumOrder.Saturation.Complex
+import Q1Paper.PaperII.SpectralLowerBound.Main
 
 open Module Matrix
 

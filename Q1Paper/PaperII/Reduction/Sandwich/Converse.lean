@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/Converse.lean
+Q1Paper/PaperII/Reduction/Sandwich/Converse.lean
 
 Paper II's sandwich, converse direction, for the complex-design predicate
 `PaperI.DEC` over `ℂ` (Paper I's field-generic predicate).
@@ -9,7 +9,7 @@ Paper II's sandwich, converse direction, for the complex-design predicate
 must be re-realized by a real design with `t = dim (W/W₀)` rows.  That argument is
 not in this file; here the free block is allowed to be complex, so that Paper I's
 `claim4_converse` applies directly through the column split `Φ`.  The real-design
-refinement is tracked in `workspace/paper_split/PAPER_II_LEAN_PLAN.md` §8.5.
+refinement is tracked in `docs/PAPER_II_PROOF_MAP.md`.
 
 Contents.
 * `WRc` — the pair row space `row[L N  L A N]` for a complex free block.
@@ -23,7 +23,7 @@ Reuses: `Q1Paper.claim4_converse` (`PaperI/S02_Subspace/Claim4Converse.lean`),
 `isFeasible_pairRowSpace_iff`, `t_le_iff`.
 -/
 
-import Q1Paper.PaperII.Sandwich
+import Q1Paper.PaperII.Reduction.Sandwich.Forward
 
 open Module Matrix
 

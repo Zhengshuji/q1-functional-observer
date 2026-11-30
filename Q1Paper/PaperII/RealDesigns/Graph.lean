@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/RealGraph.lean
+Q1Paper/PaperII/RealDesigns/Graph.lean
 
 Paper II, Proposition `prop:tight`: the complexification of a real graph extension.
 
@@ -13,8 +13,8 @@ image in the complex pair space.  This module builds that image:
 * `phiPair_mem_graphExt` -- it maps the real graph into the complex one.
 -/
 
-import Q1Paper.PaperII.Realification
-import Q1Paper.PaperII.GraphExtension
+import Q1Paper.PaperII.RealDesigns.Realification
+import Q1Paper.PaperII.Tightness.GraphConstruction.Main
 
 set_option maxHeartbeats 1000000
 

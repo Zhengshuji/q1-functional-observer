@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/FindLift.lean
+Q1Paper/PaperII/Algorithms/FIND/Lift.lean
 
 The rational generalized inverse and the exact chart lift used in FIND.
 -/

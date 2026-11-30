@@ -1,7 +1,7 @@
 import Q1Paper.PaperII.MainTheorems
 
 /-!
-Q1Paper/PaperII/Appendix.lean
+Q1Paper/PaperII/Appendix/Main.lean
 
 The appendix instance (`app:example`) at one point of the pencil.
 

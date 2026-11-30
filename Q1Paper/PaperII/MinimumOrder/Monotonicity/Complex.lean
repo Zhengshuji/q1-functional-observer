@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/Monotone.lean
+Q1Paper/PaperII/MinimumOrder/Monotonicity/Complex.lean
 
 Paper II, Claim `lem:monotone`, the monotone half: a feasible real design can be
 padded with zero rows, so `DECℂ r → DECℂ (r + c)`.
@@ -15,7 +15,7 @@ Reuses: `Q1Paper.pairRowSpace`, `Matrix.fromRows_mul`,
 `PaperI.DEC_complex_iff_compressed` (`PaperI/S01_Compression/CompressionMatrix.lean`).
 -/
 
-import Q1Paper.PaperII.Sandwich
+import Q1Paper.PaperII.Reduction.Sandwich.Forward
 
 open Module Matrix
 

@@ -6,8 +6,8 @@ this build instead of silently invalidating the claims table.
 -/
 
 import Q1Paper.PaperII.MainTheorems
-import Q1Paper.PaperII.Complexity
-import Q1Paper.PaperII.Appendix
+import Q1Paper.PaperII.Algorithms.OPT.BinarySearch
+import Q1Paper.PaperII.Appendix.Main
 
 -- §II  Standing results (from Paper I, reused)
 #check @Q1Paper.claim3_attainable

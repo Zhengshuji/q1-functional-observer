@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/LowerBound.lean
+Q1Paper/PaperII/SpectralLowerBound/Main.lean
 
 Paper II, Proposition `prop:lowerbound`, the spectral lower bound:
 `a + 1 ≤ s₀ + t`, where `a = rank[U₀;V₀] = dim (π₁ W₀ ⊔ π₂ W₀)`, `s₀ = dim W₀` and
@@ -27,7 +27,7 @@ Reuses: `Q1Subspace.pi1/pi2`, `Q1Paper.claim6_struct`,
 (`PaperII/Interface.lean`).
 -/
 
-import Q1Paper.PaperII.Sandwich
+import Q1Paper.PaperII.Reduction.Sandwich.Forward
 
 open Module Matrix
 

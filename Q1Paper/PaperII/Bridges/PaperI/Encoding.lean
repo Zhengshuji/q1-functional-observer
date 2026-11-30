@@ -1,5 +1,5 @@
 /-
-Q1Paper/PaperII/Interface.lean
+Q1Paper/PaperII/Bridges/PaperI/Encoding.lean
 
 Paper II's interface layer: the quotient dimension `t = dim (W/W₀)` and the two
 encodings of the compressed data — the row(`[N  A N]`) encoding used by Paper I's

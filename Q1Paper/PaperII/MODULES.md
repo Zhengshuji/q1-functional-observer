@@ -19,21 +19,29 @@ The entry points and their separate jobs:
 
 | file | thm | def | first declarations | header summary |
 |---|---:|---:|---|---|
-| `Appendix.lean` | 1 | 2 | `appendixPencil0`, `appendixKernel`, `appendix_pencil_kernel` |  |
-| `Complexity.lean` | 11 | 2 | `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le` |  |
-| `Converse.lean` | 3 | 1 | `WRc`, `WRc_eq_map`, `map_symm_map` | Paper II's sandwich, converse direction, for the complex-design predicate |
-| `FindLift.lean` | 3 | 0 | `exists_generalizedInverse`, `lift_chart_coordinates`, `affine_lift_sharedDenominator` | The rational generalized inverse and the exact chart lift used in FIND. |
-| `GraphExtension.lean` | 8 | 3 | `graphMap`, `graphExt`, `mem_graphExt` | Paper II, Proposition `prop:tight`, the `(G, b)` construction: the graph-like subspace |
-| `GraphExtract.lean` | 6 | 2 | `projW`, `projW_range`, `projU` | Paper II, Proposition `prop:tight`, the converse direction — the setup. |
-| `Interface.lean` | 8 | 5 | `Mcol`, `Φ`, `Mcol_left` | Paper II's interface layer: the quotient dimension `t = dim (W/W₀)` and the two |
-| `LowerBound.lean` | 5 | 0 | `finrank_sup_pi_le`, `finrank_pi1_mono`, `lowerBound_core` | Paper II, Proposition `prop:lowerbound`, the spectral lower bound: |
-| `MinOrder.lean` | 8 | 3 | `tMinSet`, `tMin`, `tMin_le_iff_dec` | Paper II, Proposition `prop:minorder` (minimum order): `q_min = r₀ + t_min`, with |
-| `Monotone.lean` | 4 | 0 | `pairRowSpace_fromRows`, `pairRowSpace_pad`, `decC_mono_add` | Paper II, Claim `lem:monotone`, the monotone half: a feasible real design can be |
-| `RealGraph.lean` | 43 | 11 | `phi_eq_zero`, `map_mulVec_phi`, `Gfun` | Paper II, Proposition `prop:tight`: the complexification of a real graph extension. |
-| `Realification.lean` | 20 | 5 | `pairRows`, `Φ_pairRows`, `pairRowSpace_eq_map_pairRows` | Real-design bridges: the real-compression lemma `real_compress` (upgrade of the |
-| `Sandwich.lean` | 5 | 7 | `Ac`, `L0c`, `Rc` | Paper II's sandwich in the pair encoding: the forward direction, from a feasible |
-| `Saturate.lean` | 4 | 0 | `DEC_to_feasible_c`, `t_le_t_of_le`, `dec_saturates` | Paper II, Claim `lem:monotone`, the saturation half: `DEC r` and `DEC m` are |
-| `Tightness.lean` | 9 | 1 | `omega_pos_of_nonzero`, `W0_ne_bot_of_pos`, `pi1_eq_sup_of_finrank` | Paper II, Proposition `prop:tight`, the composed criterion (complex designs): |
+| `Algorithms/FIND/Lift.lean` | 3 | 0 | `exists_generalizedInverse`, `lift_chart_coordinates`, `affine_lift_sharedDenominator` | The rational generalized inverse and the exact chart lift used in FIND. |
+| `Algorithms/OPT/BinarySearch.lean` | 11 | 2 | `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le` |  |
+| `Appendix/Main.lean` | 1 | 2 | `appendixPencil0`, `appendixKernel`, `appendix_pencil_kernel` |  |
+| `Bridges/PaperI/Encoding.lean` | 8 | 5 | `Mcol`, `Φ`, `Mcol_left` | Paper II's interface layer: the quotient dimension `t = dim (W/W₀)` and the two |
+| `MinimumOrder/Characterization/Complex.lean` | 8 | 3 | `tMinSet`, `tMin`, `tMin_le_iff_dec` | Paper II, Proposition `prop:minorder` (minimum order): `q_min = r₀ + t_min`, with |
+| `MinimumOrder/Monotonicity/Complex.lean` | 4 | 0 | `pairRowSpace_fromRows`, `pairRowSpace_pad`, `decC_mono_add` | Paper II, Claim `lem:monotone`, the monotone half: a feasible real design can be |
+| `MinimumOrder/Saturation/Complex.lean` | 4 | 0 | `DEC_to_feasible_c`, `t_le_t_of_le`, `dec_saturates` | Paper II, Claim `lem:monotone`, the saturation half: `DEC r` and `DEC m` are |
+| `Read/All.lean` | 0 | 0 |  |  |
+| `Read/S01_Standing.lean` | 0 | 0 |  |  |
+| `Read/S02_Sandwich.lean` | 0 | 0 |  |  |
+| `Read/S03_MinOrder.lean` | 0 | 0 |  |  |
+| `Read/S04_LowerBound.lean` | 0 | 0 |  |  |
+| `Read/S05_Tightness.lean` | 0 | 0 |  |  |
+| `Read/S06_RealDesigns.lean` | 0 | 0 |  |  |
+| `Read/S07_Algorithms.lean` | 0 | 0 |  |  |
+| `RealDesigns/Graph.lean` | 43 | 11 | `phi_eq_zero`, `map_mulVec_phi`, `Gfun` | Paper II, Proposition `prop:tight`: the complexification of a real graph extension. |
+| `RealDesigns/Realification.lean` | 20 | 5 | `pairRows`, `Φ_pairRows`, `pairRowSpace_eq_map_pairRows` | Real-design bridges: the real-compression lemma `real_compress` (upgrade of the |
+| `Reduction/Sandwich/Converse.lean` | 3 | 1 | `WRc`, `WRc_eq_map`, `map_symm_map` | Paper II's sandwich, converse direction, for the complex-design predicate |
+| `Reduction/Sandwich/Forward.lean` | 5 | 7 | `Ac`, `L0c`, `Rc` | Paper II's sandwich in the pair encoding: the forward direction, from a feasible |
+| `SpectralLowerBound/Main.lean` | 5 | 0 | `finrank_sup_pi_le`, `finrank_pi1_mono`, `lowerBound_core` | Paper II, Proposition `prop:lowerbound`, the spectral lower bound: |
+| `Tightness/Characterization.lean` | 9 | 1 | `omega_pos_of_nonzero`, `W0_ne_bot_of_pos`, `pi1_eq_sup_of_finrank` | Paper II, Proposition `prop:tight`, the composed criterion (complex designs): |
+| `Tightness/GraphConstruction/Main.lean` | 8 | 3 | `graphMap`, `graphExt`, `mem_graphExt` | Paper II, Proposition `prop:tight`, the `(G, b)` construction: the graph-like subspace |
+| `Tightness/GraphExtraction/Main.lean` | 6 | 2 | `projW`, `projW_range`, `projU` | Paper II, Proposition `prop:tight`, the converse direction — the setup. |
 
 ## `Q1Paper/PaperII/Read/` -- the reading order
 

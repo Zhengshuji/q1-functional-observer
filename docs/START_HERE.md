@@ -56,7 +56,7 @@ The section-by-section reading order is `Q1Paper/PaperII/Read/` (`S01_Standing`,
 `docs/PAPER_II_PROOF_MAP.md`, the module map `docs/PAPER_II_MODULE_MAP.md`.
 
 Paper II reuses Paper I's Claims 4–6 through the column split `Φ`
-(`Q1Paper/PaperII/Interface.lean`) between the row(`[N AN]`) encoding and the
+(`Q1Paper/PaperII/Bridges/PaperI/Encoding.lean`) between the row(`[N AN]`) encoding and the
 pair encoding `row[L N  L A N]`.
 
 ## The Lean

@@ -19,7 +19,7 @@ python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperI_audit.log" Q1Pape
 
 # 2b. Paper II
 lake build Q1Paper.PaperII.MainTheorems
-lake build Q1Paper.PaperII.Complexity Q1Paper.PaperII.Appendix
+lake build Q1Paper.PaperII.Algorithms.OPT.BinarySearch Q1Paper.PaperII.Appendix.Main
 lake env lean Q1Paper/PaperII/ClaimsCheck.lean
 lake build Q1Paper.PaperII.Read.All
 lake env lean Q1Paper/PaperII/Audit.lean > "${TMPDIR:-/tmp}/paperII_audit.log"

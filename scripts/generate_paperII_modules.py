@@ -46,17 +46,20 @@ def header_summary(text: str) -> str:
 
 def rows():
     out = []
-    for name in sorted(os.listdir(DIR)):
-        if not name.endswith(".lean") or name in SKIP:
-            continue
-        path = os.path.join(DIR, name)
-        text = io.open(path, encoding="utf-8").read()
-        decls = DECL.findall(text)
-        n_thm = sum(1 for k, _ in decls if k in ("theorem", "lemma"))
-        n_def = len(decls) - n_thm
-        first = ", ".join("`" + d + "`" for _, d in decls[:3])
-        out.append((name, n_thm, n_def, first, header_summary(text)))
-    return out
+    for base, dirs, files in os.walk(DIR):
+        dirs.sort()
+        for name in sorted(files):
+            if not name.endswith(".lean") or name in SKIP:
+                continue
+            path = os.path.join(base, name)
+            text = io.open(path, encoding="utf-8").read()
+            decls = DECL.findall(text)
+            n_thm = sum(1 for k, _ in decls if k in ("theorem", "lemma"))
+            n_def = len(decls) - n_thm
+            first = ", ".join("`" + d + "`" for _, d in decls[:3])
+            rel = os.path.relpath(path, DIR).replace(os.sep, "/")
+            out.append((rel, n_thm, n_def, first, header_summary(text)))
+    return sorted(out)
 
 
 def render() -> str:

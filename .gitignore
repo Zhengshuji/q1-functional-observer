@@ -29,3 +29,7 @@ scripts/fix_scratch_namespaces.py
 
 # One-off refactor tooling and its scratch output (Phase 1 analysis; not published).
 scripts/local/
+
+# Development log: records how the work was done, not what it establishes (CONVENTIONS SS1).
+# Kept in the working copy only; git history up to d19e8f3 still has it.
+docs/PAPER_II_LEAN_PLAN.md
