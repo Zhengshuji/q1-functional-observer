@@ -53,8 +53,9 @@ from the $q$-row free fibre to prescribed $L_0$ is false; we give an explicit co
 $q=3>d'=2$ in which every fibre point is pointwise bad but no fixed spectral value exists. We prove
 a corrected fixed-row fibre and a fixed spectral-factor theorem under the sufficient condition
 $\dim\mathcal B_0<r$, where $\mathcal B_0$ is the incidence space of the fixed rows
-($P_0^{\mathrm{red}}(\alpha)v=0$), together with the corresponding closedness and infeasibility
-statements. The failure test still reduces to a resultant vanishing identically, giving a one-sided
+($P_0^{\mathrm{red}}(\alpha)v=0$).  The stratified closedness and infeasibility statements that the
+all-free model admits are \emph{not} available in the prescribed-row model, where the outer search
+remains open. The failure test still reduces to a resultant vanishing identically, giving a one-sided
 (randomised) test of a single fibre; no exterior probability bound and no hardness result are claimed.
 The thin stratum where compatibility is a genuine constraint can nevertheless be feasible, although
 deciding containment there remains open.
@@ -368,8 +369,9 @@ degree $\deg f\le d'$ in the coefficients of $g_c$, each of which is linear in $
 \end{thm}
 
 \begin{proof}
-If every point of the fibre is bad then for every $t$ the specialised minors have a common root, so
-$F_1(t,\cdot)$ and $F_2(t,\cdot)$ have one, hence $D(t)=0$. If the fibre is feasible, then $\deg g=0$
+If every point of the fibre is bad then for every $t$ the specialised minors have a common root; since
+$f$ and $g_c$ are members of that family, $\gcd(f(t,\cdot),g_c(t,\cdot))\ne1$ for every $t$, so their
+resultant vanishes identically: $D_c\equiv0$. If the fibre is feasible, then $\deg g=0$
 so there is a point $t_0$ of the fibre at which the specialised minors are coprime. At that point the
 argument of Lemma~\ref{lem:generic-combo}, applied over the field $\mathbb C$, produces a nonzero
 polynomial $h(c)$ of degree at most $d'$ in the \emph{constant} coefficient vector $c\in\mathbb C^{m-1}$,
@@ -487,7 +489,7 @@ the incidence variety
 \end{equation}
 \emph{(i) Fibre dimension.} For fixed $(\alpha,[v])$ with $M_{\mathrm{dir}}v\ne0$
 the solutions $Y$ of (\ref{eq:incidence}) form an affine subspace of $\mathbb C^{qa}$ of dimension
-exactly $qa-q$: the system reads $Y_i\,(Mv)=((\alpha X-B_0)_i)v$ for $i=1,\dots,q$, and since
+exactly $qa-q$: the system reads $Y_i\,(M_{\mathrm{dir}}v)=((\alpha X-B_0)_i)v$ for $i=1,\dots,q$, and since
 $M_{\mathrm{dir}}v\neq0$ each equation is a nontrivial linear condition on the $a$ coordinates of its own row $Y_i$,
 the rows having disjoint sets of unknowns. \emph{(ii) The open part.} Let
 \begin{equation}\label{eq:Icirc}
@@ -654,13 +656,16 @@ coefficient test of Proposition~\ref{prop:coeff} a test of the whole fibre rathe
 Let $s=\dim(U_0\cap T)$ and suppose $d'+\tau-k\ge s$ with $\tau=\dim T_{\ker}$, $d'\ge\dim U_0$, and (for the
 openness and density statements) $q>d'$ together with the common-direction hypothesis of
 Theorem~\ref{thm:factor}, and suppose $\rho:=d'+\tau-k\ge1$. Let
-$\mathcal S_r=\{U:\dim(U\cap T)=r\}$ be the \emph{generic} stratum; by $r\ge s$ every $U\in\mathcal
+$\mathcal S_\rho=\{U:\dim(U\cap T)=\rho\}$ be the \emph{generic} stratum; by $\rho\ge s$ every $U\in\mathcal
 S_r$ containing $U_0$ satisfies $U+T=\mathbb C^{k}$, so compatibility is automatic there and
-$\mathcal S_r\subseteq\mathcal C$. Then the following procedure accepts one-sidedly \emph{within
-$\mathcal S_r$}: draw a rational $U\in\mathcal S_r$ containing $U_0$, test the fibre with
-Theorem~\ref{thm:rp}, and accept when a witness is found. Acceptance is sound --- a witness is a feasible
+$\mathcal S_\rho\subseteq\mathcal C$. Then the following procedure accepts one-sidedly \emph{within
+$\mathcal S_\rho$}: draw a rational $U\in\mathcal S_\rho$ containing $U_0$, test the fibre with
+Theorem~\ref{thm:rp}, and accept when a witness is found.  The statement is about the
+\emph{all-free model}: the fibre tested is the one of Theorem~\ref{thm:fibre}, so a feasible $U$
+found here need not carry the prescribed rows $L_0$ (Theorem~\ref{thm:fibre-fixed}); the
+prescribed-row outer search is not settled here. Acceptance is sound --- a witness is a feasible
 $U$ --- so the procedure never reports a bad stratum as feasible. Three restrictions are explicit: only
-the generic stratum is sampled (a lower-dimensional stratum $\mathcal S_a$, $a\neq r$, is a locally closed
+the generic stratum is sampled (a lower-dimensional stratum $\mathcal S_a$, $a\neq\rho$, is a locally closed
 set on which compatibility is a genuine constraint, excluded here); the ambient Grassmannian is not
 sampled, a feasible point lying only in a lower stratum being missed with probability one by an ambient
 draw (Remark~\ref{rem:no-outer-bound}); and no outer probability bound is claimed.
@@ -670,21 +675,21 @@ draw (Remark~\ref{rem:no-outer-bound}); and no outer probability bound is claime
 Under the hypothesis a generic $U$ satisfies $\dim(U+T)=k$, so compatibility $UZ''\subseteq U+T$ is
 automatic and $\mathcal C$ contains a dense open subset of $\mathrm{Gr}(d',k)$. On the stratum where $a$ is constant, Theorem~\ref{thm:closed} gives that the feasible set is relatively
 open and, when nonempty, dense in the component that meets it, so a $U$ drawn at random \emph{from that
-stratum} is feasible with positive probability, provided the sampling distribution on rational points of $\mathcal S_r$ assigns positive mass to every
-nonempty relatively open subset of $\mathcal S_r$. Such a distribution exists explicitly, but it has to be built in the right parameter space: the objects
+stratum} is feasible with positive probability, provided the sampling distribution on rational points of $\mathcal S_\rho$ assigns positive mass to every
+nonempty relatively open subset of $\mathcal S_\rho$. Such a distribution exists explicitly, but it has to be built in the right parameter space: the objects
 sampled are the $d'$-dimensional $U$ that \emph{contain} $U_0$, and these are the points of
 $\mathrm{Gr}(d'-u,k-u)$ with $u=\dim U_0$ (the map $U\mapsto U/U_0$). Take a Plücker chart of that
 Grassmannian, defined over $\mathbb Q$; inside it every condition $\dim(U\cap T)\ge j$ is determinantal, hence Zariski-closed, and these
 conditions are nested. For $U\supseteq U_0$ one always has $\dim(U\cap T)\ge\max\{s,\,d'+\tau-k\}=\rho$
 with $s=\dim(U_0\cap T)$, because $U_0\subseteq U$ contributes $s$ and $\dim U+\dim T_{\ker}-k$ is the generic
-value; equality is attained, so the condition $\dim(U\cap T)>r$, i.e.\ $\dim(U\cap T)\ge r+1$, is a
-\emph{proper} closed subset of the chart. Hence $\mathcal S_r$ meets the chart in a nonempty Zariski-open
+value; equality is attained, so the condition $\dim(U\cap T)>\rho$, i.e.\ $\dim(U\cap T)\ge\rho+1$, is a
+\emph{proper} closed subset of the chart. Hence $\mathcal S_\rho$ meets the chart in a nonempty Zariski-open
 subset of it. A nonempty Zariski-open subset of $\mathbb A^{N}$ defined over
 $\mathbb Q$ has dense rational points — this is the rational-density statement used, and it is why the
 argument is tied to the Plücker chart of $\mathrm{Gr}(d'-u,k-u)$ rather than to a general variety or to
 $\mathrm{Gr}(d',k)$ itself. Enumerating those rational points and giving the $k$-th
 weight $2^{-k}$ produces a probability distribution whose support meets every nonempty relatively open
-set of $\mathcal S_r$. The two grids used in
+set of $\mathcal S_\rho$. The two grids used in
 Theorem~\ref{thm:rp} are sampled independently of this choice; sampling the ambient Grassmannian gives no
 such guarantee (Remark~\ref{rem:no-outer-bound}); by Theorem~\ref{thm:witness} a
 feasible point is certified by a witness, which Theorem~\ref{thm:rp} finds with the stated
@@ -714,7 +719,7 @@ about one fibre; the outer search of Theorem~\ref{thm:regime} has no such bound
 The procedure of Theorem~\ref{thm:regime} is, in full:
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=1pt]
 \item draw a rational point $U/U_0$ of $\mathrm{Gr}(d'-u,k-u)$ from the distribution of the proof of
-Theorem~\ref{thm:regime}: rational points of the target stratum $\mathcal S_r$ are enumerated (inside a
+Theorem~\ref{thm:regime}: rational points of the target stratum $\mathcal S_\rho$ are enumerated (inside a
 Plücker chart defined over $\mathbb Q$ they are dense) and the $k$-th is given weight $2^{-k}$. This is
 the distribution the proof uses; sampling the whole chart with full support would not give the claim,
 because a proper closed subset can contain rational points;
@@ -912,11 +917,13 @@ Thm.~\ref{thm:factor-fixed} (fixed-row factor) & proved & $d'\ge1$, $r\ge1$, $\d
 \end{tabular}
 \end{center}
 
-The theorems that are not machine-checked in the artifact (13, 12/14 and 15 in the numbering
-above, together with the fixed-row 28 and 29 stated in \S\ref{sec:model-correction}) are exactly the
-ones whose proofs use the geometry of the Grassmannian rather than linear
-algebra; the split, including the steps that remain paper-side, is recorded in the artifact's
-documentation. Theorem~\ref{thm:criterion} is the boundary case: its sufficiency direction, its
+The theorems that are not machine-checked in the artifact are of three kinds, and the reasons differ.
+Theorem~\ref{thm:factor} (13) uses the geometry of the Grassmannian and the incidence correspondence;
+Corollary~\ref{cor:closed} (12) and Theorems~\ref{thm:closed} (14) and~\ref{thm:no} (15) build on it.
+The fixed-row Theorem~\ref{thm:fibre-fixed} (28) needs no Grassmannian --- it is affine linear algebra ---
+but only its definitions and one degenerate branch are formalised.  Theorem~\ref{thm:factor-fixed} (29)
+needs the incidence-dimension estimate above, which is not formalised.  The split, including the steps
+that remain paper-side, is recorded in the artifact's documentation. Theorem~\ref{thm:criterion} is the boundary case: its sufficiency direction, its
 specialisation lemma, its root step, the Gauss step from the gcd over $\mathbb C(\mathbf y)[\lambda]$ to a
 primitive divisor over the coordinate ring, and the matrix instance that feeds the minors in are
 kernel-checked (the necessity direction is the single declaration
@@ -961,7 +968,9 @@ $U_0$ would lose $V_0$ and hence part of the prescribed-row data.
 Assume $G_0\in T^{r_0}$ and $H_0Z''+G_0\in U^{r_0}$. Then the admissible $H_A$ for the fixed
 $L_0$ are $HZ''+G$ with $G$ having first $r_0$ rows equal to $G_0$ and remaining rows
 $G_i\in T\cap(U-H_iZ'')$. The fibre is a product of $r$ cosets of $T\cap U$, of dimension
-$r\,a=(q-r_0)a$; otherwise it is empty.
+$r\,a=(q-r_0)a$; otherwise it is empty.  Under the two hypotheses it is nonempty if and only if
+$UZ''\subseteq U+T$: the prescribed rows are already compatible, and each free row is compatible exactly
+when $H_iZ''\in U+T$, which for $H_i\in U$ is the single condition $UZ''\subseteq U+T$.
 \end{thm}
 
 \begin{proof}
@@ -991,7 +1000,7 @@ of $Y$ at which every point drops rank, equivalently $g\in\mathbb C[\lambda]$.
 \end{thm}
 
 \begin{proof}
-If $a=0$ then $T\cap U=0$, so the fixed-row fibre is a single point $Y_0$ by Theorem~\ref{thm:fibre-fixed}; pointwise badness at $Y_0$ gives $\lambda_0$ with $\operatorname{rank}(\lambda_0X-B_0-Y_0M_{\mathrm{dir}})<d'$, which already is uniform badness because the fibre has only that point, and we are done.  Assume therefore $a\ge1$.
+If $a=0$ then $T\cap U=0$, so the fixed-row fibre is a single point $Y_0$ by Theorem~\ref{thm:fibre-fixed}; pointwise badness at $Y_0$ gives $\lambda_0$ with $\operatorname{rank}\begin{bmatrix}P_0^{\mathrm{red}}(\lambda_0)\\ \lambda_0X-B_0-Y_0M_{\mathrm{dir}}\end{bmatrix}<d'$, which already is uniform badness because the fibre has only that point, and we are done.  Assume therefore $a\ge1$.
 Let
 $$
 \begin{aligned}
@@ -1151,8 +1160,13 @@ zero, else $\alpha$ would be a common root of all $\tilde f_j$). Finitely many h
 exclude the bad $c$, and their complement is a nonempty Zariski-open set.
 \end{proof}
 
-Applying the lemma to the family $\{q_{I,m}\}$ of Proposition~\ref{prop:coeff} produces the two-member
-family $(f,g_c)$ whose resultant is the polynomial $D$ of Theorem~\ref{thm:rp}; the identity
+Applied to the family of $d'$-minors $\{f_I\}$ over $K=\mathbb C(\mathbf y)$, the lemma produces a
+two-member family $(f,g_c)$ with $g_c=\sum_{j\ge2}c_jf_j$ and $c$ in a nonempty open subset of
+$\mathbb C(\mathbf y)^{m-1}$; its resultant is the polynomial $D_c$ of Theorem~\ref{thm:rp}, and its
+specialisations at the points of the fibre are the resultants the test evaluates.  The constant vector
+$c\in\mathbb C^{m-1}$ used in the probability bound of Theorem~\ref{thm:rp} comes from applying the same
+lemma over $\mathbb C$ to the specialised family $\{f_I(t_0,\cdot)\}$ at a point $t_0$ of the fibre.
+The identity
 $\deg\gcd(f,g_c)\ge1\iff\operatorname{Res}_\lambda(f,g_c)=0$ is the classical root criterion for two
 polynomials of positive degree \cite[Ch.~6]{vzgg13}.
 
@@ -1188,10 +1202,10 @@ identically vanishing member does not make the elimination vacuous, because vani
 deleted before the generic combination is formed.
 
 \begin{thebibliography}{99}
-\bibitem{fer10} J. A. Fernando, H. Trinh, L. Jennings. Functional observability and the design of minimum order linear functional observers. \emph{IEEE Trans. Automat. Control} 55(5):1268--1273, 2010.
-\bibitem{dar25} M. Darouach, J. A. Fernando. On functional observability and functional observer design. \emph{Automatica}, vol. 173, Art. no. 112115, 2025, doi: 10.1016/j.automatica.2025.112115.
-\bibitem{fer26a} J. A. Fernando. A minimum-order functional observer beyond the Darouach and Luenberger constructions. arXiv:2609.33615, 2026 (preprint).
-\bibitem{fer26b} J. A. Fernando. Complete characterization of minimum-order functional observers from Darouach to Luenberger. arXiv:2609.37992, 2026 (preprint).
+\bibitem{fer10} T. L. Fernando, H. M. Trinh, L. Jennings. Functional observability and the design of minimum order linear functional observers. \emph{IEEE Trans. Automat. Control} 55(5):1268--1273, 2010.
+\bibitem{dar25} M. Darouach, T. Fernando. On functional observability and functional observer design. \emph{Automatica}, vol. 173, Art. no. 112115, 2025, doi: 10.1016/j.automatica.2025.112115.
+\bibitem{fer26a} T. Fernando. A minimum-order functional observer beyond the Darouach and Luenberger constructions. arXiv:2609.33615, 2026 (preprint).
+\bibitem{fer26b} T. Fernando. Complete characterization of minimum-order functional observers from Darouach to Luenberger. arXiv:2609.37992, 2026 (preprint).
 \bibitem{paperI} Z. Liu. Deciding functional observer feasibility: compression, certificates, and parameterized algorithms. Companion paper (Paper I).
 \bibitem{paperII} Z. Liu. Minimum order and minimum-order construction for functional observers. Companion paper (Paper II).
 \bibitem{hj13} R. A. Horn, C. R. Johnson. \emph{Matrix Analysis}. 2nd ed. Cambridge Univ. Press, 2013.

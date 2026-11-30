@@ -1,9 +1,9 @@
 # Paper V 固定行 Lean 计划（2026-11-30）
 
-**目标：** 把修正后的 Paper V 固定行模型（Theorem 2′ / Theorem 13′）形式化到可审查的 Lean 内核；
+**目标：** 把修正后的 Paper V 固定行模型（论文编号**定理 28 / 定理 29**；本文档沿用旧称 Theorem 2′ / 13′）形式化到可审查的 Lean 内核；
 不把“全自由模型”的旧文件冒充为原问题证明。
 
-**当前基线：** `paper/paper_V_fibre.tex` 引言中的两模型更正（本文档记作 Theorem 2′/13′）已通过 ChatGPT 数学终审；
+**当前基线：** `paper/paper_V_fibre.tex` 引言中的两模型更正（论文编号定理 28/29）已通过 ChatGPT 数学终审；
 `Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean` 已编译，含 `fixedP0red`、`A0ker`、`UniformBad` 与退化分支
 `uniformBad_of_A0ker_univ`。
 
@@ -42,7 +42,7 @@
 ### L2：固定行 incidence 维数（关键瓶颈）
 
 - 定义
-  $$\mathcal I^\circ=\{(Y,\alpha,[v]):(\alpha,[v])\in B0,\ Mv\ne0,\ (\alpha X-B0-YM)v=0\};$$
+  $$\mathcal I^\circ=\{(Y,\alpha,[v]):(\alpha,[v])\in B0,\ M_{\mathrm{dir}}v\ne0,\ (\alpha X-B0-YM_{\mathrm{dir}})v=0\};$$
 - 证明 `dim I° ≤ dim B0 + r(a-1) < r a`（在 `dim B0<r` 下）；
 - 这是当前 Mathlib 最缺的 AG 维数层；可复用 all-free 的“图表覆盖 + trdeg”策略，
   但 base 从 `A^1×P^{d'-1}` 换成 `B0`；
@@ -86,7 +86,7 @@ L4 集成/审计
 - 因此计划允许两种交付：
   1. **强交付**：L2 用图表/trdeg 完成，L3 完成；
   2. **条件交付**：L1 完成，L3 以 `dim B0<r` 为显式 Lean 假设，L2 留 paper-only。
-- 无论哪种，都不把 Theorem 13′ 标成已 Lean 化，直到 L3 的声明进入审计。
+- 无论哪种，都不把定理 29（旧称 Theorem 13′）标成已 Lean 化，直到 L3 的声明进入审计。
 
 ## 5. 验收标准
 

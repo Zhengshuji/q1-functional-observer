@@ -190,6 +190,6 @@ states the stratum-wise version that survives.
 
 ## 固定行 Lean 计划
 
-修正后的固定行模型（Theorem 2′/13′）的 Lean 分层计划见
+修正后的固定行模型（论文编号**定理 28、29**；2026-11-30 之前的文档称其为 Theorem 2′/13′）的 Lean 分层计划见
 [development/PAPER_V_FIXED_ROW_LEAN_PLAN.md](development/PAPER_V_FIXED_ROW_LEAN_PLAN.md)：L0 固定行纤维、L1 `B0`/`A0ker`、
-L2 incidence 维数、L3 固定谱因子。L2 可能需要 paper-only；未完成 L3 前不把 Theorem 13′ 标成 Lean 化。
+L2 incidence 维数、L3 固定谱因子。L2 可能需要 paper-only；未完成 L3 前不把定理 29 标成 Lean 化。
