@@ -109,6 +109,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/S06_Algorithms/FptCore.lean` | 10 | 0 | — | The Renegar-free core of the FPT theorem (Paper I). |
 | `Q1Paper/PaperI/S06_Algorithms/FptSpec.lean` | 18 | 0 | Theorem 2 | unsatisfiable: `chartSpec_empty`).  This file assembles the FPT analogue. |
 | `Q1Paper/PaperI/S06_Algorithms/Prop4.lean` | 9 | 0 | Proposition 4 | (R0) decides feasibility. |
+| `Q1Paper/PaperI/S06_Algorithms/RenegarFaithful.lean` | 9 | 0 | — | which dominates `β log β log log β (sD)^{O(N)}` (using `log β ≤ β`, `log log β ≤ β`). |
 | `Q1Paper/PaperI/S06_Algorithms/RenegarParams.lean` | 17 | 0 | Theorem 1 | never occur, so "the Renegar cost of the chart" is not a function of the chart. |
 | `Q1Paper/PaperI/S06_Algorithms/Thm1Bite.lean` | 7 | 0 | — | so the stated bound no longer reflects the coefficient bit length at all. |
 | `Q1Paper/PaperI/S06_Algorithms/Thm1Cond.lean` | 3 | 0 | — | (`PaperI/InputLen.lean`), and the chart-count arithmetic (`PaperI/ChartCount.lean`). |
@@ -156,6 +157,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/FamilyGcd.lean` | 3 | 0 | — | §III, the finite-family form of the criterion's algebraic core. |
 | `Q1Paper/PaperV/Fibre.lean` | 6 | 0 | — | §II, Theorem 2 (**the fibre is a coset of `T ⊓ U`**). |
 | `Q1Paper/PaperV/FibreDim.lean` | 5 | 0 | — | subspace `S` has dimension `q * dim S`**. |
+| `Q1Paper/PaperV/FixedRow.lean` | 4 | 0 | — | `A0^ker = A^1 ⇒ uniform badness`. |
 | `Q1Paper/PaperV/Gauss.lean` | 4 | 0 | — | §III, the Gauss step of Theorem 4's necessity direction. |
 | `Q1Paper/PaperV/GcdRoot.lean` | 5 | 0 | — | §III, the algebraic core of the criterion: **no common root ⟺ the gcd is a unit**. |
 | `Q1Paper/PaperV/ImageCoordRing.lean` | 4 | 0 | — | * `trdeg_imageCoordRing_le`. |

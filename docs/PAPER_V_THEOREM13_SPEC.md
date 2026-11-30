@@ -59,6 +59,8 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `awayToFrac` | canonical map `Away s → ParamFrac` for transferring identities | done (`AwayEval.lean`) |
 | `awayAlpha`/`awayV`/`awayChartY` | first `Away hw` chart parameters, solved `Y`, and incidence | done (`AwayChart.lean`) |
 | `pivotSolveUnit` | pivot solve over a commutative ring when the pivot is a unit | done (`PivotUnit.lean`) |
+| `fixedP0red`/`A0ker` | fixed-row reduced pencil and degenerate incidence space | done (`FixedRow.lean`) |
+| `uniformBad_of_A0ker_univ` | `A0ker = A^1` degenerate branch | done (`FixedRow.lean`) |
 | `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | done (`ChartPoint.chartMap_surjective`) |
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | done in existential form (`ChartCover.cover_raw`, `cover_indexed`) |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |

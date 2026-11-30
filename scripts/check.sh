@@ -58,6 +58,7 @@ lake env lean Q1Paper/PaperV/Specialization.lean > "${TMPDIR:-/tmp}/paperV_spec.
 lake env lean Q1Paper/PaperV/AwayEval.lean > "${TMPDIR:-/tmp}/paperV_away.log"
 lake env lean Q1Paper/PaperV/AwayChart.lean > "${TMPDIR:-/tmp}/paperV_awaychart.log"
 lake env lean Q1Paper/PaperV/PivotUnit.lean > "${TMPDIR:-/tmp}/paperV_pivotunit.log"
+lake env lean Q1Paper/PaperV/FixedRow.lean > "${TMPDIR:-/tmp}/paperV_fixedrow.log"
 
 # 3. the generated indexes must match the sources
 python3 scripts/generate_paperI_claims.py --check
