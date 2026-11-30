@@ -4,7 +4,7 @@
 不把“全自由模型”的旧文件冒充为原问题证明。
 
 **当前基线：** `paper/paper_V_fibre.tex` 的 §Model correction 已通过 ChatGPT 数学终审；
-`Q1Paper/PaperV/FixedRow.lean` 已编译，含 `fixedP0red`、`A0ker`、`UniformBad` 与退化分支
+`Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean` 已编译，含 `fixedP0red`、`A0ker`、`UniformBad` 与退化分支
 `uniformBad_of_A0ker_univ`。
 
 ## 1. 现有 Lean 资产与适用范围

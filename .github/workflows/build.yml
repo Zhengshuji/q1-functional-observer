@@ -38,38 +38,13 @@ jobs:
       - name: Paper V entry point and audit
         run: |
           lake build Q1Paper.PaperV.MainTheorems
-          lake build Q1Paper.PaperV.ParamField Q1Paper.PaperV.AlgebraicDependence Q1Paper.PaperV.ChartParam Q1Paper.PaperV.Dependence Q1Paper.PaperV.ChartIndex Q1Paper.PaperV.ChartRational Q1Paper.PaperV.ChartMap Q1Paper.PaperV.ChartEmbed Q1Paper.PaperV.ChartPoint Q1Paper.PaperV.ChartScale Q1Paper.PaperV.ChartCover Q1Paper.PaperV.ChartElimination Q1Paper.PaperV.AwayEval Q1Paper.PaperV.PivotUnit Q1Paper.PaperV.AwayChart
+          lake build Q1Paper.PaperV.Research.All
           lake env lean Q1Paper/PaperV/ClaimsCheck.lean
           lake build Q1Paper.PaperV.Read.All
           lake env lean Q1Paper/PaperV/Audit.lean > paperV_audit.log
           python3 scripts/check_paperI_axioms.py paperV_audit.log Q1Paper/PaperV/Audit.lean
           python3 scripts/check_paperV_counts.py
-          lake env lean Q1Paper/PaperV/ThinCounterexample.lean
-          lake env lean Q1Paper/PaperV/DiagonalComponents.lean
-          lake env lean Q1Paper/PaperV/RhoCounterexample.lean
-          lake env lean Q1Paper/PaperV/QuotientRank.lean
-          lake env lean Q1Paper/PaperV/MvDetDegree.lean
-          lake env lean Q1Paper/PaperV/IncidenceFiberDim.lean
-          lake env lean Q1Paper/PaperV/AlgebraicDependence.lean
-          lake env lean Q1Paper/PaperV/ParamField.lean
-          lake env lean Q1Paper/PaperV/ChartParam.lean
-          lake env lean Q1Paper/PaperV/ImageCoordRing.lean
-          lake env lean Q1Paper/PaperV/Dependence.lean
-          lake env lean Q1Paper/PaperV/ChartIndex.lean
-          lake env lean Q1Paper/PaperV/ChartRational.lean
-          lake env lean Q1Paper/PaperV/ChartMap.lean
-          lake env lean Q1Paper/PaperV/ChartEmbed.lean
-          lake env lean Q1Paper/PaperV/ChartPoint.lean
-          lake env lean Q1Paper/PaperV/EliminationProduct.lean
-          lake env lean Q1Paper/PaperV/ChartScale.lean
-          lake env lean Q1Paper/PaperV/ChartCover.lean
-          lake env lean Q1Paper/PaperV/ChartFlatten.lean
-          lake env lean Q1Paper/PaperV/ChartElimination.lean
-          lake env lean Q1Paper/PaperV/Specialization.lean
-          lake env lean Q1Paper/PaperV/AwayEval.lean
-          lake env lean Q1Paper/PaperV/AwayChart.lean
-          lake env lean Q1Paper/PaperV/PivotUnit.lean
-          lake env lean Q1Paper/PaperV/FixedRow.lean
+          lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRow
       - name: Claim and module indexes (Paper I and Paper II)
         run: |
           lake env lean Q1Paper/PaperI/ClaimsCheck.lean

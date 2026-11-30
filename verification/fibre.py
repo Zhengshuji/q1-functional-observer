@@ -12,7 +12,7 @@ is feasible exactly when the greatest common divisor of the `d'`-minors of
 
 This module is a *checker*, not a proof.  It solves the membership system completely
 (all `k` equations, not one of them), asserts the dimension it expects, and only then
-reports the gcd degree.  `Q1Paper/PaperV/Fibre.lean` and `.../Specialize.lean` carry the
+reports the gcd degree.  `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Fibre.lean` and `.../Specialize.lean` carry the
 machine-checked part.
 
 Usage:

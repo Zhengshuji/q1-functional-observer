@@ -35,11 +35,11 @@ compatibility is a genuine constraint.
 
 | Paper item | Lean declaration | File |
 |---|---|---|
-| Theorem 2 (fibre as a coset; nonemptiness) | `Q1Paper.PaperV.fibre`, `mem_fibre`, `fibre_nonempty_iff`, `fibre_eq_coset`, `fibre_prod_nonempty_iff` | `Q1Paper/PaperV/Fibre.lean` |
-| Theorem 2 (the product dimension `q·a`) | `mem_pi_const`, `finrank_pi_const`, `finrank_iInf_comap_proj` | `Q1Paper/PaperV/FibreDim.lean` |
-| Theorem 4's leading-coefficient step | `coeff_det_smul_sub_X`, `coeff_det_smul_sub_X_ne_zero` | `Q1Paper/PaperV/LeadingCoeff.lean` |
-| Lemma 5 (specialisation) | `natDegree_map_eval_of_leadingCoeff_const`, `map_dvd_of_dvd` | `Q1Paper/PaperV/Specialize.lean` |
-| Corollary 10 (shape) | `specialized_common_factor` | `Q1Paper/PaperV/Specialize.lean` |
+| Theorem 2 (fibre as a coset; nonemptiness) | `Q1Paper.PaperV.fibre`, `mem_fibre`, `fibre_nonempty_iff`, `fibre_eq_coset`, `fibre_prod_nonempty_iff` | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Fibre.lean` |
+| Theorem 2 (the product dimension `q·a`) | `mem_pi_const`, `finrank_pi_const`, `finrank_iInf_comap_proj` | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Dimension.lean` |
+| Theorem 4's leading-coefficient step | `coeff_det_smul_sub_X`, `coeff_det_smul_sub_X_ne_zero` | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/LeadingCoeff.lean` |
+| Lemma 5 (specialisation) | `natDegree_map_eval_of_leadingCoeff_const`, `map_dvd_of_dvd` | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Specialize.lean` |
+| Corollary 10 (shape) | `specialized_common_factor` | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Specialize.lean` |
 
 The axiom audit is `Q1Paper/PaperV/Audit.lean` (79 declarations checked, all on
 `propext`, `Classical.choice`, `Quot.sound`); `scripts/check.sh` runs it.  The claims
@@ -136,7 +136,7 @@ CI.
 | Paper item | Lean declarations | Module |
 |---|---|---|
 | Theorem 2 (fibre): per-row coset, nonemptiness | `fibre`, `mem_fibre`, `fibre_nonempty_iff`, `fibre_eq_coset`, `fibre_prod_nonempty_iff` | `Fibre.lean` |
-| Theorem 2 (product dimension `q·a`) | `piConstEquiv`, `mem_pi_const`, `finrank_pi_const`, `finrank_iInf_comap_proj` | `FibreDim.lean` |
+| Theorem 2 (product dimension `q·a`) | `piConstEquiv`, `mem_pi_const`, `finrank_pi_const`, `finrank_iInf_comap_proj` | `Fibre/Dimension.lean` |
 | Lemma 5 (specialisation), Corollary 10 | `natDegree_map_eval_of_leadingCoeff_const`, `map_dvd_of_dvd`, `specialized_common_factor` | `Specialize.lean` |
 | Thm 4's leading-coefficient step | `coeff_one_C_mul_X_sub_C`, `natDegree_C_mul_X_sub_C_le`, `coeff_det_smul_sub_X`, `coeff_det_smul_sub_X_ne_zero` | `LeadingCoeff.lean` |
 | Thm 4's algebraic core (gcd ↔ no common root) | `gcd_ne_zero`, `exists_root_of_not_isUnit`, `isCoprime_iff_no_common_root`, `gcd_eq_one_iff_no_common_root`, `exists_common_root_of_not_isUnit` | `GcdRoot.lean` |

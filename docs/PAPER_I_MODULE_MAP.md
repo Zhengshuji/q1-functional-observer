@@ -140,64 +140,65 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Reduction/Subspace/RankFactorization.lean` | 7 | 4 | — | with `X * B = H`, `XL * X = 1`, `B * BR = 1`. |
 | `Q1Paper/PaperI/Reduction/Subspace/RowEqualityStep.lean` | 4 | 1 | — | inclusion gives equality. |
 | `Q1Paper/PaperI/Reduction/Subspace/SolveCriterion.lean` | 6 | 5 | — | (`Q1Paper/Core/RowSpaces/RowSpaceAlgebraic.lean`), i.e. `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`. |
-| `Q1Paper/PaperV/AlgebraicDependence.lean` | 1 | 0 | — | nonzero polynomial relation over `K`. |
+| `Q1Paper/PaperV/Algebra/Polynomial/FamilyGcd.lean` | 3 | 0 | — | §III, the finite-family form of the criterion's algebraic core. |
+| `Q1Paper/PaperV/Algebra/Polynomial/GcdRoot.lean` | 5 | 0 | — | §III, the algebraic core of the criterion: **no common root ⟺ the gcd is a unit**. |
+| `Q1Paper/PaperV/Algebra/Polynomial/UnitIdeal.lean` | 3 | 0 | — | §III, the Bezout step behind Theorem 4 and Theorem 7. |
 | `Q1Paper/PaperV/Audit.lean` | 0 | 0 | — | The axiom footprint of every declaration of Paper V's Lean development. |
-| `Q1Paper/PaperV/AwayChart.lean` | 13 | 0 | — | elements of `Away hw`, and their evaluation at a point with `hw ≠ 0`. |
-| `Q1Paper/PaperV/AwayEval.lean` | 4 | 0 | — | Evaluation of an `Away` localization at a point where the inverted element is nonzero. |
-| `Q1Paper/PaperV/ChartCover.lean` | 11 | 0 | — | `v_{j0}=1`, `(Mv)_l ≠ 0`.  The finite choice of `j0,l` is a separate coordinate-existence step. |
-| `Q1Paper/PaperV/ChartElimination.lean` | 5 | 0 | — | (in the fraction field). |
-| `Q1Paper/PaperV/ChartEmbed.lean` | 3 | 0 | — | `extractYFree` reads them back via `l.succAbove`. |
-| `Q1Paper/PaperV/ChartFlatten.lean` | 2 | 0 | — | kernel (`exists_dependence_of_chart`) can be applied to the chart parameterisation. |
-| `Q1Paper/PaperV/ChartIndex.lean` | 4 | 0 | — | * `Fin q × Fin (a-1)` for the free entries of `Y` (one pivot column per row is solved). |
-| `Q1Paper/PaperV/ChartMap.lean` | 7 | 0 | — | `ParamFrac ℂ (paramCount q a d')`; the pivot column of `Y` is solved by `chartParam`. |
-| `Q1Paper/PaperV/ChartParam.lean` | 11 | 0 | — | The row-level linear-algebra kernel of the incidence chart in Theorem 13. |
-| `Q1Paper/PaperV/ChartPoint.lean` | 11 | 0 | — | row incidence equations.  `chartMap` sends a domain point to a chart point. |
-| `Q1Paper/PaperV/ChartRational.lean` | 7 | 0 | — | `j0.succAbove (vIndexOf ... j) = j` after the canonical cast. |
-| `Q1Paper/PaperV/ChartScale.lean` | 5 | 0 | — | behind the finite chart cover (`chartCover`). |
 | `Q1Paper/PaperV/Claims.lean` | 0 | 0 | — | unfolding `Q1Paper.PaperV.mem_fibre`. |
 | `Q1Paper/PaperV/ClaimsCheck.lean` | 0 | 0 | — | declarations here are exactly the 79 `#print axioms` lines of `Audit.lean`. |
-| `Q1Paper/PaperV/CoeffTest.lean` | 4 | 0 | — | fibre" is the same as "every coefficient polynomial `q_{I,m}` vanishes at `λ₀`". |
-| `Q1Paper/PaperV/ColumnDrop.lean` | 3 | 0 | — | §IV, Proposition 16 — the linear-algebra kernel of **column drop**. |
-| `Q1Paper/PaperV/Criterion.lean` | 2 | 0 | — | §III, Theorem 4 in Lean form (sufficiency direction). |
-| `Q1Paper/PaperV/CriterionNecessity.lean` | 2 | 0 | — | §III, Theorem 4's necessity direction in matrix form. |
-| `Q1Paper/PaperV/CriticalSet.lean` | 2 | 0 | — | §IV, the finiteness of the critical set `A` in the proof of Theorem 13. |
-| `Q1Paper/PaperV/Dependence.lean` | 3 | 0 | — | since `q > d'` and `a ≤ d'`, `N < qa`, so the `qa` image coordinates are algebraically dependent. |
-| `Q1Paper/PaperV/DiagonalComponents.lean` | 25 | 0 | — | Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case). |
-| `Q1Paper/PaperV/EliminationProduct.lean` | 2 | 0 | — | polynomials have a nonzero product, and the product vanishes wherever one factor vanishes. |
-| `Q1Paper/PaperV/Enumeration.lean` | 2 | 0 | — | §V, the logical skeleton of Theorem 22's enumeration. |
-| `Q1Paper/PaperV/FamilyGcd.lean` | 3 | 0 | — | §III, the finite-family form of the criterion's algebraic core. |
-| `Q1Paper/PaperV/Fibre.lean` | 6 | 0 | — | §II, Theorem 2 (**the fibre is a coset of `T ⊓ U`**). |
-| `Q1Paper/PaperV/FibreDim.lean` | 5 | 0 | — | subspace `S` has dimension `q * dim S`**. |
-| `Q1Paper/PaperV/FixedRow.lean` | 4 | 0 | — | `A0^ker = A^1 ⇒ uniform badness`. |
-| `Q1Paper/PaperV/Gauss.lean` | 4 | 0 | — | §III, the Gauss step of Theorem 4's necessity direction. |
-| `Q1Paper/PaperV/GcdRoot.lean` | 5 | 0 | — | §III, the algebraic core of the criterion: **no common root ⟺ the gcd is a unit**. |
-| `Q1Paper/PaperV/ImageCoordRing.lean` | 4 | 0 | — | * `trdeg_imageCoordRing_le`. |
-| `Q1Paper/PaperV/IncidenceFiberDim.lean` | 3 | 0 | — | combination `Y * w` vanishes has dimension `q * (a - 1)`. |
-| `Q1Paper/PaperV/Invariant.lean` | 3 | 0 | — | `U` into `U`**, i.e. `U` is `Z''`-invariant. |
-| `Q1Paper/PaperV/KerRank.lean` | 2 | 0 | — | §IV, Proposition 17 — the linear-algebra kernel of **column dependence**. |
-| `Q1Paper/PaperV/LeadingCoeff.lean` | 4 | 0 | — | §III, the leading coefficient step behind Theorem 4. |
 | `Q1Paper/PaperV/MainTheorems.lean` | 0 | 0 | — | specialisation lemma (Lemma 5) that carries the criterion. |
-| `Q1Paper/PaperV/MinorEval.lean` | 1 | 0 | — | §III, the evaluation bridge for minors. |
-| `Q1Paper/PaperV/MvDetDegree.lean` | 1 | 0 | — | determinant has total degree at most `#N * D`. |
-| `Q1Paper/PaperV/Necessity.lean` | 2 | 0 | — | §III, the specialisation step of Theorem 4's necessity direction (Corollary 10). |
-| `Q1Paper/PaperV/ParamField.lean` | 3 | 0 | — | `trdeg_K ParamFrac K N = N`. |
-| `Q1Paper/PaperV/PivotUnit.lean` | 2 | 0 | — | Pivot solving over a commutative ring when the pivot is a unit (not necessarily a field). |
-| `Q1Paper/PaperV/Probability.lean` | 9 | 0 | — | roots — a proportion of at most `deg_t D_c/\|S\| ≤ 2d'²/\|S\|`. |
-| `Q1Paper/PaperV/QuotientRank.lean` | 12 | 0 | — | finite-dimensional linear algebra over `ℂ`. |
-| `Q1Paper/PaperV/RankMinor.lean` | 2 | 0 | — | §III, the rank-minor bridge. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/Enumeration.lean` | 2 | 0 | — | §V, the logical skeleton of Theorem 22's enumeration. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/Probability.lean` | 9 | 0 | — | roots — a proportion of at most `deg_t D_c/\|S\| ≤ 2d'²/\|S\|`. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/ResultantBound.lean` | 7 | 1 | — | and there are `U, V` with `U F₁ + V F₂ = C D` (Bézout, in the adjugate/Sylvester form). |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/ResultantSoundness.lean` | 1 | 0 | — | degenerate points in the appendix, and the hypothesis records that deletion. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/RootBound.lean` | 2 | 0 | — | §V, the counting step behind Theorem 8's failure probability. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/CoeffTest.lean` | 4 | 0 | — | fibre" is the same as "every coefficient polynomial `q_{I,m}` vanishes at `λ₀`". |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/ColumnDrop.lean` | 3 | 0 | — | §IV, Proposition 16 — the linear-algebra kernel of **column drop**. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/CriticalSet.lean` | 2 | 0 | — | §IV, the finiteness of the critical set `A` in the proof of Theorem 13. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/Invariant.lean` | 3 | 0 | — | `U` into `U`**, i.e. `U` is `Z''`-invariant. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/KerRank.lean` | 2 | 0 | — | §IV, Proposition 17 — the linear-algebra kernel of **column dependence**. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/SpectralRank.lean` | 3 | 0 | — | The linear-algebra core of the spectral form of the thin-stratum criterion. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/UniformBadness.lean` | 2 | 0 | — | §IV, the direction "a fixed spectral factor fails the fibre everywhere". |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/UnionZeros.lean` | 3 | 0 | — | §IV, the algebraic core of Theorem 13's last step. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Criterion.lean` | 2 | 0 | — | §III, Theorem 4 in Lean form (sufficiency direction). |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/CriterionNecessity.lean` | 2 | 0 | — | §III, Theorem 4's necessity direction in matrix form. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Gauss.lean` | 4 | 0 | — | §III, the Gauss step of Theorem 4's necessity direction. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/LeadingCoeff.lean` | 4 | 0 | — | §III, the leading coefficient step behind Theorem 4. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/MinorEval.lean` | 1 | 0 | — | §III, the evaluation bridge for minors. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Necessity.lean` | 2 | 0 | — | §III, the specialisation step of Theorem 4's necessity direction (Corollary 10). |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/RankMinor.lean` | 2 | 0 | — | §III, the rank-minor bridge. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Specialize.lean` | 3 | 0 | — | §III, Lemma 5 (**specialisation does not drop the λ-degree**). |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Dimension.lean` | 5 | 0 | — | subspace `S` has dimension `q * dim S`**. |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Fibre.lean` | 6 | 0 | — | §II, Theorem 2 (**the fibre is a coset of `T ⊓ U`**). |
+| `Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean` | 4 | 0 | — | `A0^ker = A^1 ⇒ uniform badness`. |
 | `Q1Paper/PaperV/Read/All.lean` | 0 | 0 | — | Reading entry point of Paper V: §II (the fibre) and §III (the specialisation lemma). |
 | `Q1Paper/PaperV/Read/S01_Fibre.lean` | 0 | 0 | — | rename breaks the build instead of silently rotting the map. |
 | `Q1Paper/PaperV/Read/S02_Criterion.lean` | 0 | 0 | — | §III  The criterion: the specialisation lemma. |
-| `Q1Paper/PaperV/ResultantBound.lean` | 7 | 1 | — | and there are `U, V` with `U F₁ + V F₂ = C D` (Bézout, in the adjugate/Sylvester form). |
-| `Q1Paper/PaperV/ResultantSoundness.lean` | 1 | 0 | — | degenerate points in the appendix, and the hypothesis records that deletion. |
-| `Q1Paper/PaperV/RhoCounterexample.lean` | 44 | 2 | — | `bad at some λ  ⟹  ∃ λ ∈ spec(Z), ρ(λ) < d'`. |
-| `Q1Paper/PaperV/RootBound.lean` | 2 | 0 | — | §V, the counting step behind Theorem 8's failure probability. |
-| `Q1Paper/PaperV/Specialization.lean` | 1 | 0 | — | `S` remains true after applying any `R`-algebra homomorphism `φ : S →ₐ[R] T`. |
-| `Q1Paper/PaperV/Specialize.lean` | 3 | 0 | — | §III, Lemma 5 (**specialisation does not drop the λ-degree**). |
-| `Q1Paper/PaperV/SpectralRank.lean` | 3 | 0 | — | The linear-algebra core of the spectral form of the thin-stratum criterion. |
-| `Q1Paper/PaperV/ThinCounterexample.lean` | 10 | 0 | — | touched or imported beyond `Mathlib`. |
-| `Q1Paper/PaperV/UniformBadness.lean` | 2 | 0 | — | §IV, the direction "a fixed spectral factor fails the fibre everywhere". |
-| `Q1Paper/PaperV/UnionZeros.lean` | 3 | 0 | — | §IV, the algebraic core of Theorem 13's last step. |
-| `Q1Paper/PaperV/UnitIdeal.lean` | 3 | 0 | — | §III, the Bezout step behind Theorem 4 and Theorem 7. |
+| `Q1Paper/PaperV/Research/All.lean` | 0 | 0 | — | two counterexamples. |
+| `Q1Paper/PaperV/Research/Counterexamples/Rho.lean` | 44 | 2 | — | `bad at some λ  ⟹  ∃ λ ∈ spec(Z), ρ(λ) < d'`. |
+| `Q1Paper/PaperV/Research/Counterexamples/Thin.lean` | 10 | 0 | — | touched or imported beyond `Mathlib`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/AwayChart.lean` | 13 | 0 | — | elements of `Away hw`, and their evaluation at a point with `hw ≠ 0`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/AwayEval.lean` | 4 | 0 | — | Evaluation of an `Away` localization at a point where the inverted element is nonzero. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartCover.lean` | 11 | 0 | — | `v_{j0}=1`, `(Mv)_l ≠ 0`.  The finite choice of `j0,l` is a separate coordinate-existence step. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartEmbed.lean` | 3 | 0 | — | `extractYFree` reads them back via `l.succAbove`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartFlatten.lean` | 2 | 0 | — | kernel (`exists_dependence_of_chart`) can be applied to the chart parameterisation. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartIndex.lean` | 4 | 0 | — | * `Fin q × Fin (a-1)` for the free entries of `Y` (one pivot column per row is solved). |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartMap.lean` | 7 | 0 | — | `ParamFrac ℂ (paramCount q a d')`; the pivot column of `Y` is solved by `chartParam`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartParam.lean` | 11 | 0 | — | The row-level linear-algebra kernel of the incidence chart in Theorem 13. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartPoint.lean` | 11 | 0 | — | row incidence equations.  `chartMap` sends a domain point to a chart point. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartRational.lean` | 7 | 0 | — | `j0.succAbove (vIndexOf ... j) = j` after the canonical cast. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartScale.lean` | 5 | 0 | — | behind the finite chart cover (`chartCover`). |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ParamField.lean` | 3 | 0 | — | `trdeg_K ParamFrac K N = N`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/PivotUnit.lean` | 2 | 0 | — | Pivot solving over a commutative ring when the pivot is a unit (not necessarily a field). |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/Specialization.lean` | 1 | 0 | — | `S` remains true after applying any `R`-algebra homomorphism `φ : S →ₐ[R] T`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/AlgebraicDependence.lean` | 1 | 0 | — | nonzero polynomial relation over `K`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/ChartElimination.lean` | 5 | 0 | — | (in the fraction field). |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/Dependence.lean` | 3 | 0 | — | since `q > d'` and `a ≤ d'`, `N < qa`, so the `qa` image coordinates are algebraically dependent. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/EliminationProduct.lean` | 2 | 0 | — | polynomials have a nonzero product, and the product vanishes wherever one factor vanishes. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/ImageCoordRing.lean` | 4 | 0 | — | * `trdeg_imageCoordRing_le`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/DiagonalComponents.lean` | 25 | 0 | — | Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case). |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/IncidenceFiberDim.lean` | 3 | 0 | — | combination `Y * w` vanishes has dimension `q * (a - 1)`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/MvDetDegree.lean` | 1 | 0 | — | determinant has total degree at most `#N * D`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/QuotientRank.lean` | 12 | 0 | — | finite-dimensional linear algebra over `ℂ`. |
 
 <!-- END GENERATED -->

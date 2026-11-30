@@ -13,7 +13,7 @@ Each instance is asserted before it is decided: the ranks, the dimension of `T â
 the nonemptiness of the fibre are checked first, so a wrong model fails loudly.
 
 This is finite exact verification, not a proof; the machine-checked part of the paper is
-`Q1Paper/PaperV/Fibre.lean` (Theorem 1) and `Q1Paper/PaperV/Specialize.lean` (Lemma 2).
+`Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Fibre.lean` (Theorem 1) and `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Specialize.lean` (Lemma 2).
 """
 
 from __future__ import annotations
