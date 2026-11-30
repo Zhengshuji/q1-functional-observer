@@ -26,7 +26,7 @@ Reuses: `Q1Subspace.rowSpace` (`RowSpaceAlgebraic.lean`), `Q1Paper.pairRowSpace`
 `finSumFinEquiv`, `Fin.addCases`.
 -/
 
-import Q1Paper.PaperI.S00_Interface.MainTheorems
+import Q1Paper.PaperI.API
 
 open Module Matrix
 

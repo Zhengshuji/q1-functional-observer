@@ -28,7 +28,7 @@ import Q1Paper.PaperII.Saturate
 import Q1Paper.PaperII.MinOrder
 import Q1Paper.PaperII.Tightness
 import Q1Paper.PaperII.Monotone
-import Q1Paper.PaperI.S08_ChartEquivalence.DecComplex
+import Q1Paper.PaperI.API
 
 set_option maxHeartbeats 1000000
 

@@ -4,8 +4,7 @@ Q1Paper/PaperII/FindLift.lean
 The rational generalized inverse and the exact chart lift used in FIND.
 -/
 
-import Q1Paper.PaperI.S02_Subspace.RankFactorization
-import Q1Paper.MonotoneBlocks
+import Q1Paper.PaperI.API
 
 namespace Q1Paper.PaperII
 
