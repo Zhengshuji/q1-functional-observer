@@ -2,7 +2,9 @@
 
 *The free-row fibre: a polynomial criterion and the geometry of functional observer feasibility*
 
-> 本文是 Paper V 的中文译本，**以本 md 为准**（tex 已停止维护，仅作存档）：公式、编号与文献序号沿用原稿。
+> **Stale（2026-11-30）**：英文 `paper/paper_V_fibre.tex` 与 PDF 是唯一事实源。本中文稿尚未同步
+> 固定行模型修正（Theorem 2′/13′）、反例，以及 `\mathcal L/r/t/a/T/W/M` 的符号统一；在同步前，
+> 本文件的定理编号、假设与结论均可能落后于英文稿，不得作为依据。
 
 **关键词**：函数观测器；多项式矩阵；最大公因式；Grassmann 流形；常秩；单侧随机检验
 

@@ -39,8 +39,8 @@ and different dimensions.
 
 In the \emph{all-free model}, in which all $q$ rows are allowed to vary, fixing the compressed row
 space $U$ and passing to the free rows gives an affine fibre of dimension $q\,a$ when nonempty, where
-$a=\dim(U\cap T)$ and $T$ is the intrinsic space of row pairs attainable by rows that vanish on the
-unobservable subspace. On this fibre the spectral condition is equivalent to the vanishing of the
+$a=\dim(U\cap T)$ and $T=T_{\ker}=\{lAN:\ lN=0\}$ is the second-component space of row pairs
+that vanish on the unobservable subspace. On this fibre the spectral condition is equivalent to the vanishing of the
 degree of a single greatest common divisor over the rational function field of the fibre; the
 criterion is polynomial for every fixed compressed rank. If $q>d'$ (the compressed rank) and the
 fibre direction is common to all rows, failure of the fibre is a fixed spectral factor, the bad set
@@ -77,14 +77,14 @@ prescribed order exists; the companion paper \cite{paperII} determines the minim
 with the compressed object introduced below, but neither analyses the object this paper is about.
 
 The two observer conditions couple the observer matrix and its product with the system matrix: the
-same free rows produce both. Write $\mathcal L=[L_0;R]$ and $L$ for $\mathcal L$. With
+same free rows produce both. Write $L=[L_0;R]$. With
 $K_0=\ker[C;CA]$ and a basis $N$ of $K_0$, the conditions are
 
 \begin{equation}\label{eq:fivea}
-\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C],
+\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C],
 \end{equation}
 \begin{equation}\label{eq:fiveb}
-\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]=\operatorname{rank}[\mathcal L;CA;C]
+\operatorname{rank}[\lambda L-LA;CA;C]=\operatorname{rank}[L;CA;C]
 \quad\text{for all }\lambda .
 \end{equation}
 Both depend on $L$ only through the two compressed blocks
@@ -110,7 +110,7 @@ This paper fixes $H$ and asks what happens to $(5b)$ as $H_A$ runs over the valu
 give it. The answer is an affine space, the fibre, and on that space the spectral condition is a
 single polynomial-degree condition. The three facts that make this useful are that the fibre is an
 affine space of known dimension, that its dimension is governed by $a=\dim(U\cap T)$ --- with $U$ the
-row space of $H$ and $T$ the intrinsic space of row pairs --- and that the failure of $(5b)$ on the
+row space of $H$ and $T=T_{\ker}$ the second-component space --- and that the failure of $(5b)$ on the
 whole fibre cannot be parameter-dependent when $q>d'$, the number of rows exceeding the compressed
 rank.
 
@@ -126,7 +126,7 @@ $\lambda H-H_A$, computed over the rational function field of the fibre, has deg
 (Theorem~\ref{thm:rp}). Section~\ref{sec:bad} characterises the failure of the whole fibre: when
 $q>d'$ the failure is a fixed spectral factor (Theorem~\ref{thm:factor}), hence the bad set is closed on each stratum of constant $a$ (Theorem~\ref{thm:closed}; global closedness fails, Example~\ref{ex:noclose}) and infeasibility is exactly containment of the
 compatibility stratum in the bad set (Theorem~\ref{thm:no}). Section~\ref{sec:algorithms} turns this into procedures on an
-explicit region (Theorem~\ref{thm:regime}) and settles the stratum $t=1$ by enumeration when the invariant subspaces form a finite set
+explicit region (Theorem~\ref{thm:regime}) and settles the stratum $\tau=1$ by enumeration when the invariant subspaces form a finite set
 (Theorem~\ref{thm:t1}). Section~\ref{sec:open} states what remains open.
 
 \subsection{What is not claimed}
@@ -157,6 +157,36 @@ $d'$-dimensional subspaces of $\mathbb C^k$ is $\mathrm{Gr}(d',k)$; a subspace c
 $U_0$ is written $U\supseteq U_0$. For a field $F$ and a set $S\subseteq F[\lambda]$, $\gcd S$ is the
 monic greatest common divisor, with $\gcd\varnothing=1$ by convention.
 
+\subsection{Relation to the companion papers}\label{sec:symbols}
+
+Papers~I and~II are authoritative for the global notation. In this paper:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item $L=[L_0;R]$ is the observer matrix, $r_0$ is the number of prescribed rows,
+$r=q-r_0$ is the number of free rows, and $\mathcal L_{\mathrm{in}}$ is the input length
+(the symbol $\mathcal L$ is not used for the observer matrix).
+\item $d'=\omega=\operatorname{rank}H$, where $\omega$ is the compressed rank of Papers~I and~II.
+\item $\mathcal T_{\mathrm{pair}}=\operatorname{row}[N\ \ AN]$ is the full attainable row-pair space;
+$T_{\ker}=\{lAN:\ lN=0\}$ is the second-component space used here. We abbreviate
+$T:=T_{\ker}$; it is not $\mathcal T_{\mathrm{pair}}$.
+\item $a_{\mathrm{fib}}=\dim(U\cap T_{\ker})$; this is the fibre intersection dimension.
+Papers~I and~II use $a_0=\operatorname{rank}[U_0;V_0]$, which is a different invariant. In this paper
+we write $a$ for $a_{\mathrm{fib}}$ only.
+\item $t_{\mathrm{quot}}=\dim(W/W_0)$ is the quotient dimension of Paper~II. In this paper
+$\tau=\dim T_{\ker}$, and the region parameter is $\rho=d'+\tau-k$ (not $r$).
+\item $M_{\mathrm{pair}}=[N\ AN]$, $U_0=\operatorname{row}(L_0N)$,
+$V_0=\operatorname{row}(L_0AN)$, $W_0=\operatorname{row}(L_0M_{\mathrm{pair}})$, and
+$W=\operatorname{row}[H\ H_A]$. Note that $W_0=\operatorname{row}[U_0\ V_0]$: $U_0$ alone does not
+carry the full prescribed-row information, and the fixed-row statements below use the whole block
+$(H_0,H_{A,0})=(L_0N,L_0AN)$.
+\item $E=AN-NZ'$ is the matrix split in \eqref{eq:decomp}; it is not $W$. The fibre direction
+matrix in Theorem~\ref{thm:factor} is written $M_{\mathrm{dir}}$ (not $M$).
+\end{itemize}
+
+\emph{Real versus complex.} Papers~I and~II take the observer data real and check the spectral
+condition over $\mathbb C$. The algebraic geometry here is over $\mathbb C$; a complex point is
+used for elimination and closedness. Existence of a complex design point is not by itself a real
+design, and the real-design question is not addressed in this paper.
+
 \subsection{Attainable row pairs and the fibre}\label{sec:attainable}
 
 \begin{lem}\label{lem:pair}
@@ -184,13 +214,13 @@ T=\{lAN:\ lN=0\}\subseteq\mathbb C^{k}.
 \end{equation}
 This space depends only on $A$ and $K_0$, not on any choice of coordinates: if $lN=0$ then
 $lNZ'=0$ for every $Z'$, and $T=\{l(AN-NZ'):lN=0\}$. Choose $Z'\in\mathbb C^{k\times k}$ and write
-$W=AN-NZ'$; then $(lN,lAN)=(lN,\,lNZ'+lW)$, so
+$E=AN-NZ'$; then $(lN,lAN)=(lN,\,lNZ'+lE)$, so
 \begin{equation}\label{eq:decomp}
-H_A=HZ''+G',\qquad Z''=Z'+W_{\mathrm{top}},\qquad G'\in T^{q},
+H_A=HZ''+G',\qquad Z''=Z'+E_{\mathrm{top}},\qquad G'\in T^{q},
 \end{equation}
-here $W=AN-NZ'$ is $n\times k$ and is split as $W=NW_{\mathrm{top}}+[0;W_{\mathrm{bot}}]$ with
-$W_{\mathrm{top}}\in\mathbb C^{k\times k}$ and $W_{\mathrm{bot}}\in\mathbb C^{(n-k)\times k}$; the space $T$ of
-\eqref{eq:T} equals $\operatorname{row}(W_{\mathrm{bot}})$, and $Z''=Z'+W_{\mathrm{top}}$. Different choices
+here $E=AN-NZ'$ is $n\times k$ and is split as $E=NE_{\mathrm{top}}+[0;E_{\mathrm{bot}}]$ with
+$E_{\mathrm{top}}\in\mathbb C^{k\times k}$ and $E_{\mathrm{bot}}\in\mathbb C^{(n-k)\times k}$; the space $T$ of
+\eqref{eq:T} equals $\operatorname{row}(E_{\mathrm{bot}})$, and $Z''=Z'+E_{\mathrm{top}}$. Different choices
 of $Z'$ translate $G'$ inside $T^{q}$ and change the parametrisation, not the pencil $\lambda H-H_A$.
 
 \begin{thm}[Fibre]\label{thm:fibre}
@@ -229,7 +259,7 @@ fibre up to translation inside $T^{q}$.
 
 \section{The criterion}\label{sec:criterion}
 
-Throughout, $F=\mathbb C(t)$ is the rational function field of the fibre parameters, and for
+Throughout, $F=\mathbb C(\mathbf y)$ is the rational function field of the fibre parameters, and for
 $G'\in F^{q\times k}$ we write $P(\lambda)=\lambda H-HZ''-G'\in F[\lambda]^{q\times k}$. Only
 $(\lambda H-H_A)$ matters, so the criterion below is stated for a general $K=HZ''+G'\in F^{q\times
 k}$ with $G'\in T^{q}$.
@@ -302,10 +332,10 @@ degree is the same.
 \begin{thm}[Witness]\label{thm:witness}
 Suppose the input $(A,C,L_0)$ has rational entries and $U$ is defined over $\mathbb Q$, that
 $\mathcal F_U\ne\varnothing$ and $\deg_\lambda g=0$. Then there is $G'\in\mathcal F_U(\mathbb Q)$ whose
-entries have bit size $\operatorname{poly}(\mathcal L,d',H_D)$, where $\mathcal L$ is the input length and
+entries have bit size $\operatorname{poly}(\mathcal L_{\mathrm{in}},d',H_D)$, where $\mathcal L_{\mathrm{in}}$ is the input length and
 $H_D$ is the height of the resultant $D$ constructed below; the degree of $D$ is at most $2d'^{2}$, but a
-bound on $H_D$ in terms of $\mathcal L$ is \emph{not} proved here (Section~\ref{sec:open}(B)), so the
-unconditional statement `bit size $\operatorname{poly}(\mathcal L,d')$' is not claimed. If the
+bound on $H_D$ in terms of $\mathcal L_{\mathrm{in}}$ is \emph{not} proved here (Section~\ref{sec:open}(B)), so the
+unconditional statement `bit size $\operatorname{poly}(\mathcal L_{\mathrm{in}},d')$' is not claimed. If the
 only feasible $U$ are defined over an algebraic extension --- which can happen when $t\le1$, where the
 feasible $U$ are invariant subspaces of $Z''$ --- the witness may be algebraic and no height bound is
 claimed (Section~\ref{sec:open}(C)).
@@ -434,24 +464,24 @@ on a resultant, whose vanishing can also signal a degree drop.
 
 \begin{thm}[Fixed spectral factor]\label{thm:factor}
 Let $U$ be such that $\mathcal F_U\ne\varnothing$, $q>d'$, and let $H=XV$ be a full-row-rank factorisation and $V^{+}$ a right inverse of $V$. Suppose the fibre direction is common to all rows: writing $Y\in\mathbb C^{q\times a}$ for the fibre
-parameters, the matrix $H_AV^{+}$ is affine in them, $H_AV^{+}=B_0+YM$ with $B_0$ its value at $Y=0$ and
-$M\in\mathbb C^{a\times d'}$ the matrix of directions (as it is for \eqref{eq:fibre}). If every point of the fibre fails $(5b)$ (i.e.\ $U$ is bad in the sense of Definition~\ref{def:bad}),
+parameters, the matrix $H_AV^{+}$ is affine in them, $H_AV^{+}=B_0+Y\,M_{\mathrm{dir}}$ with $B_0$ its value at $Y=0$ and
+$M_{\mathrm{dir}}\in\mathbb C^{a\times d'}$ the matrix of directions (as it is for \eqref{eq:fibre}). If every point of the fibre fails $(5b)$ (i.e.\ $U$ is bad in the sense of Definition~\ref{def:bad}),
 then $U$ is uniformly bad and $g\in\mathbb C[\lambda]$: the common divisor does not depend on the fibre
 parameters.
 \end{thm}
 
 \begin{proof}
-Work in the reduced pencil $P(Y,\lambda)=\lambda X-B_0-YM$ with $X\in\mathbb C^{q\times d'}$ of full
+Work in the reduced pencil $P(Y,\lambda)=\lambda X-B_0-Y\,M_{\mathrm{dir}}$ with $X\in\mathbb C^{q\times d'}$ of full
 column rank. The two pencils are related by $\lambda H-H_A=(\lambda X-B_0)V$ with $V$ of size $d'\times k$. Cauchy--Binet
 then gives, for a $d'$-minor on rows $I$ and columns $J$,
-$$\det\bigl[(\lambda H-H_A)_{I,J}\bigr]=\det\bigl[(\lambda X-B_0-YM)_{I}\bigr]\cdot\det\bigl[V_{J}\bigr],$$
-a constant multiple of the corresponding minor of the reduced pencil $\lambda X-B_0-YM$; since $V$ has full row rank some of the
+$$\det\bigl[(\lambda H-H_A)_{I,J}\bigr]=\det\bigl[(\lambda X-B_0-Y\,M_{\mathrm{dir}})_{I}\bigr]\cdot\det\bigl[V_{J}\bigr],$$
+a constant multiple of the corresponding minor of the reduced pencil $\lambda X-B_0-Y\,M_{\mathrm{dir}}$; since $V$ has full row rank some of the
 scalars $\det[V_{J}]$ are nonzero, so the two families generate the same ideal in $F[\lambda]$ and have the
 same gcd. Consider
 the incidence variety
 \begin{equation}\label{eq:incidence}
 \begin{aligned}
-\mathcal I=\{((Y,\alpha,[v])):&\ (\alpha X-B_0-YM)v=0\}\\
+\mathcal I=\{((Y,\alpha,[v])):&\ (\alpha X-B_0-Y\,M_{\mathrm{dir}})v=0\}\\
 &\subseteq\mathbb C^{qa}\times\mathbb A^{1}\times\mathbb P^{d'-1}.
 \end{aligned}
 \end{equation}
@@ -621,9 +651,9 @@ coefficient test of Proposition~\ref{prop:coeff} a test of the whole fibre rathe
 \section{Algorithms and examples}\label{sec:algorithms}
 
 \begin{thm}[Region with automatic compatibility]\label{thm:regime}
-Let $s=\dim(U_0\cap T)$ and suppose $d'+t-k\ge s$ with $t=\dim T$, $d'\ge\dim U_0$, and (for the
+Let $s=\dim(U_0\cap T)$ and suppose $d'+\tau-k\ge s$ with $\tau=\dim T_{\ker}$, $d'\ge\dim U_0$, and (for the
 openness and density statements) $q>d'$ together with the common-direction hypothesis of
-Theorem~\ref{thm:factor}, and suppose $r:=d'+t-k\ge1$. Let
+Theorem~\ref{thm:factor}, and suppose $\rho:=d'+\tau-k\ge1$. Let
 $\mathcal S_r=\{U:\dim(U\cap T)=r\}$ be the \emph{generic} stratum; by $r\ge s$ every $U\in\mathcal
 S_r$ containing $U_0$ satisfies $U+T=\mathbb C^{k}$, so compatibility is automatic there and
 $\mathcal S_r\subseteq\mathcal C$. Then the following procedure accepts one-sidedly \emph{within
@@ -645,8 +675,8 @@ nonempty relatively open subset of $\mathcal S_r$. Such a distribution exists ex
 sampled are the $d'$-dimensional $U$ that \emph{contain} $U_0$, and these are the points of
 $\mathrm{Gr}(d'-u,k-u)$ with $u=\dim U_0$ (the map $U\mapsto U/U_0$). Take a Plücker chart of that
 Grassmannian, defined over $\mathbb Q$; inside it every condition $\dim(U\cap T)\ge j$ is determinantal, hence Zariski-closed, and these
-conditions are nested. For $U\supseteq U_0$ one always has $\dim(U\cap T)\ge\max\{s,\,d'+t-k\}=r$
-with $s=\dim(U_0\cap T)$, because $U_0\subseteq U$ contributes $s$ and $\dim U+\dim T-k$ is the generic
+conditions are nested. For $U\supseteq U_0$ one always has $\dim(U\cap T)\ge\max\{s,\,d'+\tau-k\}=\rho$
+with $s=\dim(U_0\cap T)$, because $U_0\subseteq U$ contributes $s$ and $\dim U+\dim T_{\ker}-k$ is the generic
 value; equality is attained, so the condition $\dim(U\cap T)>r$, i.e.\ $\dim(U\cap T)\ge r+1$, is a
 \emph{proper} closed subset of the chart. Hence $\mathcal S_r$ meets the chart in a nonempty Zariski-open
 subset of it. A nonempty Zariski-open subset of $\mathbb A^{N}$ defined over
@@ -701,8 +731,8 @@ Step (4) is sound: a nonzero resultant is a witness that $U$ is feasible, so the
 reports a bad stratum as feasible. It is not a decision procedure for the bad case --- that is the
 content of Section~\ref{sec:open} (A).
 
-\begin{thm}[The stratum $t=1$]\label{thm:t1}
-Assume $t=1$, $d'\ge1$, and that $U$ is feasible with $a=\dim(U\cap T)\ge1$ --- the last being a
+\begin{thm}[The stratum $\tau=1$]\label{thm:t1}
+Assume $\tau=1$, $d'\ge1$, and that $U$ is feasible with $a=\dim(U\cap T)\ge1$ --- the last being a
 theorem of the companion development (the rank barrier for the compressed pencil), which we take as a
 hypothesis here. Then $U$ is
 invariant under $Z''$. Consequently, when the $d'$-dimensional invariant subspaces of $Z''$ that contain
@@ -713,13 +743,13 @@ Theorem~\ref{thm:criterion}.
 \end{thm}
 
 \begin{proof}
-With $a\ge1$ and $t=1$ we have $T\subseteq U$, hence $U+T=U$ and compatibility reads
+With $a\ge1$ and $\tau=1$ we have $T\subseteq U$, hence $U+T=U$ and compatibility reads
 $UZ''\subseteq U$, i.e.\ invariance. When the feasible invariant subspaces form a finite set --- for instance when the relevant eigenvalues of $Z''$ are simple, so that its invariant subspaces are spanned by eigenvectors --- they are enumerated and tested with the criterion; in general the invariant subspaces form a closed subvariety of the Grassmannian, and the problem reduces to testing the criterion on that subvariety, which is not a finite enumeration.
 \end{proof}
 
 \subsection{Examples}\label{sec:examples}
 
-\begin{example}[A feasible fibre at $t=1$]\label{ex:feasible}
+\begin{example}[A feasible fibre at $\tau=1$]\label{ex:feasible}
 Take $k=2$, $q=3$, $d'=2$, $T=\operatorname{span}\{e_1\}$,
 \[
 H=\begin{bmatrix}2&2\\-1&-1\\2&1\end{bmatrix},\quad
@@ -744,7 +774,7 @@ arithmetic), so the particular bad point $s=0$ is not an interior point of $\mat
 $s\ne0$ is feasible is not claimed.
 \end{example}
 
-\begin{example}[$d'+t-k<s$ does not by itself forbid feasibility]\label{ex:thin}
+\begin{example}[$d'+\tau-k<s$ does not by itself forbid feasibility]\label{ex:thin}
 $k=3$, $t=2$, $d'=1$, $q=2$, $T=\operatorname{span}\{e_1,e_2\}$, $U=U_0=\operatorname{span}\{e_1\}$,
 $Z''=0$, $H$ with both rows $e_1$. Compatibility is automatic and the fibre is $U^{2}$; with
 $G'_i=(y_i,0,0)$ the pencil is
@@ -753,7 +783,7 @@ P(\lambda)=\begin{bmatrix}\lambda-y_1&0&0\\ \lambda-y_2&0&0\end{bmatrix},
 \]
 whose $1$-minors have gcd $1$ for $y_1\ne y_2$ (both nonzero entries sit in the first column, and the
 two parameters are independent). Note that here $Z''=0$, so compatibility is automatic for every $U$:
-the example refutes the heuristic "$d'+t-k<s$ implies infeasibility"; here compatibility is automatic
+the example refutes the heuristic "$d'+\tau-k<s$ implies infeasibility"; here compatibility is automatic
 ($Z''=0$), and Example~\ref{ex:thin-nonzero} below covers the case where it is a genuine constraint.
 \end{example}
 
@@ -761,7 +791,7 @@ the example refutes the heuristic "$d'+t-k<s$ implies infeasibility"; here compa
 Take $k=4$, $q=3$, $d'=2$, $t=2$, $T=\operatorname{span}\{e_1,e_2\}$, $Z''=e_1e_3^{\top}$, and
 $$H=\begin{pmatrix}e_1^{\top}\\ (e_2+e_3)^{\top}\\ (e_1+e_2+e_3)^{\top}\end{pmatrix},$$
 $$U=\operatorname{row}H=\operatorname{span}\{e_1,\,e_2+e_3\},\qquad U_0=\operatorname{span}\{e_1\}.$$
-Then $a=\dim(U\cap T)=1$ and $s=\dim(U_0\cap T)=1$, so $d'+t-k=0<s$: the stratum is thin.
+Then $a=\dim(U\cap T)=1$ and $s=\dim(U_0\cap T)=1$, so $d'+\tau-k=0<s$: the stratum is thin.
 Compatibility is \emph{not} automatic here, since $\dim(U+T)=3<4$, but it does hold:
 $UZ''=\mathbb Ce_3\subseteq U+T$. The fibre rows are $F_1=\{ye_1+e_2\}$, $F_2=\{ye_1\}$,
 $F_3=\{ye_1+e_2\}$. At the integer fibre point $(y_1,y_2,y_3)=(1,2,5)$ the nonzero $2$-minors of
@@ -810,7 +840,7 @@ at fixed $U$: it replaces the order-by-order chart system by one gcd over the fi
 and it needs no case split on which minor is nonzero. Two consequences are immediate and are the
 reason the fibre is worth isolating.
 
-\emph{Fixed order.} Inside the $\mathcal L^{O(q^2)}$ fixed-order algorithm of \cite{paperI}, every
+\emph{Fixed order.} Inside the $\mathcal L_{\mathrm{in}}^{O(q^2)}$ fixed-order algorithm of \cite{paperI}, every
 candidate is already processed at fixed compressed rank; substituting
 Theorem~\ref{thm:criterion} for the per-chart system keeps the bound and removes the chart recursion
 from the inner test. What is \emph{not} claimed is an improvement of the outer exponent: the
@@ -846,7 +876,7 @@ probability only for distributions whose support is the rational points of that 
 discrete distribution of Theorem~\ref{thm:regime}), so that every nonempty relatively open subset of the
 stratum carries positive mass. Such a distribution is singular with respect to Lebesgue measure, which is
 harmless here: only positive mass on open sets is used, never absolute continuity. Sampling the
-ambient Grassmannian gives no such guarantee, and on a thin stratum ($d'+t-k<s$) the stratum itself has
+ambient Grassmannian gives no such guarantee, and on a thin stratum ($d'+\tau-k<s$) the stratum itself has
 measure zero in the ambient space, so the ambient route is unavailable there for that additional reason. The thin stratum is therefore the first place where this particular sampling argument is
 unavailable; whether some other randomised method decides it is open (Section~\ref{sec:open}(A)).
 
@@ -866,7 +896,7 @@ Thm.~\ref{thm:fibre} (fibre) & proved & affine, all-free model; dimension $q\,a$
 Thm.~\ref{thm:criterion} (criterion) & proved & $d'\ge1$; $\mathcal F_U\ne\varnothing$ \\
 Lemma~\ref{lem:specialize}, Cor.~\ref{cor:every-bad} & proved & specialisation \\
 Thm.~\ref{thm:intrinsic} (intrinsic form) & proved & \\
-Thm.~\ref{thm:witness} (witness) & conditional & $U$ rational; bit size poly in the resultant height $H_D$, not in $\mathcal L$ alone (open (B)) \\
+Thm.~\ref{thm:witness} (witness) & conditional & $U$ rational; bit size poly in the resultant height $H_D$, not in $\mathcal L_{\mathrm{in}}$ alone (open (B)) \\
 Thm.~\ref{thm:rp} (one-sided test) & proved & soundness; probability given grids \\
 Thm.~\ref{thm:factor} (fixed factor) & proved & all-free model; $q>d'$, common direction; fixed-row: Thm.~\ref{thm:factor-fixed} under $\dim\mathcal B_0<r$ \\
 Prop.~\ref{prop:coeff} (coefficient test) & proved & uniform badness \\
@@ -874,8 +904,8 @@ Cor.~\ref{cor:closed} (closedness) & conditional & on each stratum $a=\mathrm{co
 Thm.~\ref{thm:closed} (closed; not thin) & conditional & same stratum restriction; global statement false \\
 Thm.~\ref{thm:no} (infeasibility) & conditional & $q>d'$ + common direction \\
 Prop.~\ref{prop:drop}, \ref{prop:dependence} & proved & sufficient conditions \\
-Thm.~\ref{thm:regime} (regime) & conditional & $d'+t-k\ge s$, $d'\ge\dim U_0$, $q>d'$; sampling within a stratum \\
-Thm.~\ref{thm:t1} ($t=1$) & conditional & $a\ge1$; invariant subspaces finite \\
+Thm.~\ref{thm:regime} (regime) & conditional & $d'+\tau-k\ge s$, $d'\ge\dim U_0$, $q>d'$; sampling within a stratum \\
+Thm.~\ref{thm:t1} ($\tau=1$) & conditional & $a\ge1$; invariant subspaces finite \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -884,7 +914,7 @@ The three theorems that are not machine-checked in the artifact (13, 12/14 and 1
 above) are exactly the ones whose proofs use the geometry of the Grassmannian rather than linear
 algebra; the split, including the steps that remain paper-side, is recorded in the artifact's
 documentation. Theorem~\ref{thm:criterion} is the boundary case: its sufficiency direction, its
-specialisation lemma, its root step, the Gauss step from the gcd over $\mathbb C(t)[\lambda]$ to a
+specialisation lemma, its root step, the Gauss step from the gcd over $\mathbb C(\mathbf y)[\lambda]$ to a
 primitive divisor over the coordinate ring, and the matrix instance that feeds the minors in are
 kernel-checked (the necessity direction is the single declaration
 \texttt{rank\_lt\_of\_gcd\_pos}). The global
@@ -920,7 +950,9 @@ rank. This is exactly the failure of the naive bridge.
 
 \emph{The fixed-row fibre.} Put $H_0=L_0N$, $H_{A,0}=L_0AN$ and
 $G_0=L_0AN-(L_0N)Z''$. The prescribed rows contribute the fixed block $(H_0,H_{A,0})$; only the
-last $r$ rows of $H_A$ vary.
+last $r$ rows of $H_A$ vary. Equivalently, they contribute the fixed row-pair space
+$W_0=\operatorname{row}(L_0M_{\mathrm{pair}})=\operatorname{row}[U_0\ V_0]$; retaining only
+$U_0$ would lose $V_0$ and hence part of the prescribed-row data.
 
 \begin{thm}[Fixed-row fibre]\label{thm:fibre-fixed}
 Assume $G_0\in T^{r_0}$ and $H_0Z''+G_0\in U^{r_0}$. Then the admissible $H_A$ for the fixed
@@ -941,7 +973,7 @@ $V\in\mathbb C^{d'\times k}$ and a right inverse $V^{+}$, and define the fixed-r
 $$
 P_0^{\mathrm{red}}(\alpha)=(\alpha H_0-H_{A,0})V^{+}\in\mathbb C^{r_0\times d'}.
 $$
-Write the free-row reduced pencil as $\lambda X-B_0-YM$ with $Y\in\mathbb C^{r\times a}$.
+Write the free-row reduced pencil as $\lambda X-B_0-Y\,M_{\mathrm{dir}}$ with $Y\in\mathbb C^{r\times a}$.
 Define
 $$
 \mathcal B_0=\{(\alpha,[v]):\ P_0^{\mathrm{red}}(\alpha)v=0\}\subseteq\mathbb A^1\times\mathbb P^{d'-1}.
@@ -958,7 +990,7 @@ If $a=0$ the parameter space is a single point and there is nothing to prove, so
 Let
 $$
 \mathcal I^\circ=\{(Y,\alpha,[v]):\ (\alpha,[v])\in\mathcal B_0,\ Mv\ne0,\
-(\alpha X-B_0-YM)v=0\}.
+(\alpha X-B_0-Y\,M_{\mathrm{dir}})v=0\}.
 $$
 For fixed $(\alpha,[v])\in\mathcal B_0$ with $Mv\ne0$, each free row gives one independent
 non-trivial linear condition on its $a$ coordinates, so the fibre over $(\alpha,[v])$ has dimension
@@ -999,7 +1031,7 @@ Theorem~\ref{thm:factor-fixed}.
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}[label=(\Alph*),leftmargin=2.2em,itemsep=2pt]
-\item \emph{The thin stratum.} When $d'+t-k<s$ and compatibility is a genuine constraint, the
+\item \emph{The thin stratum.} When $d'+\tau-k<s$ and compatibility is a genuine constraint, the
 compatibility locus $\mathcal C_a$ is a proper subvariety of the fixed-$(a)$ stratum and the sampling
 argument of Theorem~\ref{thm:regime} does not apply. Deciding $\mathcal C_a\subseteq\mathcal B_a$
 there --- equivalently, whether a feasible $U$ exists in that constrained stratum --- is open in
@@ -1009,7 +1041,7 @@ general.
 genuinely restrictive compatibility constraint: Example~\ref{ex:thin-nonzero} exhibits a compatible $U$
 in such a stratum whose fibre is feasible, and Example~\ref{ex:thin} shows the degenerate case. So the
 conjecture that every constrained thin stratum is infeasible is false, and a search that only compares
-$d'+t-k$ with $s$ is unsound.
+$d'+\tau-k$ with $s$ is unsound.
 
 \emph{What remains open.} A uniform procedure that decides whether $\mathcal C_a\setminus\mathcal
 B_a$ is empty, or produces a feasible point when it is not, without enumerating the compatible
@@ -1022,7 +1054,7 @@ Theorem~\ref{thm:closed}, are not accounted for here. The bound of Theorem~\ref{
 the witness, not on the running time. What would close it: a degree and height bound for the Bezout
 system solved by the coefficient test (the resultant route of Theorem~\ref{thm:witness} already gives
 $\deg_t D\le2d'^{2}$, so the missing piece is the coefficient height of $D$, not its degree).
-\item \emph{Algebraic witnesses.} Theorem~\ref{thm:witness} assumes $U$ rational. For $t=1$ the
+\item \emph{Algebraic witnesses.} Theorem~\ref{thm:witness} assumes $U$ rational. For $\tau=1$ the
 feasible $U$ are invariant subspaces of $Z''$ and may be algebraic, of degree growing with $n$; then
 the witness may be algebraic as well and its height is not bounded here. What would close it: a bound
 on the degree of the invariant subspaces carrying a feasible fibre --- note that Example~\ref{ex:bad}
@@ -1030,11 +1062,11 @@ is rational and that the rational case is the one the algorithm of Section~\ref{
 produces, so this is a question about \emph{which} feasible $U$ the search may have to accept, not
 about the criterion.
 \item \emph{Hardness.} No reduction is given in either direction. Since on the region
-$d'+t-k\ge s$ feasibility is \emph{accepted} one-sidedly (Theorem~\ref{thm:regime}), a hardness proof
+$d'+\tau-k\ge s$ feasibility is \emph{accepted} one-sidedly (Theorem~\ref{thm:regime}), a hardness proof
 could target the thin stratum (A) --- which, by Example~\ref{ex:thin-nonzero}, is not uniformly
 infeasible, so a reduction cannot proceed by declaring the stratum bad; conversely a polynomial
 algorithm would have to decide containment there. Neither direction is forced by what is proved here. Both directions are open, and neither is
-claimed. What is known: on $d'+t-k\ge s$ feasibility is accepted one-sidedly inside a stratum
+claimed. What is known: on $d'+\tau-k\ge s$ feasibility is accepted one-sidedly inside a stratum
 (Theorem~\ref{thm:regime}), and for each stratum infeasibility is the containment $\mathcal C_a\subseteq
 \mathcal B_a$ (Theorem~\ref{thm:no}); what is missing is either a polynomial test of that containment or a
 reduction that encodes an NP-hard problem into it. A proof either way would settle the complexity of the
@@ -1058,7 +1090,7 @@ nonemptiness, the row-by-row product and the dimension $q\,a$); the specialisati
 (Lemma~\ref{lem:specialize}) with its corollary; the leading-coefficient identity of the criterion;
 its algebraic core (coprimality of the minors $\iff$ no common root); the coefficient test of
 Proposition~\ref{prop:coeff}; the rank steps of Propositions~\ref{prop:drop}
-and~\ref{prop:dependence}; the $t=1$ structure step of Theorem~\ref{thm:t1}; the Bezout/unit-ideal
+and~\ref{prop:dependence}; the $\tau=1$ structure step of Theorem~\ref{thm:t1}; the Bezout/unit-ideal
 step; the minor/rank and evaluation bridges; the sufficiency direction of
 Theorem~\ref{thm:criterion}; the root step and the Gauss step of its necessity direction, and the
 matrix-form necessity as a single declaration (\texttt{rank\_lt\_of\_gcd\_pos}); the covering step
@@ -1099,7 +1131,7 @@ $\lambda_0$. Two consequences are used in \S IV: the condition is a condition on
 
 \begin{lem}\label{lem:generic-combo}
 Let $K$ be an infinite field, let $f_1,\dots,f_m\in K[\lambda]$ be nonzero, and let
-$g_c=\sum_{j=2}^{m}c_jf_j$ with $c\in K^{m-1}$; the application below takes $K=\mathbb C(t)$. For $c$ in
+$g_c=\sum_{j=2}^{m}c_jf_j$ with $c\in K^{m-1}$; the application below takes $K=\mathbb C(\mathbf y)$. For $c$ in
 a nonempty Zariski-open subset of $K^{m-1}$,
 $$\gcd(f_1,g_c)=\gcd(f_1,\dots,f_m).$$
 \end{lem}
