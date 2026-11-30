@@ -73,14 +73,19 @@ Phase 2 必须用"编译反查"确认，不能照抄本表。
 
 ```text
 管理/入口（正常）：PaperI.Read.All、PaperI.S00_Interface.{Audit,Claims,ClaimsCheck}、PaperII.{Audit,Claims,ClaimsCheck}、PaperII.Read.All、PaperV.{Audit,Claims,ClaimsCheck}、PaperV.Read.All
-独立编译（正常）：PaperI.S06_Algorithms.RenegarFaithful
-研究/反例（必须收敛）：PaperV.{AwayChart, ChartCover, ChartElimination, DiagonalComponents, EliminationProduct, FixedRow, ImageCoordRing, IncidenceFiberDim, MvDetDegree, QuotientRank, RhoCounterexample, Specialization, ThinCounterexample}
+独立编译（正常）：PaperI.S06_Algorithms.RenegarFaithful、PaperV.FixedRow（固定行模型，尚未进正式链）
+研究/反例（必须收敛）：PaperV.{AwayChart, ChartCover, ChartElimination, DiagonalComponents, EliminationProduct, ImageCoordRing, IncidenceFiberDim, MvDetDegree, QuotientRank, RhoCounterexample, Specialization, ThinCounterexample}
 ```
 
-最后一组 13 个（加上被它们间接带的模块，共 32 个 `PaperV` 模块不在 `MainTheorems` 闭包里）
-**today 只能靠 CI 里 20 多条逐文件 `lake env lean` 存活**。这是仓库里最容易腐烂的部分：
+最后一组 12 个**今天只能靠 CI 里 20 多条逐文件 `lake env lean` 存活**。这是仓库里最容易腐烂的部分：
 改了 import 或改了被依赖模块的名字，只有 CI 逐行看才知道哪一条断了。
-`Research/All.lean` 就是为这 13 个建的（见 `MIGRATION_PLAN.md` §2.3）。
+
+规模上：`PaperV` 共 59 个模块，正式链 27 个，**不在正式链里的 32 个** =
+6 个管理/阅读入口（`Claims`、`ClaimsCheck`、`Audit`、`Read/All`、`Read/S01_Fibre`、`Read/S02_Criterion`）
++ `FixedRow`（固定行模型目前唯一模块）
++ 25 个研究/反例模块（其中上面这 12 个没有任何模块 import 它们）。
+`Research/All.lean` 是为后两组建的（见 `MIGRATION_PLAN.md` §2.3）；`FixedRow` 不进 `Research/`，
+它属于 `Models/PrescribedRows/`。
 
 ## 7. 审计文件与论文的对应
 
