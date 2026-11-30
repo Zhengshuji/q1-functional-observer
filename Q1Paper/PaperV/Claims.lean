@@ -148,6 +148,15 @@ Theorem 15 (infeasibility, a logical consequence of the closedness statement).
   finite grid, so a grid larger than the degree cannot consist entirely of bad points —
   `Q1Paper.PaperV.card_roots_le_natDegree`, `Q1Paper.PaperV.exists_ne_root_of_card`.
 
+*Paper only — the fixed-row model (§V-E).*  Theorem 28 (the fixed-row fibre, dimension `r · a`) and
+Theorem 29 (the fixed-row spectral factor, under `dim B₀ < r`) are proved on paper only.  What
+`Models/PrescribedRows/FixedRow.lean` provides is the reduced fixed pencil `fixedP0red`, the
+incidence set `A0ker`, the predicate `UniformBad`, and the degenerate branch
+`uniformBad_of_A0ker_univ` (the case `A₀^ker = 𝔸¹`): definitions and one branch, not either theorem.
+In particular the incidence-dimension estimate `dim I° ≤ dim B₀ + r(a−1) < r·a` is not formalised,
+so Theorem 29 must not be counted as covered by Theorem 13's partial formalisation, and neither
+theorem is among the audited declarations.
+
 *Paper only*: Theorem 7 (rational witness and its height), Theorem 8 (the two-grid probability
 bound and the resultant degree estimate), Theorem 19 (the regime: one-sided acceptance inside the
 generic stratum, no outer probability bound), and the *construction* of the finite list in
