@@ -183,3 +183,7 @@ The paper contains no claim that its proof does not support: every assertion is 
 the text, cited, machine-checked (the table above), or listed as an open problem. The structural
 item §VI(E) is not open: closedness on the whole Grassmannian is false (Example 27), and the paper
 states the stratum-wise version that survives.
+
+## 文档同步（强制）
+
+英文 `paper/paper_V_fibre.tex` 与 PDF 是唯一事实源；`paper/zh/paper_V_fibre.zh.md` 必须与英文同节序、同定理/公式编号、同结论/假设/限定。英文改动须在同一 commit 同步中文，或在中文文件顶部标 `Stale` 并列出未同步的节/定理；中文不得声称比 PDF 更强的结论。当前中文稿为 **stale**（未同步 2026-11-30 的固定行修正与符号统一）。
