@@ -187,3 +187,9 @@ states the stratum-wise version that survives.
 ## 文档同步（强制）
 
 英文 `paper/paper_V_fibre.tex` 与 PDF 是唯一事实源；`paper/zh/paper_V_fibre.zh.md` 必须与英文同节序、同定理/公式编号、同结论/假设/限定。英文改动须在同一 commit 同步中文，或在中文文件顶部标 `Stale` 并列出未同步的节/定理；中文不得声称比 PDF 更强的结论。当前中文稿为 **stale**（未同步 2026-11-30 的固定行修正与符号统一）。
+
+## 固定行 Lean 计划
+
+修正后的固定行模型（Theorem 2′/13′）的 Lean 分层计划见
+[PAPER_V_FIXED_ROW_LEAN_PLAN.md](PAPER_V_FIXED_ROW_LEAN_PLAN.md)：L0 固定行纤维、L1 `B0`/`A0ker`、
+L2 incidence 维数、L3 固定谱因子。L2 可能需要 paper-only；未完成 L3 前不把 Theorem 13′ 标成 Lean 化。
