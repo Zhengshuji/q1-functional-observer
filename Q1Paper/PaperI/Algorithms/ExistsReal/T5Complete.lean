@@ -9,7 +9,7 @@ Q1Paper/PaperI/Algorithms/ExistsReal/T5Complete.lean
 **Theorem 5 of Paper I, completeness direction**: the converse of
 `Q1Paper.Thm5.DEC_of_encodes`.  From a feasible compressed pair we construct the
 real solution `X G B XL BR S` of the paper's system `encodes`
-(`Q1Paper/PaperI/Theorem5.lean`).
+(`Q1Paper/PaperI/Algorithms/ExistsReal/Theorem5.lean`).
 
 Everything here is proved: no `sorry`, no `admit`, no new axioms.
 

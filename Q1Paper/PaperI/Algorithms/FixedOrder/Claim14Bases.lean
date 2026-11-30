@@ -9,7 +9,7 @@ Q1Paper/PaperI/Algorithms/FixedOrder/Claim14Bases.lean
 Chart data of Claim 14 (`clm:chartdata`) of Paper I, assembled from the pieces
 that already exist:
 
-* `Q1Paper/PaperI/RationalBasis.lean` (namespace `Q1Paper.PaperI`):
+* `Q1Paper/PaperI/Algorithms/Rationality/RationalBasis.lean` (namespace `Q1Paper.PaperI`):
   `exists_rational_bases_bounded` -- for a rational matrix `M` with
   `bitLenMat M <= tau` it produces a kernel basis `N` (`M N = 0`,
   `ker M = range N`, `N.rank = n - M.rank`), a row basis `R`

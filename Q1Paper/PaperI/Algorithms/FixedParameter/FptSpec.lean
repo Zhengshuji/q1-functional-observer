@@ -79,7 +79,7 @@ where it occurs):
   `RenegarBackend` and `FptChartSpec` all get inhabitants.
 
 No `sorry`, no `admit`, no new axioms.  Check with
-`lake env lean Q1Paper/PaperI/FptSpec.lean`.
+`lake env lean Q1Paper/PaperI/Algorithms/FixedParameter/FptSpec.lean`.
 -/
 
 

@@ -36,13 +36,11 @@ DOC_FILES = [
     PAPERV / "Claims.lean",
     ROOT / "README.md",
     ROOT / "docs" / "PAPER_V_GUIDE.md",
-    ROOT / "docs" / "LEAN_MAP.md",
 ]
 
 # Some files also quote Paper I/II counts; only Paper V's own sentences are policed.
 CONTEXT = {
     "README.md": ("PaperV",),
-    "LEAN_MAP.md": ("Axiom audit",),
 }
 
 
@@ -72,10 +70,6 @@ def main() -> int:
 
     for path in DOC_FILES:
         if not path.exists():
-            # LEAN_MAP.md is maintainer tooling and is deliberately .gitignore'd; it is
-            # checked when present locally, but its absence in the public artifact is fine.
-            if path.name == "LEAN_MAP.md":
-                continue
             problems.append(f"missing file: {path.relative_to(ROOT)}")
             continue
         text = path.read_text(encoding="utf-8")

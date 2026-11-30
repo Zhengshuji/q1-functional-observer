@@ -115,7 +115,7 @@ formalized.
 
 **The specification is the complex-λ one.** Paper I's condition (5b) quantifies over the complex
 numbers, and the Lean artifact now states that specification explicitly as
-`Q1Paper/PaperI/DecComplex.lean`'s `complexDEC`, with both directions of the chart equivalence proved
+`Q1Paper/PaperI/Bridges/ChartEquivalence/DecComplex.lean`'s `complexDEC`, with both directions of the chart equivalence proved
 against it:
 
 | direction | declaration |

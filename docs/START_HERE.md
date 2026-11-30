@@ -97,7 +97,7 @@ CI runs all of the above plus the LaTeX builds for both papers.
 
 The formalisation is not a machine-checked copy of the paper, and the difference matters:
 
-* **Specification.**  Paper I's condition (5b) is complex-λ.  `Q1Paper/PaperI/DecComplex.lean`'s
+* **Specification.**  Paper I's condition (5b) is complex-λ.  `Q1Paper/PaperI/Bridges/ChartEquivalence/DecComplex.lean`'s
   `complexDEC` is that specification, and both directions of the chart equivalence are proved against
   it.  The older `DEC` quantifies over the real numbers and is now **auxiliary only**;
   `DecComplex.dec_of_complexDEC : complexDEC → DEC` is the only direction that holds.

@@ -74,7 +74,7 @@ Not every pair comes from some $R$.  Write $W$ for the row space of the reachabl
 * a feasible $W$ satisfies $\omega + 1 \le \dim W \le 2\omega$ (Claim 6) and the problem is monotone in
   $q$ (Claim 7).
 
-*Lean:* `Q1Paper/PaperI/Claims38.lean`, `Q1Paper/PaperI/Claim4Converse.lean`.
+*Lean:* `Q1Paper/PaperI/Reduction/Attainability/Claims38.lean`, `Q1Paper/PaperI/Reduction/Attainability/Claim4Converse.lean`.
 
 ### Step 3 — turn the pencil condition into linear algebra
 
@@ -94,7 +94,7 @@ $\omega \times \omega$ minors have no common root.  Two facts close the gap:
 Claim 12 is the same statement for a full-column-rank pencil $\lambda X - G$, which is the form the
 chart coordinates take.
 
-*Lean:* `Q1Paper/PaperI/Claim8_ElemSymm.lean`, `Claim8_SumSquares.lean`, `Claim8_Disjunction.lean`,
+*Lean:* `Q1Paper/PaperI/Reduction/Subspace/Claim8_ElemSymm.lean`, `Claim8_SumSquares.lean`, `Claim8_Disjunction.lean`,
 `Claim11_Window.lean`, `Claim11_MinorsGram.lean`, `Claim12.lean`, `Window.lean`.
 
 ### Step 4 — make the certificate finite and rational
@@ -110,7 +110,7 @@ every coefficient of every maximal minor and of the Gram entries in terms of the
 The point of this layer is not elegance: it is that a *real* algebraic feasibility question can be
 decided with exact rational arithmetic at a known cost, with no numerical tolerance anywhere.
 
-*Lean:* `Q1Paper/PaperI/Claim14Bases.lean`, `RationalBasis.lean`, `MinorCoeff.lean`,
+*Lean:* `Q1Paper/PaperI/Algorithms/FixedOrder/Claim14Bases.lean`, `RationalBasis.lean`, `MinorCoeff.lean`,
 `CompressedGram.lean`, `Claim16Gcd.lean`, `BezoutBounded.lean`.
 
 ### Step 5 — decide, and count
@@ -129,7 +129,7 @@ Renegar-type decision procedure gives the paper's bounds:
 **Theorem 5** closes the circle: the decision problem is equivalent to the existence of an encoding
 witness, with no abstract hypothesis left — i.e. it is an $\exists\mathbb R$ problem.
 
-*Lean:* `Q1Paper/PaperI/RenegarParams.lean`, `FptSpec.lean`, `Prop4.lean`, `T5Auto.lean`,
+*Lean:* `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarParams.lean`, `FptSpec.lean`, `Prop4.lean`, `T5Auto.lean`,
 `ComplexityCounts.lean`, `ExactDiv.lean`.
 
 ## The one place where the formalisation says more than the paper

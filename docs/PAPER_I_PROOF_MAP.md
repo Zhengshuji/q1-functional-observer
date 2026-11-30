@@ -44,7 +44,7 @@ The table above says *which* declaration carries an item.  This section says *ho
 the granularity of modules — enough to read the argument without following 86 imports.  The order is
 the order of the mathematical dependency, which is also the order of the imports.
 
-**Claim 1** (the rank identity).  Single module, `Q1Paper/RankIdentityMatrix.lean`; both halves are matrix
+**Claim 1** (the rank identity).  Single module, `Q1Paper/Core/LinearAlgebra/RankIdentityMatrix.lean`; both halves are matrix
 adaptations of the abstract subspace identity, and nothing else depends on the file.
 
 **Claim 2** (compression).  `CompressionMatrix.lean` is the whole route: the rank bookkeeping

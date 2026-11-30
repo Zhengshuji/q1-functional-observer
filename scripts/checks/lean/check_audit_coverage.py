@@ -17,7 +17,11 @@ import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
+HERE = pathlib.Path(__file__).resolve()
+ROOT = HERE.parent.parent.parent.parent
+sys.path.insert(0, str(HERE.parent))
+from lean_sources import Unresolved, by_short_name, resolve, scan  # noqa: E402
+
 CLAIMS = ROOT / "Q1Paper" / "PaperI" / "CLAIMS.md"
 AUDIT = ROOT / "Q1Paper" / "PaperI" / "Audit.lean"
 ROW_RE = re.compile(r"\|\s*\*\*[^*]+\*\*\s*\(`([^`]+)`\)[^|]*\|\s*`([^`]+)`")
@@ -29,7 +33,9 @@ def main() -> int:
         print("CLAIMS.md or Audit.lean is missing", file=sys.stderr)
         return 1
 
-    audited = {a.rsplit(".", 1)[-1] for a in AUDIT_RE.findall(AUDIT.read_text(encoding="utf-8"))}
+    audited = set(AUDIT_RE.findall(AUDIT.read_text(encoding="utf-8")))
+    decls, _dupes = scan()
+    by_short = by_short_name(decls)
     rows = ROW_RE.findall(CLAIMS.read_text(encoding="utf-8"))
 
     checked, missing = 0, []
@@ -38,8 +44,15 @@ def main() -> int:
         if decl == "--":          # a paper-level row has no declaration to audit
             continue
         checked += 1
-        if decl.rsplit(".", 1)[-1] not in audited:
-            missing.append(f"{label}: {decl}")
+        if decl in audited:       # already fully qualified
+            continue
+        try:
+            fqn, _rel, _line = resolve(decl, decls, by_short)
+        except Unresolved as exc:
+            missing.append(f"{label}: {exc}")
+            continue
+        if fqn not in audited:
+            missing.append(f"{label}: {decl} (resolves to {fqn})")
 
     if missing:
         print(f"{len(missing)} of {checked} table declarations are not in Audit.lean:", file=sys.stderr)

@@ -58,7 +58,7 @@ be dropped.
 * `pencilMinor_coeff_bitLen_le_22`  : the paper's constant form `22 n³L`.
 
 Check with
-  `lake env lean Q1Paper/PaperI/MinorCoeff.lean`
+  `lake env lean Q1Paper/PaperI/Algorithms/Rationality/MinorCoeff.lean`
 -/
 
 

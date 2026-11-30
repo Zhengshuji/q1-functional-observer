@@ -8,7 +8,7 @@ import Q1Paper.Core.Subspaces.SubspaceQuotient
 Q1Paper/PaperI/Algorithms/ExistsReal/T5DecC.lean
 
 Closing the remaining pieces of Theorem 5 of Paper I that are *not* covered by
-`Q1Paper/PaperI/Theorem5.lean` and `Q1Paper/PaperI/T5Complete.lean`:
+`Q1Paper/PaperI/Algorithms/ExistsReal/Theorem5.lean` and `Q1Paper/PaperI/Algorithms/ExistsReal/T5Complete.lean`:
 
 1. **The complex interface.**  `Q1Paper.PaperI.DECℂ` is the paper's decision
    problem: the design `R` is real, all ranks are taken over `ℂ`, and `(5b)`

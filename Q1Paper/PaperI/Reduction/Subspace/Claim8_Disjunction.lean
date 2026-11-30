@@ -41,7 +41,7 @@ or an `elemSymm` generalised to an arbitrary column index type.  See the closing
 the exact statement that is missing.
 
 No `sorry`, no `admit`, no new axioms.  Check with
-  lake env lean Q1Paper/PaperI/Claim8_Disjunction.lean
+  lake env lean Q1Paper/PaperI/Reduction/Subspace/Claim8_Disjunction.lean
 -/
 
 

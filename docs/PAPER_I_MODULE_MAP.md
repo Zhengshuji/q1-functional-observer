@@ -13,38 +13,38 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/Core/LinearAlgebra/Basic.lean` | 6 | 2 | — | Abstract linear-algebra core for the paper. |
 | `Q1Paper/Core/LinearAlgebra/RankAdditivity.lean` | 2 | 0 | — | `rank [H_A; H] = rank H  ⟺  row H_A ⊆ row H`. |
 | `Q1Paper/Core/LinearAlgebra/RankIdentity.lean` | 4 | 0 | — | the identity through which every compression step of the paper passes. |
-| `Q1Paper/Core/LinearAlgebra/RankIdentityMatrix.lean` | 4 | 2 | Claim 1 | identity `finrank_range_prod`. |
+| `Q1Paper/Core/LinearAlgebra/RankIdentityMatrix.lean` | 4 | 1 | Claim 1 | identity `finrank_range_prod`. |
 | `Q1Paper/Core/RowSpaces/RowSpaceAlgebraic.lean` | 5 | 1 | — | * `rank_fromRows_eq_rank_iff` : `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`. |
 | `Q1Paper/Core/Subspaces/SubspaceProjection.lean` | 8 | 2 | — | zero gives `dim (pi2 W) = dim (pi1 W)`. |
-| `Q1Paper/Core/Subspaces/SubspaceQuotient.lean` | 6 | 3 | — | `M` 是压缩行对矩阵；一行 `u` 经过 `M` 给出压缩行对 `u M`。本文件证明： |
+| `Q1Paper/Core/Subspaces/SubspaceQuotient.lean` | 6 | 2 | — | `M` 是压缩行对矩阵；一行 `u` 经过 `M` 给出压缩行对 `u M`。本文件证明： |
 | `Q1Paper/PaperI/API.lean` | 0 | 0 | — | Paper I's surface for Paper II — and only that surface. |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/BareissAssemble.lean` | 25 | 7 | — | is a conditional statement about an abstract `T`.  This file closes that mechanical gap. |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/BareissBase.lean` | 20 | 4 | — | layer (design-report companion). |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/BareissTableau.lean` | 21 | 5 | — | **The Bareiss tableau consists of bordered minors** — the Desnanot–Jacobi induction. |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/ComplexityCounts.lean` | 26 | 7 | — | Modules 1 and 2 of the complexity layer, plus the denominator bound of module 3. |
-| `Q1Paper/PaperI/Algorithms/BitComplexity/CostBareiss.lean` | 35 | 7 | — | (`bareiss_two_two` is the integer version; `Matrix.det_fin_two` is the expansion). |
-| `Q1Paper/PaperI/Algorithms/BitComplexity/CostCore.lean` | 74 | 8 | — | *derived from the actual data* rather than supplied by the caller. |
+| `Q1Paper/PaperI/Algorithms/BitComplexity/CostBareiss.lean` | 40 | 7 | — | (`bareiss_two_two` is the integer version; `Matrix.det_fin_two` is the expansion). |
+| `Q1Paper/PaperI/Algorithms/BitComplexity/CostCore.lean` | 85 | 8 | — | *derived from the actual data* rather than supplied by the caller. |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/DesnanotJacobi.lean` | 19 | 4 | — | `k = 0, 1` instances `sylvester_two`, `sylvester_three` only). |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/ExactDiv.lean` | 11 | 5 | Claim 19, Claim 21 | integer; `tab_entry_den_eq_one_of_le_one` covers the hypothesis-free steps `k <= 1`). |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/Hadamard.lean` | 7 | 5 | — | constant `bitLenInt (n!)` by the sharp Hadamard constant in Claim 21. |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/TotalCost.lean` | 9 | 5 | — | (under `3 <= n`, `2 <= L`, `B <= 123 * n ^ 6 * L`). |
 | `Q1Paper/PaperI/Algorithms/ExistsReal/T5Auto.lean` | 2 | 2 | Theorem 5 | `(hNk : N.rank = k)`. |
-| `Q1Paper/PaperI/Algorithms/ExistsReal/T5Complete.lean` | 9 | 6 | — | (`Q1Paper/PaperI/Theorem5.lean`). |
+| `Q1Paper/PaperI/Algorithms/ExistsReal/T5Complete.lean` | 9 | 6 | — | (`Q1Paper/PaperI/Algorithms/ExistsReal/Theorem5.lean`). |
 | `Q1Paper/PaperI/Algorithms/ExistsReal/T5DecC.lean` | 16 | 8 | — | complex basis matrix of `ker [C_ℂ A_ℂ; C_ℂ]`", a rank/dimension count. |
 | `Q1Paper/PaperI/Algorithms/ExistsReal/Theorem5.lean` | 31 | 7 | — | theory of the reals. |
-| `Q1Paper/PaperI/Algorithms/FixedOrder/ChartCount.lean` | 4 | 4 | — | `C * (L + 1) ^ (d * (q + 1) ^ 2)`. |
+| `Q1Paper/PaperI/Algorithms/FixedOrder/ChartCount.lean` | 5 | 4 | — | `C * (L + 1) ^ (d * (q + 1) ^ 2)`. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/Claim14.lean` | 21 | 5 | — | kernel of a stacked (difference) map, and the resulting generating set. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/Claim14Bases.lean` | 25 | 5 | Claim 14 | with the explicit bound `bitLenRat <= tauM M tau`. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/FixedOrder.lean` | 1 | 1 | — | H_A = G B for some unconstrained G. |
-| `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean` | 9 | 0 | — | which dominates `β log β log log β (sD)^{O(N)}` (using `log β ≤ β`, `log log β ≤ β`). |
-| `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarParams.lean` | 17 | 5 | Theorem 1 | never occur, so "the Renegar cost of the chart" is not a function of the chart. |
-| `Q1Paper/PaperI/Algorithms/FixedOrder/Thm1Bite.lean` | 7 | 5 | — | so the stated bound no longer reflects the coefficient bit length at all. |
-| `Q1Paper/PaperI/Algorithms/FixedOrder/Thm1Cond.lean` | 3 | 2 | — | (`PaperI/InputLen.lean`), and the chart-count arithmetic (`PaperI/ChartCount.lean`). |
+| `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean` | 10 | 0 | — | which dominates `β log β log log β (sD)^{O(N)}` (using `log β ≤ β`, `log log β ≤ β`). |
+| `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarParams.lean` | 20 | 5 | Theorem 1 | never occur, so "the Renegar cost of the chart" is not a function of the chart. |
+| `Q1Paper/PaperI/Algorithms/FixedOrder/Thm1Bite.lean` | 10 | 5 | — | so the stated bound no longer reflects the coefficient bit length at all. |
+| `Q1Paper/PaperI/Algorithms/FixedOrder/Thm1Cond.lean` | 4 | 2 | — | (`PaperI/InputLen.lean`), and the chart-count arithmetic (`PaperI/ChartCount.lean`). |
 | `Q1Paper/PaperI/Algorithms/FixedParameter/FPT.lean` | 4 | 0 | — | (an injective pencil) and the zero-free-row parameter count. |
 | `Q1Paper/PaperI/Algorithms/FixedParameter/FptCore.lean` | 10 | 5 | — | The Renegar-free core of the FPT theorem (Paper I). |
-| `Q1Paper/PaperI/Algorithms/FixedParameter/FptSpec.lean` | 18 | 7 | Theorem 2 | unsatisfiable: `chartSpec_empty`).  This file assembles the FPT analogue. |
-| `Q1Paper/PaperI/Algorithms/FixedParameter/KappaObs.lean` | 11 | 2 | — | kappa_obs = r * rank[N, AN]. |
-| `Q1Paper/PaperI/Algorithms/Rationality/BitLen.lean` | 42 | 10 | — | Bit-length foundation for Claim 13. |
+| `Q1Paper/PaperI/Algorithms/FixedParameter/FptSpec.lean` | 27 | 7 | Theorem 2 | unsatisfiable: `chartSpec_empty`).  This file assembles the FPT analogue. |
+| `Q1Paper/PaperI/Algorithms/FixedParameter/KappaObs.lean` | 11 | 1 | — | kappa_obs = r * rank[N, AN]. |
+| `Q1Paper/PaperI/Algorithms/Rationality/BitLen.lean` | 43 | 10 | — | Bit-length foundation for Claim 13. |
 | `Q1Paper/PaperI/Algorithms/Rationality/BitLenAdd.lean` | 8 | 7 | — | `mat_abs_num_lt_two_pow_bitLenMat`. |
 | `Q1Paper/PaperI/Algorithms/Rationality/BitLenMatMul.lean` | 32 | 7 | — | composition lemma for the single-parameter bit bounds of Paper I. |
 | `Q1Paper/PaperI/Algorithms/Rationality/Claim15.lean` | 14 | 6 | — | single explicit polynomial bound in terms of `inputLen`. |
@@ -56,7 +56,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Algorithms/Rationality/RatDescent.lean` | 9 | 4 | — | This is the general linear-algebra fact needed by Claim 16 of the paper. |
 | `Q1Paper/PaperI/Algorithms/Rationality/RationalBasis.lean` | 20 | 5 | Claim 13 | annihilators with an explicit bit-length bound. |
 | `Q1Paper/PaperI/Algorithms/Rationality/TauMConst.lean` | 2 | 2 | — | The paper constant for the Claim 13 bit bound `tauM`. |
-| `Q1Paper/PaperI/Algorithms/ZeroFreeRows/Claim16.lean` | 23 | 9 | — | Claim 16 of the paper (`lem:zero`, the "zero-free-row" case). |
+| `Q1Paper/PaperI/Algorithms/ZeroFreeRows/Claim16.lean` | 24 | 8 | — | Claim 16 of the paper (`lem:zero`, the "zero-free-row" case). |
 | `Q1Paper/PaperI/Algorithms/ZeroFreeRows/Claim16Gcd.lean` | 19 | 10 | Claim 16 (i)-(iii) | "no common complex root" form (ii). |
 | `Q1Paper/PaperI/Algorithms/ZeroFreeRows/DecR0Iface.lean` | 3 | 2 | — | particular algorithm. |
 | `Q1Paper/PaperI/Algorithms/ZeroFreeRows/FinReindex.lean` | 6 | 4 | — | Two independent "last mile" tools for the `r = 0` case of the `DEC` statements. |
@@ -92,7 +92,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Certificate/Gram/GramSubspace.lean` | 2 | 2 | — | between the injective-indexed and subset-indexed families. |
 | `Q1Paper/PaperI/Certificate/Gram/GramSystem.lean` | 4 | 4 | — | `e0 ∈ row Z  ↔  ∃ x, (Zᵀ * Z) *ᵥ x = e0`. |
 | `Q1Paper/PaperI/Certificate/Minors/BasisExtraction.lean` | 2 | 2 | — | maximality forces it to span the same space, so its cardinality is `ω`. |
-| `Q1Paper/PaperI/Certificate/Minors/CauchyBinet.lean` | 11 | 6 | — | Port of the square Cauchy-Binet identity. |
+| `Q1Paper/PaperI/Certificate/Minors/CauchyBinet.lean` | 13 | 6 | — | Port of the square Cauchy-Binet identity. |
 | `Q1Paper/PaperI/Certificate/Minors/Claim11_MinorsGram.lean` | 8 | 8 | Claim 11 | * `claim11_iff_gram`: `(5b)` is equivalent to solvability of `Zᵀ Z x = e₀`. |
 | `Q1Paper/PaperI/Certificate/Minors/DegreeBounds.lean` | 6 | 2 | — | Degree estimates for determinants and adjugates over `K[X]` (G3b). |
 | `Q1Paper/PaperI/Certificate/Minors/MinorFamilyBridge.lean` | 18 | 18 | — | `Set.powersetCard (Fin q) ω × Set.powersetCard (Fin k) ω`. |
@@ -102,7 +102,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Certificate/Window/FibreCard.lean` | 11 | 5 | — | injective index maps into a sum over `ω`-element subsets (Claim 11/12, §III-D). |
 | `Q1Paper/PaperI/Certificate/Window/FibreSum.lean` | 2 | 2 | — | `∑ r, h (Φ r) = m • ∑ s, h s`. |
 | `Q1Paper/PaperI/Certificate/Window/RowSpanBridge.lean` | 4 | 4 | — | subset-indexed family (Section III-D). |
-| `Q1Paper/PaperI/Certificate/Window/Window.lean` | 14 | 4 | Claim 10 | Paper I, Claim 10 (`lem:window`, "degree-windowed relations"). |
+| `Q1Paper/PaperI/Certificate/Window/Window.lean` | 15 | 4 | Claim 10 | Paper I, Claim 10 (`lem:window`, "degree-windowed relations"). |
 | `Q1Paper/PaperI/Certificate/Window/WindowSign.lean` | 3 | 3 | — | Q1Paper/PaperI/Certificate/Window/WindowSign.lean |
 | `Q1Paper/PaperI/Claims.lean` | 0 | 0 | — | **(no module docstring)** |
 | `Q1Paper/PaperI/ClaimsCheck.lean` | 0 | 0 | — | **(no module docstring)** |
@@ -121,7 +121,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Read/S09_BitCost.lean` | 0 | 0 | — | `#check`, so if a declaration is renamed this file stops compiling — that is what keeps it honest. |
 | `Q1Paper/PaperI/Read/S10_ChartEquivalence.lean` | 0 | 0 | — | `#check`, so if a declaration is renamed this file stops compiling — that is what keeps it honest. |
 | `Q1Paper/PaperI/Reduction/Attainability/Claim4Converse.lean` | 2 | 2 | Claim 4 (converse) | The **converse** of Claim 4 (`lem:sandwich`) of Paper I. |
-| `Q1Paper/PaperI/Reduction/Attainability/Claims38.lean` | 26 | 7 | Claim 3, Claim 4 (forward), Claim 5, Claim 6, Claim 7, Claim 8 (rank form) | `lem:struct`, `lem:monotone`, `lem:rankcons`). |
+| `Q1Paper/PaperI/Reduction/Attainability/Claims38.lean` | 26 | 6 | Claim 3, Claim 4 (forward), Claim 5, Claim 6, Claim 7, Claim 8 (rank form) | `lem:struct`, `lem:monotone`, `lem:rankcons`). |
 | `Q1Paper/PaperI/Reduction/Attainability/FreeRows.lean` | 5 | 3 | — | range of the pair map, and its dimension is the rank of [N; AN]. |
 | `Q1Paper/PaperI/Reduction/Compression/Compression.lean` | 4 | 1 | — | kernel-inclusion criterion on the invisible subspace K0. |
 | `Q1Paper/PaperI/Reduction/Compression/CompressionIdentity.lean` | 4 | 0 | — | is a basis matrix of `ker J`. |
@@ -133,7 +133,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Reduction/Subspace/Claim8_SumSquares.lean` | 23 | 4 | — | `elemSymm M j = ∑_{\|S\| = j} det (Γ_{S,S})`,   `Γ_{S,S} = M_S * M_Sᵀ`. |
 | `Q1Paper/PaperI/Reduction/Subspace/LeftInverse.lean` | 5 | 2 | — | `Σ g_e f_e = 1` give `S = Σ g_e • S_e` with `S * Q = 1`. |
 | `Q1Paper/PaperI/Reduction/Subspace/LeftInverseAdjugate.lean` | 4 | 0 | — | where `E_I` is the row-selection matrix.  Then `S_I * Q = f_I • 1`. |
-| `Q1Paper/PaperI/Reduction/Subspace/LeftInverseCoefficient.lean` | 8 | 2 | — | The coefficient encoding of the polynomial left inverse (G3c, Lemma 6 (iv) ⟺ (v)). |
+| `Q1Paper/PaperI/Reduction/Subspace/LeftInverseCoefficient.lean` | 8 | 1 | — | The coefficient encoding of the polynomial left inverse (G3c, Lemma 6 (iv) ⟺ (v)). |
 | `Q1Paper/PaperI/Reduction/Subspace/Monotone.lean` | 2 | 1 | — | a row of zeros to a matrix leaves both its row space and its rank unchanged. |
 | `Q1Paper/PaperI/Reduction/Subspace/MonotoneBlocks.lean` | 16 | 2 | — | the bookkeeping that carries the two design conditions through `Matrix.fromRows`. |
 | `Q1Paper/PaperI/Reduction/Subspace/RankConsistency.lean` | 3 | 1 | — | the paper (and checked by c311); this file isolates the subspace form. |
@@ -149,7 +149,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/MainTheorems.lean` | 0 | 0 | — | specialisation lemma (Lemma 5) that carries the criterion. |
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/Enumeration.lean` | 2 | 0 | — | §V, the logical skeleton of Theorem 22's enumeration. |
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/Probability.lean` | 9 | 0 | — | roots — a proportion of at most `deg_t D_c/\|S\| ≤ 2d'²/\|S\|`. |
-| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/ResultantBound.lean` | 7 | 1 | — | and there are `U, V` with `U F₁ + V F₂ = C D` (Bézout, in the adjugate/Sylvester form). |
+| `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/ResultantBound.lean` | 7 | 0 | — | and there are `U, V` with `U F₁ + V F₂ = C D` (Bézout, in the adjugate/Sylvester form). |
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/ResultantSoundness.lean` | 1 | 0 | — | degenerate points in the appendix, and the hypothesis records that deletion. |
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/RootBound.lean` | 2 | 0 | — | §V, the counting step behind Theorem 8's failure probability. |
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/BadSet/CoeffTest.lean` | 4 | 0 | — | fibre" is the same as "every coefficient polynomial `q_{I,m}` vanishes at `λ₀`". |
@@ -176,19 +176,19 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/Read/S02_Criterion.lean` | 0 | 0 | — | §III  The criterion: the specialisation lemma. |
 | `Q1Paper/PaperV/Research/All.lean` | 0 | 0 | — | The build entry for Paper V's **research** modules — the Theorem 13 chart route. |
 | `Q1Paper/PaperV/Research/Counterexamples/All.lean` | 0 | 0 | — | file and `Research/All.lean` separately. |
-| `Q1Paper/PaperV/Research/Counterexamples/Rho.lean` | 44 | 2 | — | `bad at some λ  ⟹  ∃ λ ∈ spec(Z), ρ(λ) < d'`. |
+| `Q1Paper/PaperV/Research/Counterexamples/Rho.lean` | 46 | 0 | — | `bad at some λ  ⟹  ∃ λ ∈ spec(Z), ρ(λ) < d'`. |
 | `Q1Paper/PaperV/Research/Counterexamples/Thin.lean` | 10 | 0 | — | touched or imported beyond `Mathlib`. |
-| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/AwayChart.lean` | 13 | 0 | — | elements of `Away hw`, and their evaluation at a point with `hw ≠ 0`. |
-| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/AwayEval.lean` | 4 | 0 | — | Evaluation of an `Away` localization at a point where the inverted element is nonzero. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/AwayChart.lean` | 14 | 0 | — | elements of `Away hw`, and their evaluation at a point with `hw ≠ 0`. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/AwayEval.lean` | 5 | 0 | — | Evaluation of an `Away` localization at a point where the inverted element is nonzero. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartCover.lean` | 11 | 0 | — | `v_{j0}=1`, `(Mv)_l ≠ 0`.  The finite choice of `j0,l` is a separate coordinate-existence step. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartEmbed.lean` | 3 | 0 | — | `extractYFree` reads them back via `l.succAbove`. |
-| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartFlatten.lean` | 2 | 0 | — | kernel (`exists_dependence_of_chart`) can be applied to the chart parameterisation. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartFlatten.lean` | 4 | 0 | — | kernel (`exists_dependence_of_chart`) can be applied to the chart parameterisation. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartIndex.lean` | 4 | 0 | — | * `Fin q × Fin (a-1)` for the free entries of `Y` (one pivot column per row is solved). |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartMap.lean` | 7 | 0 | — | `ParamFrac ℂ (paramCount q a d')`; the pivot column of `Y` is solved by `chartParam`. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartParam.lean` | 11 | 0 | — | The row-level linear-algebra kernel of the incidence chart in Theorem 13. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartPoint.lean` | 11 | 0 | — | row incidence equations.  `chartMap` sends a domain point to a chart point. |
-| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartRational.lean` | 7 | 0 | — | `j0.succAbove (vIndexOf ... j) = j` after the canonical cast. |
-| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartScale.lean` | 5 | 0 | — | behind the finite chart cover (`chartCover`). |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartRational.lean` | 10 | 0 | — | `j0.succAbove (vIndexOf ... j) = j` after the canonical cast. |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ChartScale.lean` | 6 | 0 | — | behind the finite chart cover (`chartCover`). |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/ParamField.lean` | 3 | 0 | — | `trdeg_K ParamFrac K N = N`. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/PivotUnit.lean` | 2 | 0 | — | Pivot solving over a commutative ring when the pivot is a unit (not necessarily a field). |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/Specialization.lean` | 1 | 0 | — | `S` remains true after applying any `R`-algebra homomorphism `φ : S →ₐ[R] T`. |
@@ -197,7 +197,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/Dependence.lean` | 3 | 0 | — | since `q > d'` and `a ≤ d'`, `N < qa`, so the `qa` image coordinates are algebraically dependent. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/EliminationProduct.lean` | 2 | 0 | — | polynomials have a nonzero product, and the product vanishes wherever one factor vanishes. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/ImageCoordRing.lean` | 4 | 0 | — | * `trdeg_imageCoordRing_le`. |
-| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/DiagonalComponents.lean` | 25 | 0 | — | Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case). |
+| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/DiagonalComponents.lean` | 27 | 0 | — | Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case). |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/IncidenceFiberDim.lean` | 3 | 0 | — | combination `Y * w` vanishes has dimension `q * (a - 1)`. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/MvDetDegree.lean` | 1 | 0 | — | determinant has total degree at most `#N * D`. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/QuotientRank.lean` | 12 | 0 | — | finite-dimensional linear algebra over `ℂ`. |

@@ -27,6 +27,9 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "checks" / "lean"))
+from lean_sources import Unresolved, by_short_name, resolve, scan  # noqa: E402
+
 CLAIMS = ROOT / "Q1Paper" / "PaperI" / "CLAIMS.md"
 TARGET = ROOT / "docs" / "PAPER_I_PROOF_MAP.md"
 BEGIN = "<!-- BEGIN GENERATED: claim -> declaration -> file -->"
@@ -47,20 +50,13 @@ PAPER_ROW_RE = re.compile(r"^\|\s*\*\*(.+?)\*\*\s*\(`([^`]+)`\)\s*(?:—|-)\s*(.
 
 
 def scan_declarations() -> dict[str, tuple[str, int]]:
-    """Map every declaration name to (relative path, line number)."""
-    found: dict[str, tuple[str, int]] = {}
-    for pattern in ("Q1Paper/**/*.lean",):
-        for path in sorted(ROOT.glob(pattern)):
-            rel = path.relative_to(ROOT).as_posix()
-            try:
-                lines = path.read_text(encoding="utf-8").splitlines()
-            except UnicodeDecodeError:
-                continue
-            for i, line in enumerate(lines, start=1):
-                m = DECL_RE.match(line)
-                if m:
-                    found.setdefault(m.group(1), (rel, i))
-    return found
+    """Fully-qualified declaration name -> (relative path, line number).
+
+    Names, not short names: `Q1Paper.PaperI.foo` and `Q1Paper.PaperII.foo` are different
+    declarations, and indexing by the last component silently maps a claim to the wrong file.
+    """
+    decls, _dupes = scan()
+    return decls
 
 
 def claim_rows() -> list[tuple[str, str, str, str, str]]:
@@ -92,13 +88,12 @@ def render(rows, decls) -> tuple[str, list[str]]:
             # a paper-level statement: there is no declaration to locate, and that is not an error
             out.append(f"| {item} | `{label}` | -- | -- (paper-level) | {status} |")
             continue
-        short = decl.rsplit(".", 1)[-1]
-        loc = decls.get(short)
-        if loc is None:
-            missing.append(short)
+        try:
+            fqn, rel, line = resolve(decl, decls, by_short_name(decls))
+            where = f"`{rel}:{line}`"
+        except Unresolved as exc:
+            missing.append(str(exc))
             where = "**MISSING**"
-        else:
-            where = f"`{loc[0]}:{loc[1]}`"
         out.append(f"| {item} | `{label}` | `{decl}` | {where} | {status} |")
     out += ["", END]
     return "\n".join(out), missing
@@ -112,7 +107,7 @@ def audited_names() -> set[str]:
     for line in path.read_text(encoding="utf-8").splitlines():
         m = AUDIT_RE.match(line.strip())
         if m:
-            out.add(m.group(1).rsplit(".", 1)[-1])
+            out.add(m.group(1))
     return out
 
 
@@ -153,29 +148,29 @@ def docstring_head(path: pathlib.Path) -> str:
 
 
 def render_modules(rows, decls) -> str:
+    by_short = by_short_name(decls)
     byfile: dict[str, list[str]] = {}
     for item, label, _desc, decl, _status in rows:
-        loc = decls.get(decl.rsplit(".", 1)[-1])
-        if loc:
-            byfile.setdefault(loc[0], []).append(f"{item}")
-    audited = audited_names()
-    counts: dict[str, list[int]] = {}
-    for path in sorted(ROOT.glob("Q1Paper/**/*.lean")):
-        if "PaperII" in path.parts:
-            continue  # Paper II has its own claim table (Q1Paper/PaperII/Claims.lean)
-        rel = path.relative_to(ROOT).as_posix()
-        n = n_aud = 0
-        try:
-            lines = path.read_text(encoding="utf-8").splitlines()
-        except UnicodeDecodeError:
+        if not decl:
             continue
-        for line in lines:
-            m = DECL_RE.match(line)
-            if m:
-                n += 1
-                if m.group(1) in audited:
-                    n_aud += 1
-        counts[rel] = [n, n_aud]
+        try:
+            _fqn, rel, _line = resolve(decl, decls, by_short)
+        except Unresolved:
+            continue
+        byfile.setdefault(rel, []).append(f"{item}")
+    audited = audited_names()
+    totals: dict[str, int] = {}
+    audited_per_file: dict[str, int] = {}
+    for fqn, (rel, _line) in decls.items():
+        totals[rel] = totals.get(rel, 0) + 1
+        if fqn in audited:
+            audited_per_file[rel] = audited_per_file.get(rel, 0) + 1
+    # every module appears, including the index-only ones with no declaration of their own
+    for path in sorted(ROOT.glob("Q1Paper/**/*.lean")):
+        rel = path.relative_to(ROOT).as_posix()
+        totals.setdefault(rel, 0)
+    counts = {rel: [n, audited_per_file.get(rel, 0)] for rel, n in totals.items()
+              if "PaperII" not in pathlib.PurePosixPath(rel).parts}
 
     out = [
         BEGINM,

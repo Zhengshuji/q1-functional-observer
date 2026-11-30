@@ -68,7 +68,7 @@ identities, hence `elemSymmGen (withCol M c) (rank M + 1) = 0`.
 agree and `Q1Paper.exists_mulVec_eq_iff_rank_gram` yields the solution.
 
 No `sorry`, no `admit`, no new axioms.  Check with
-  lake env lean Q1Paper/PaperI/Claim8_ElemSymm.lean
+  lake env lean Q1Paper/PaperI/Reduction/Subspace/Claim8_ElemSymm.lean
 -/
 
 

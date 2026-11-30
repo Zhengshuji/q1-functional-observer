@@ -42,7 +42,7 @@ cardinality proof travels with the set, so that `S.orderEmbOfFin ⋯` can be wri
 project's `rowEmb`/`colEmb` are exactly `S.orderEmbOfFin ⋯`.
 
 No `sorry`, no `admit`, no new axioms.  Check with
-  lake env lean Q1Paper/PaperI/Claim8_SumSquares.lean
+  lake env lean Q1Paper/PaperI/Reduction/Subspace/Claim8_SumSquares.lean
 -/
 
 

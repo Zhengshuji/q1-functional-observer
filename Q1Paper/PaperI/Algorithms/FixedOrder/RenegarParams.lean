@@ -73,7 +73,7 @@ Honesty notes
   is by construction exactly `chartCount * renegarCost`.
 * No `sorry`, no `admit`, no new axioms; `#print axioms` at the end.
 
-Check with `lake env lean Q1Paper/PaperI/RenegarParams.lean`.
+Check with `lake env lean Q1Paper/PaperI/Algorithms/FixedOrder/RenegarParams.lean`.
 -/
 
 
