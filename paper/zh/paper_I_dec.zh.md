@@ -8,7 +8,7 @@
 
 **问题。** 给定线性系统 $\dot x=Ax$、$y=Cx$、指定的观测器行 $L_0$ 与阶 $q$，问是否存在自由分块 $R$，使 $L=[L_0;R]$ 同时满足两条秩条件：(1) 代数条件（行包含），(2) 谱条件（束 $\lambda L-LA$ 常秩）。这就是判定问题 $\mathrm{DEC}$；它的优化版（最小阶）与构造版在姊妹篇中处理。已有工作 [1–4] 给出了完整刻画，但没有给出任何运行时间界或位复杂度界：它们用 Grassmann 坐标卡逐个检验条件，每张卡有 $(n-p-q)(q-r)$ 个参数，而卡数随 $n$ 增长，所以既不能推出固定阶下的多项式时间，也给不出一个能控制代价的量。
 
-**做法（一条链）。** 两条条件只通过 $L$ 与 $LA$ 在公共核 $K_0=\ker[C;CA]$ 上的限制起作用，得到压缩块 $H=LN$、$H_A=LAN$；两条条件于是变成"行包含 + 束 $\lambda H-H_A$ 常秩"。自由行进一步只通过子空间 $W=\operatorname{row}[H\ H_A]$ 起作用，未知量从 $r\times n$ 的 $R$ 变成一个满足 $W_0\subseteq W\subseteq\mathcal T$ 的 $W$。谱条件（逐点秩条件）再用极大子式的最大公因式表示，化归为一次线性系统相容性，最终化归为一个 $2\omega\times2\omega$ 的 Gram 矩阵条件；该 Gram 矩阵经 Cauchy–Binet 压缩后只由 $\ell=\operatorname{rank}(AN)$ 控制，与**原铅笔**极大子式的个数无关，因此那些极大子式不需要被枚举。
+**做法（一条链）。** 两条条件只通过 $L$ 与 $LA$ 在公共核 $K_0=\ker[C;CA]$ 上的限制起作用，得到压缩块 $H=LN$、$H_A=LAN$；两条条件于是变成"行包含 + 束 $\lambda H-H_A$ 常秩"。自由行进一步只通过子空间 $W=\operatorname{row}[H\ H_A]$ 起作用，未知量从 $r\times n$ 的 $R$ 变成一个满足 $W_0\subseteq W\subseteq\mathcal T$ 的 $W$。谱条件（逐点秩条件）再用极大子式的最大公因式表示，化归为一次线性系统相容性，最终化归为一个 $2\omega\times2\omega$ 的 Gram 矩阵条件；该 Gram 矩阵经 Cauchy–Binet 压缩后只由 $\ell=\operatorname{rank}(AN)$ 控制，与**原 $q\times k$ 铅笔的 $\omega\times\omega$ 子式**个数无关，因此那些子式不需要被枚举；固定阶的窗口构造可以使用约化 $q\times\omega$ 铅笔的 $\omega$ 阶极大子式，其个数 $\binom{q}{\omega}$ 在固定阶下无害。
 
 **主要结论。**
 

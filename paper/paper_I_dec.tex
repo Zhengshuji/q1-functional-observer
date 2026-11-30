@@ -38,7 +38,8 @@ product with the system matrix reduces the free rows to a subspace of a compress
 which the two conditions become a row-space inclusion and the constant rank of a pencil. On this
 reduction we build a finite algebraic certificate for the spectral condition, compressed by
 Cauchy--Binet to a Gram matrix whose size is governed by $\ell=\operatorname{rank}(AN)$ rather than by
-the number of maximal minors of the original pencil, so those are never enumerated. Two bounds follow: $\mathcal L^{O(q^2)}$
+the number of $\omega\times\omega$ minors of the original $q\times k$ pencil, so those are never
+enumerated. Two bounds follow: $\mathcal L^{O(q^2)}$
 bit operations for every fixed order $q$, and
 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ bit operations, fixed-parameter
 in $\ell$, which does not involve the number $r$ of free rows, unlike the coordinate count
@@ -86,8 +87,10 @@ $\ell=\operatorname{rank}(AN)$, which does not involve $r$, while the polynomial
 the whole input length; we do not claim that $\ell$ is the only parameter that could control the cost,
 only that the exponential factor is independent of $r$ (Section~\ref{sec:fpt}).
 The spectral condition becomes a finite algebraic certificate, compressed by Cauchy--Binet to a matrix
-of size controlled by $\ell$, so that the maximal minors of the original pencil are never
-enumerated and the fixed-order algorithm needs no chart enumeration; the fixed-parameter algorithm does enumerate charts, but at most
+of size controlled by $\ell$, so that the $\omega\times\omega$ minors of the original $q\times k$
+pencil are never enumerated and the fixed-order algorithm needs no chart enumeration (its window
+construction may use the maximal minors of the reduced $q\times\omega$ pencil, whose number
+$\binom{q}{\omega}$ is harmless at fixed order); the fixed-parameter algorithm does enumerate charts, but at most
 $4^{\ell}$ of them (Section~\ref{sec:certificate}). At fixed order, $\mathrm{DEC}(q)$ is decided in
 $\mathcal L^{O(q^2)}$ bit operations (Section~\ref{sec:fixedq}); in the parameter $\ell$, $\mathrm{DEC}$
 is decided in $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ bit operations,
@@ -1443,16 +1446,23 @@ The purpose of this claim is to bound the data of the charts of Section~\ref{sec
 the proof of Theorem~\ref{thm:fpt} and in Claim~\ref{lem:coeff}.
 
 \begin{claim}[Coefficient sizes]\label{lem:coeff}
-Let the input entries have bit length at most $\mathcal L$, and let
-$n\le\mathcal L$. Then:
-\emph{(i)} the kernel basis $N$, the matrix $D$, the pivot block $X$ and the block $G$ of the
-rank factorizations produced by the elimination of Section~\ref{sec:pivot}, the representative pair
-$H=XB$, $H_A=GB$ of such a factorization, and the prescribed products $h^0=L_0N$, $g^0=L_0AN$ have
-entries of bit length $\operatorname{poly}(n,\mathcal L)$;
-\emph{(ii)} every maximal minor $f_i$ of $P(\lambda)=\lambda H-H_A$ of the representative pair in
-(i), and every coefficient of $f_i$, has bit length $\operatorname{poly}(n,\mathcal L)$;
-\emph{(iii)} the entries of $Z^{\mathsf T}Z$ have bit length
-$\operatorname{poly}(n,\mathcal L)$;
+Let the input entries have bit length at most $\mathcal L$, and let $n\le\mathcal L$.  Three kinds of
+object appear below, and they are bounded differently: \emph{input-derived rational data}, whose
+entries have a numeric height; \emph{polynomials in the quantified variables} $X,G$, for which only
+degree and coefficient size are asserted; and the \emph{encoded system}, whose coefficient height
+$\beta$ is what Renegar's bound consumes.
+\emph{(i)} the kernel basis $N$, the matrix $D$ and the prescribed products $h^0=L_0N$,
+$g^0=L_0AN$ have entries of bit length $\operatorname{poly}(n,\mathcal L)$; the same holds for the
+blocks $X$, $G$ and $B$ of the representative factorization when the compressed pair is prescribed,
+in particular for $r=0$, where $H=L_0N$ and $H_A=L_0AN$ are rational;
+\emph{(ii)} for $r\ge1$ no height of $X$ or $G$ is claimed: each maximal minor $f_i$ of
+$P(\lambda)=\lambda H-H_A$ is, as a polynomial in the entries of $X$ and $G$, of degree at most
+$\omega$, and Laplace expansion writes each coefficient as a signed sum of at most
+$\omega!\,2^\omega$ monomials of degree $\omega$ with coefficient $\pm1$; for $r=0$, where $H,H_A$
+are rational, every coefficient of $f_i$ has bit length $\operatorname{poly}(n,\mathcal L)$;
+\emph{(iii)} the entries of $Z^{\mathsf T}Z$ are, in the same sense, polynomials in the entries of
+$X,G$ of degree at most $2\omega$ with integer coefficients bounded in terms of $n$ alone; for $r=0$
+they are rationals of bit length $\operatorname{poly}(n,\mathcal L)$;
 \emph{(iv)} each entry of $Z_Q$ is a polynomial of degree at most $\omega$ in the entries of $X$ and
 $G$, with coefficients in $\{0,\pm1\}$, and after clearing one common denominator per equation the
 system $\Phi_{\omega,J}$ of \eqref{eq:phi} has integer coefficients of bit length
@@ -1461,9 +1471,12 @@ $\beta=\operatorname{poly}(n,\mathcal L)$, explicitly $\beta\le240q\,n^5\mathcal
 \end{claim}
 
 \begin{proof}
-Each object bounded below is a ratio of minors of an integer matrix obtained from the input by clearing
-denominators row by row, or a short sum of products of two such ratios, so the Hadamard estimate of
-Claim~\ref{lem:rationalbasis} bounds its entries.
+For the input-derived objects of (i), and in the $r=0$ case for the blocks of the representative
+factorization, each object bounded below is a ratio of minors of an integer matrix obtained from the
+input by clearing denominators row by row, or a short sum of products of two such ratios, so the
+Hadamard estimate of Claim~\ref{lem:rationalbasis} bounds its entries.  For $r\ge1$ the items
+(ii)--(iii) are statements about polynomials in the variables $X,G$: there the Laplace expansion
+supplies the degree and the monomial count, and no numeric height is asserted.
 
 \emph{(i)} Apply Claim~\ref{lem:rationalbasis} to $[C;CA]$, whose entries have bit length at most
 $3\mathcal L$ and whose rank is $n-k$: the basis $N$ of $\ker[C;CA]$ has entries of bit length
@@ -1485,20 +1498,26 @@ length $\mathcal L+\operatorname{poly}(n,\mathcal L)+O(\log n)=\operatorname{pol
 of an $\omega\times\omega$ matrix whose entries are linear in those of $H,H_A$.
 Laplace expansion along the $a$ columns that carry the factor $\lambda$ shows that the coefficient
 of $\lambda^a$ is a signed sum over the $\binom{\omega}{a}$ index sets $S\subseteq[\omega]$ with
-$|S|=a$ of $\det H_{I,S}\det H_{A,I,S^{c}}$, and Hadamard's inequality bounds each of the two
-factors, hence each such product, by $O\bigl(\omega(\operatorname{bits}H+\log\omega)\bigr)$ bits:
+$|S|=a$ of $\det H_{I,S}\det H_{A,I,S^{c}}$, i.e.\ over at most $\omega!\,2^\omega$ products of
+$\omega$ entries of $X$ and $G$.  This is the degree and monomial count asserted in (ii) for
+$r\ge1$: viewed as a polynomial in the variables, each coefficient is such a sum with coefficients
+$\pm1$, and no norm of $X$ or $G$ enters.  For $r=0$, where $H,H_A$ are rational, Hadamard's
+inequality bounds each product by $O\bigl(\omega(\operatorname{bits}H+\log\omega)\bigr)$ bits:
 \begin{equation*}
 \deg f_i\le\omega,\qquad
-\operatorname{bits}c_{i,a}=\operatorname{poly}(n,\mathcal L).
+\operatorname{bits}c_{i,a}=\operatorname{poly}(n,\mathcal L)\quad(r=0).
 \end{equation*}
 
 \emph{(iii)} The case $\omega=0$ gives $Z^{\mathsf T}Z=0$; assume $\omega\ge1$. By
 item~\ref{item:coef} of Section~\ref{sec:certificate},
 $(Z^{\mathsf T}Z)_{t,t'}=\sum_{j=0}^{\omega-1}S_{t-j,t'-j}$, where each
 $S_{a,b}=\sum_ic_{i,a}c_{i,b}$ is a sum of $\#\{I\}=\binom q\omega\binom k\omega$ products of two
-coefficients. Hence $(Z^{\mathsf T}Z)_{t,t'}$ is a sum of at most $\omega\cdot\#\{I\}$ terms, each
-of bit length at most $2\operatorname{poly}(n,\mathcal L)$. A sum of $T$ terms of bit length $b$ has
-bit length $b+\log T$, and
+coefficients.  For $r\ge1$ each such product is a polynomial of degree at most $2$ in the entries of
+$X,G$ whose coefficients are bounded in terms of $n$; summing the at most $\omega\cdot\#\{I\}$
+terms gives a polynomial with integer coefficients bounded in terms of $n$ alone, which is the
+assertion of (iii) for $r\ge1$.  For $r=0$ each term is rational of bit length at most
+$2\operatorname{poly}(n,\mathcal L)$; a sum of $T$ terms of bit length $b$ has bit length
+$b+\log T$, and
 \begin{equation*}
 \log\bigl(\omega\cdot\#\{I\}\bigr)\le\log\omega+2\omega\log n=O(n\log n),
 \end{equation*}
