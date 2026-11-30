@@ -96,14 +96,41 @@ theorem phiCost_le {N s D β q L : ℕ} (hq : 1 ≤ q) (hL : 2 ≤ L) (hqL : q �
     _ ≤ 241 ^ 3 * (L + 1) ^ (33 * (q + 1) ^ 2) :=
           Nat.mul_le_mul (le_refl _) (Nat.pow_le_pow_right hL1 hexp2)
 
-/-- Instantiate the faithful bound at the paper's actual `Φ` parameters.
-The three analytic bounds are the arithmetic obligations of the paper; this theorem
-turns them into the polynomial bound. -/
+/-- Single-variable quartic bound used for `sD`. -/
+private theorem sD_bound (L : ℕ) (hL : 2 ≤ L) :
+    (L ^ 2 + 1) * (2 * L + 1) + 1 ≤ (L + 1) ^ 4 := by
+  nlinarith
+
+/-- The paper's actual `Φ` parameters satisfy the three analytic bounds. -/
 theorem phiCost_actual (p : PhiChart) (hq : 1 ≤ p.q) (hL : 2 ≤ p.L) (hqL : p.q ≤ p.L)
-    (hN : phiN p + 1 ≤ 2 * (p.q + 1) ^ 2 + 1)
-    (hsD : phiS p * phiD p + 1 ≤ (p.L + 1) ^ 4)
-    (hβ : phiBeta p + 1 ≤ 241 * p.q * p.L ^ 6) :
+    (hk : p.k ≤ p.q) (hn : p.n ≤ p.L) :
     phiCost p ≤ 241 ^ 3 * (p.L + 1) ^ (33 * (p.q + 1) ^ 2) := by
+  have hkL : p.k ≤ p.L := le_trans hk hqL
+  have hN : phiN p + 1 ≤ 2 * (p.q + 1) ^ 2 + 1 := by
+    simp [phiN]
+    nlinarith
+  have hsD : phiS p * phiD p + 1 ≤ (p.L + 1) ^ 4 := by
+    have hk2 : p.k ^ 2 ≤ p.L ^ 2 := Nat.pow_le_pow_left hkL 2
+    have h2k : 2 * p.k + 1 ≤ 2 * p.L + 1 := by omega
+    have hmono : (p.k ^ 2 + 1) * (2 * p.k + 1) ≤ (p.L ^ 2 + 1) * (2 * p.L + 1) :=
+      Nat.mul_le_mul (Nat.add_le_add_right hk2 1) h2k
+    have hbase := sD_bound p.L hL
+    simp only [phiS, phiD]
+    exact le_trans (Nat.add_le_add_right hmono 1) hbase
+  have hβ : phiBeta p + 1 ≤ 241 * p.q * p.L ^ 6 := by
+    simp [phiBeta]
+    have hn5 : p.n ^ 5 ≤ p.L ^ 5 := Nat.pow_le_pow_left hn 5
+    have h1 : 240 * p.q * p.n ^ 5 ≤ 240 * p.q * p.L ^ 5 :=
+      Nat.mul_le_mul (le_refl _) hn5
+    have h2 : 240 * p.q * p.n ^ 5 * p.L ≤ 240 * p.q * p.L ^ 5 * p.L :=
+      Nat.mul_le_mul h1 (le_refl _)
+    have h3 : 240 * p.q * p.L ^ 5 * p.L = 240 * p.q * p.L ^ 6 := by ring
+    have hq6 : 1 ≤ p.q * p.L ^ 6 := by
+      have hL6 : 1 ≤ p.L ^ 6 := by
+        have := pow_pos (by omega : 0 < p.L) 6
+        omega
+      exact Nat.mul_le_mul hq hL6
+    nlinarith
   simpa [phiCost] using
     phiCost_le (N := phiN p) (s := phiS p) (D := phiD p) (β := phiBeta p)
       hq hL hqL hN hsD hβ
@@ -113,14 +140,11 @@ theorem phiCost_actual (p : PhiChart) (hq : 1 ≤ p.q) (hL : 2 ≤ p.L) (hqL : p
 theorem theorem1_faithful (p : PhiChart) (chartCount : ℕ)
     (hq : 1 ≤ p.q) (hL : 2 ≤ p.L) (hqL : p.q ≤ p.L)
     (hk : p.k ≤ p.q) (hn : p.n ≤ p.L)
-    (hN : phiN p + 1 ≤ 2 * (p.q + 1) ^ 2 + 1)
-    (hsD : phiS p * phiD p + 1 ≤ (p.L + 1) ^ 4)
-    (hβ : phiBeta p + 1 ≤ 241 * p.q * p.L ^ 6)
     (hchart : chartCount ≤ (p.q + 1) * p.L ^ p.q) :
     chartCount * phiCost p ≤ 241 ^ 3 * (p.L + 1) ^ (35 * (p.q + 1) ^ 2) := by
   have hchart' : chartCount ≤ (p.L + 1) ^ (2 * (p.q + 1)) :=
     le_trans hchart (chart_count_le hq (le_refl p.L) hL)
-  have hcost := phiCost_actual p hq hL hqL hN hsD hβ
+  have hcost := phiCost_actual p hq hL hqL hk hn
   calc chartCount * phiCost p
       ≤ (p.L + 1) ^ (2 * (p.q + 1)) * (241 ^ 3 * (p.L + 1) ^ (33 * (p.q + 1) ^ 2)) :=
         Nat.mul_le_mul hchart' hcost

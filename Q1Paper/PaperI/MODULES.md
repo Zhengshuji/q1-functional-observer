@@ -137,7 +137,7 @@ The four entry points and their separate jobs:
 
 ## `Q1Paper/PaperI/S06_Algorithms/` — 06_Algorithms
 
-10 files, 77 theorems, 26 definitions/structures.
+10 files, 78 theorems, 26 definitions/structures.
 
 | file | thm | def | first declarations | header summary |
 |---|---:|---:|---|---|
@@ -147,7 +147,7 @@ The four entry points and their separate jobs:
 | `FptCore.lean` | 9 | 1 | `FptDimensions`, `fpt_omega_le_two_ell`, `fpt_m`, `fpt_ell_le_kappa`, … |  |
 | `FptSpec.lean` | 21 | 6 | `RenegarBackend`, `one_le_constCost`, `constRenegarBackend`, `fptBackendInhabited`, … |  |
 | `Prop4.lean` | 8 | 1 | `prop4_r0_iff_spectral`, `decR0`, `decR0_correct`, `det_map_ratComplex`, … |  |
-| `RenegarFaithful.lean` | 3 | 6 | `PhiChart`, `phiN`, `phiS`, `phiD`, … |  |
+| `RenegarFaithful.lean` | 4 | 6 | `PhiChart`, `phiN`, `phiS`, `phiD`, … |  |
 | `RenegarParams.lean` | 14 | 6 | `ChartParams`, `renegarCost`, `ChartSpec`, `one_le_pow_six`, … |  |
 | `Thm1Bite.lean` | 8 | 2 | `RenegarSpecStrong`, `one_le_pow_seven`, `exp_eight`, `theorem1_bound_strong`, … |  |
 | `Thm1Cond.lean` | 3 | 1 | `RenegarSpec`, `one_le_pow_seven`, `theorem1_conditional`, `theorem1_conditional_beta_zero` |  |
