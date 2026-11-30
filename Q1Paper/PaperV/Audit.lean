@@ -8,8 +8,8 @@ The axiom footprint of every declaration of Paper V's Lean development.
 Hand-written (the Paper V tree is small; `scripts/generate/lean/generate_audit.py` generates the
 Paper II counterpart).  Every audited declaration must depend only on `propext`,
 `Classical.choice` and `Quot.sound`; `scripts/checks/lean/check_axiom_audit.py` enforces this on
-the output of `lake env lean Q1Paper/PaperV/Audit.lean`.  The 88 lines here are
-exactly the 88 `#check`s of `ClaimsCheck.lean`.
+the output of `lake env lean Q1Paper/PaperV/Audit.lean`.  The 92 lines here are
+exactly the 92 `#check`s of `ClaimsCheck.lean`.
 -/
 
 -- Fibre.lean
@@ -149,3 +149,9 @@ exactly the 88 `#check`s of `ClaimsCheck.lean`.
 #print axioms Q1Paper.PaperV.mem_fixedRowDir
 #print axioms Q1Paper.PaperV.fixedRowDirEquiv
 #print axioms Q1Paper.PaperV.finrank_fixedRowDir
+
+-- FixedRowA0ker.lean (Theorem 29 L1, A0ker = non-injective locus)
+#print axioms Q1Paper.PaperV.A0kerLM
+#print axioms Q1Paper.PaperV.A0kerLM_apply
+#print axioms Q1Paper.PaperV.mem_A0ker_iff_ne_bot
+#print axioms Q1Paper.PaperV.mem_A0ker_iff_not_injective

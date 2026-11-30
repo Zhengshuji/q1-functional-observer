@@ -33,7 +33,7 @@ counterexample certificates.
 This file is deliberately separate from `Q1Paper/PaperV/MainTheorems.lean`:
 
 * `MainTheorems` imports the **formal chain** only, and `Audit.lean` audits exactly that chain
-  (88 declarations).  A module reached only from here is not covered by that audit, and must not be
+  (92 declarations).  A module reached only from here is not covered by that audit, and must not be
   described as if it were.
 * Research here means *not yet part of the paper's theorem chain*: the files exist, they compile,
   and they contain real lemmas, but they are not (yet) cited by a paper theorem whose statement the

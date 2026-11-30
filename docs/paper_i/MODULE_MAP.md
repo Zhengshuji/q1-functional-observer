@@ -151,7 +151,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/Algebra/Polynomial/UnitIdeal.lean` | 3 | 0 | — | §III, the Bezout step behind Theorem 4 and Theorem 7. |
 | `Q1Paper/PaperV/Audit.lean` | 0 | 0 | — | The axiom footprint of every declaration of Paper V's Lean development. |
 | `Q1Paper/PaperV/Claims.lean` | 0 | 0 | — | unfolding `Q1Paper.PaperV.mem_fibre`. |
-| `Q1Paper/PaperV/ClaimsCheck.lean` | 0 | 0 | — | declarations here are exactly the 88 `#print axioms` lines of `Audit.lean`. |
+| `Q1Paper/PaperV/ClaimsCheck.lean` | 0 | 0 | — | declarations here are exactly the 92 `#print axioms` lines of `Audit.lean`. |
 | `Q1Paper/PaperV/MainTheorems.lean` | 0 | 0 | — | specialisation lemma (Lemma 5) that carries the criterion. |
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/Enumeration.lean` | 2 | 0 | — | §V, the logical skeleton of Theorem 22's enumeration. |
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Algorithms/Probability.lean` | 9 | 0 | — | roots — a proportion of at most `deg_t D_c/\|S\| ≤ 2d'²/\|S\|`. |

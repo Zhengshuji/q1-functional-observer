@@ -10,7 +10,7 @@ name below resolves, so a rename breaks the build instead of silently invalidati
 The three tiers, used for every item below and mirrored in `docs/paper_v/GUIDE.md`:
 
 * **complete** — the paper's statement of the item is formalised as stated (modulo the paper's
-  standing hypotheses), 88 declarations in total, audited in `Audit.lean`;
+  standing hypotheses), 92 declarations in total, audited in `Audit.lean`;
 * **partial** — the mathematical core of the item is formalised but the full statement is not
   (typically because assembling it needs multivariate gcds, Grassmannians, or probability);
 * **paper only** — not formalised, with the reason.
@@ -155,6 +155,13 @@ Theorem 15 (infeasibility, a logical consequence of the closedness statement).
   `U Z'' ⊆ U + T` once the prescribed rows are admissible), `fixedRowFibre_eq_coset` (a product of
   `r` cosets of `T ⊓ U`), and `finrank_fixedRowDir` (the dimension `r · dim (T ⊓ U)`).  The two
   prescribed-row hypotheses are hypotheses of the paper, hence carried in the definition.
+
+* **Complete — the `A₀^ker` layer of Theorem 29** (`Models/PrescribedRows/FixedRowA0ker.lean`):
+  the stacked fixed-row pencil as a linear map `A0kerLM α : v ↦ (P0 α v, (αX − B0) v, M v)`, with
+  `mem_A0ker_iff_ne_bot` (`α ∈ A₀^ker` iff the kernel is nontrivial) and
+  `mem_A0ker_iff_not_injective` (iff the map is not injective).  The paper's rank form
+  `finrank (range) < d'` is the same statement through `finrank_range_add_finrank_ker`; the
+  `A₀^ker = 𝔸¹` / finite dichotomy is not formalised.
 
 *Paper only — the fixed-row spectral factor (Theorem 29).*  `Models/PrescribedRows/FixedRow.lean`
 provides the reduced fixed pencil `fixedP0red`, the incidence set `A0ker`, the predicate

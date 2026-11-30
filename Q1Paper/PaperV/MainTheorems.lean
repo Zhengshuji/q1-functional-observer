@@ -26,6 +26,7 @@ import Q1Paper.PaperV.Models.ExpandedAllRowsFree.Algorithms.ResultantBound
 import Q1Paper.PaperV.Models.ExpandedAllRowsFree.Algorithms.ResultantSoundness
 import Q1Paper.PaperV.Models.PrescribedRows.FixedRowFibre
 import Q1Paper.PaperV.Models.PrescribedRows.FixedRowFibreDim
+import Q1Paper.PaperV.Models.PrescribedRows.FixedRowA0ker
 
 /-!
 Q1Paper/PaperV/MainTheorems.lean
