@@ -11,3 +11,4 @@ PY=python3
 
 $PY scripts/checks/docs/check_pdf_fresh.py
 $PY scripts/checks/docs/check_zh_md.py
+$PY scripts/checks/docs/check_bilingual_numbering.py

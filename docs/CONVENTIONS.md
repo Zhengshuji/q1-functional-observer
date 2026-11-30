@@ -97,9 +97,13 @@ python scripts/generate/lean/generate_paperI_modules.py --check
 python scripts/generate/docs/paper_lean_index.py --check
 python scripts/generate/lean/generate_reading_entries.py --check
 python scripts/checks/docs/check_consistency.py
+python scripts/checks/docs/check_bilingual_numbering.py
 ```
 
-`scripts/check.sh` runs the same set.
+`scripts/check.sh` runs the same set.  The last line is the cheap half of the bilingual rule: it
+compares the **kind and number** of every numbered statement in an English paper against its Chinese
+report (from the `\newtheorem` declarations, so each paper's own counter scheme is followed).  It
+does not compare hypotheses or limitations — those stay a reading obligation.
 
 **CI is the authority, not the local tree.**  A local pass can succeed against a stale `.olean` for a
 module path that no longer exists in the sources; that has happened once, and CI was right.  After a
