@@ -151,5 +151,5 @@ end Q1Paper.PaperV
 
 #print axioms Q1Paper.PaperV.chartPointOfInput
 #print axioms Q1Paper.PaperV.chartMap
-#print axioms Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Charts.ChartPoint.extData
+#print axioms Q1Paper.PaperV.ChartPoint.extData
 #print axioms Q1Paper.PaperV.chartMap_surjective
