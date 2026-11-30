@@ -7,15 +7,15 @@ cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
 
 # 1. the mathematics compiles
-lake build Q1Paper.PaperI.S00_Interface.MainTheorems
-lake build Q1Paper.PaperI.S06_Algorithms.ChartCount
-lake env lean Q1Paper/PaperI/S06_Algorithms/RenegarFaithful.lean > "${TMPDIR:-/tmp}/paperI_renegar_faithful.log"
+lake build Q1Paper.PaperI.MainTheorems
+lake build Q1Paper.PaperI.Algorithms.FixedOrder.ChartCount
+lake env lean Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean > "${TMPDIR:-/tmp}/paperI_renegar_faithful.log"
 lake env lean PaperI.lean
 lake build Q1Paper.PaperI.Read.All
 
 # 2. the axiom audit
-lake env lean Q1Paper/PaperI/S00_Interface/Audit.lean > "${TMPDIR:-/tmp}/paperI_audit.log"
-python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperI_audit.log" Q1Paper/PaperI/S00_Interface/Audit.lean
+lake env lean Q1Paper/PaperI/Audit.lean > "${TMPDIR:-/tmp}/paperI_audit.log"
+python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperI_audit.log" Q1Paper/PaperI/Audit.lean
 
 # 2b. Paper II
 lake build Q1Paper.PaperII.MainTheorems

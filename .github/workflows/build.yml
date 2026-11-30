@@ -18,15 +18,15 @@ jobs:
           build: true
       - name: Paper I entry point
         run: |
-          lake build Q1Paper.PaperI.S00_Interface.MainTheorems
-          lake build Q1Paper.PaperI.S06_Algorithms.ChartCount
-          lake env lean Q1Paper/PaperI/S06_Algorithms/RenegarFaithful.lean
+          lake build Q1Paper.PaperI.MainTheorems
+          lake build Q1Paper.PaperI.Algorithms.FixedOrder.ChartCount
+          lake env lean Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean
           lake env lean PaperI.lean
           lake build Q1Paper.PaperI.Read.All
       - name: Paper I axiom audit
         run: |
-          lake env lean Q1Paper/PaperI/S00_Interface/Audit.lean > paperI_audit.log
-          python3 scripts/check_paperI_axioms.py paperI_audit.log Q1Paper/PaperI/S00_Interface/Audit.lean
+          lake env lean Q1Paper/PaperI/Audit.lean > paperI_audit.log
+          python3 scripts/check_paperI_axioms.py paperI_audit.log Q1Paper/PaperI/Audit.lean
       - name: Paper II entry point and audit
         run: |
           lake build Q1Paper.PaperII.MainTheorems
@@ -72,7 +72,7 @@ jobs:
           lake env lean Q1Paper/PaperV/FixedRow.lean
       - name: Claim and module indexes (Paper I and Paper II)
         run: |
-          lake env lean Q1Paper/PaperI/S00_Interface/ClaimsCheck.lean
+          lake env lean Q1Paper/PaperI/ClaimsCheck.lean
           python3 scripts/generate_paperI_claims.py --check
           python3 scripts/generate_paperI_modules.py --check
           python3 scripts/generate_paperII_modules.py --check

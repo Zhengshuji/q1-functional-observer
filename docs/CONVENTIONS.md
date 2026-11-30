@@ -84,7 +84,7 @@ Local, in this order:
 
 ```bash
 lake build Q1Paper                                        # or the specific entry point
-lake env lean Q1Paper/PaperI/S00_Interface/Audit.lean      # then check_paperI_axioms.py on the output
+lake env lean Q1Paper/PaperI/Audit.lean      # then check_paperI_axioms.py on the output
 lake build Q1Paper.PaperI.Read.All
 python scripts/generate_paperI_claims.py --check
 python scripts/generate_paperI_modules.py --check

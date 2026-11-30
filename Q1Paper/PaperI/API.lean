@@ -1,17 +1,17 @@
-import Q1Paper.PaperI.S00_Interface.Interface
-import Q1Paper.PaperI.S01_Compression.CompressionMatrix
-import Q1Paper.PaperI.S02_Subspace.Claims38
-import Q1Paper.PaperI.S02_Subspace.Claim4Converse
-import Q1Paper.PaperI.S02_Subspace.RankFactorization
-import Q1Paper.PaperI.S07_ExistsReal.T5Auto
-import Q1Paper.PaperI.S07_ExistsReal.T5DecC
-import Q1Paper.PaperI.S07_ExistsReal.Theorem5
-import Q1Paper.PaperI.S08_ChartEquivalence.Complexify
-import Q1Paper.PaperI.S08_ChartEquivalence.DecComplex
-import Q1Paper.MonotoneBlocks
+import Q1Paper.PaperI.Model.Interface
+import Q1Paper.PaperI.Reduction.Compression.CompressionMatrix
+import Q1Paper.PaperI.Reduction.Attainability.Claims38
+import Q1Paper.PaperI.Reduction.Attainability.Claim4Converse
+import Q1Paper.PaperI.Reduction.Subspace.RankFactorization
+import Q1Paper.PaperI.Algorithms.ExistsReal.T5Auto
+import Q1Paper.PaperI.Algorithms.ExistsReal.T5DecC
+import Q1Paper.PaperI.Algorithms.ExistsReal.Theorem5
+import Q1Paper.PaperI.Bridges.ChartEquivalence.Complexify
+import Q1Paper.PaperI.Bridges.ChartEquivalence.DecComplex
+import Q1Paper.PaperI.Reduction.Subspace.MonotoneBlocks
 import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
 import Q1Paper.Core.Subspaces.SubspaceProjection
-import Q1Paper.BoundLower
+import Q1Paper.PaperI.Reduction.Subspace.BoundLower
 
 /-!
 Q1Paper/PaperI/API.lean

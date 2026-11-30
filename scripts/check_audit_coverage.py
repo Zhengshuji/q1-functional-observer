@@ -18,8 +18,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CLAIMS = ROOT / "Q1Paper" / "PaperI" / "S00_Interface" / "CLAIMS.md"
-AUDIT = ROOT / "Q1Paper" / "PaperI" / "S00_Interface" / "Audit.lean"
+CLAIMS = ROOT / "Q1Paper" / "PaperI" / "CLAIMS.md"
+AUDIT = ROOT / "Q1Paper" / "PaperI" / "Audit.lean"
 ROW_RE = re.compile(r"\|\s*\*\*[^*]+\*\*\s*\(`([^`]+)`\)[^|]*\|\s*`([^`]+)`")
 AUDIT_RE = re.compile(r"^#print axioms\s+(\S+)", re.M)
 

@@ -1,4 +1,4 @@
-import Q1Paper.PaperI.S00_Interface.MainTheorems
+import Q1Paper.PaperI.MainTheorems
 
 /-!
 # §3.1 Compression and the pencil criterion

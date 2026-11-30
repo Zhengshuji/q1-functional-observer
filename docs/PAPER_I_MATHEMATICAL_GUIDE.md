@@ -59,7 +59,7 @@ This is Claim 1 (the rank identity $\operatorname{rank}[P;M] = \operatorname{ran
 that makes the dimension bookkeeping exact) and Claim 2 (the equivalence).  Its point: the free block
 $R$ has now been replaced by a *pair of small matrices* $(H, H_A)$ with $H \in \mathbb C^{q \times d_0}$.
 
-*Lean:* `Q1Paper/Core/LinearAlgebra/RankIdentityMatrix.lean`, `Q1Paper/PaperI/S01_Compression/CompressionMatrix.lean`.
+*Lean:* `Q1Paper/Core/LinearAlgebra/RankIdentityMatrix.lean`, `Q1Paper/PaperI/Reduction/Compression/CompressionMatrix.lean`.
 
 ### Step 2 — describe which pairs $(H, H_A)$ are attainable
 
@@ -110,8 +110,8 @@ every coefficient of every maximal minor and of the Gram entries in terms of the
 The point of this layer is not elegance: it is that a *real* algebraic feasibility question can be
 decided with exact rational arithmetic at a known cost, with no numerical tolerance anywhere.
 
-*Lean:* `Q1Paper/PaperI/Claim14_Bases.lean`, `RationalBasis.lean`, `MinorCoeff.lean`,
-`CompressedGram.lean`, `Claim16_Gcd.lean`, `BezoutBounded.lean`.
+*Lean:* `Q1Paper/PaperI/Claim14Bases.lean`, `RationalBasis.lean`, `MinorCoeff.lean`,
+`CompressedGram.lean`, `Claim16Gcd.lean`, `BezoutBounded.lean`.
 
 ### Step 5 — decide, and count
 

@@ -25,16 +25,26 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIRS = [
-        ("Q1Paper/PaperI/S00_Interface", "00_Interface"),
-    ("Q1Paper/PaperI/S01_Compression", "01_Compression"),
-    ("Q1Paper/PaperI/S02_Subspace", "02_Subspace"),
-    ("Q1Paper/PaperI/S03_Certificate", "03_Certificate"),
-    ("Q1Paper/PaperI/S08_ChartEquivalence", "08_ChartEquivalence"),
-    ("Q1Paper/PaperI/S04_Rationality", "04_Rationality"),
-    ("Q1Paper/PaperI/S05_Complexity", "05_Complexity"),
-    ("Q1Paper/PaperI/S06_Algorithms", "06_Algorithms"),
-    ("Q1Paper/PaperI/S07_ExistsReal", "07_ExistsReal"),
-    ("Q1Paper", "Root modules (`namespace Q1Paper.*`)"),
+    ("Q1Paper/PaperI", "entry points and indexes"),
+    ("Q1Paper/PaperI/Model", "Model — the decision problem (§II)"),
+    ("Q1Paper/PaperI/Reduction/Compression", "Reduction — compression and the pencil criterion (§III.1)"),
+    ("Q1Paper/PaperI/Reduction/Attainability", "Reduction — attainable row pairs (§III.2)"),
+    ("Q1Paper/PaperI/Reduction/Subspace", "Reduction — the subspace reduction (§III.3)"),
+    ("Q1Paper/PaperI/Certificate/Bezout", "Certificate — Bézout (§III.4)"),
+    ("Q1Paper/PaperI/Certificate/Minors", "Certificate — minors and Cauchy–Binet (§III.4)"),
+    ("Q1Paper/PaperI/Certificate/Window", "Certificate — the window matrix (§III.4)"),
+    ("Q1Paper/PaperI/Certificate/Gram", "Certificate — the Gram system (§III.4)"),
+    ("Q1Paper/PaperI/Algorithms/Rationality", "Algorithms — rationality and bit lengths (§IV.1)"),
+    ("Q1Paper/PaperI/Algorithms/FixedOrder", "Algorithms — fixed order (§IV.1)"),
+    ("Q1Paper/PaperI/Algorithms/FixedParameter", "Algorithms — fixed parameter (§IV.2)"),
+    ("Q1Paper/PaperI/Algorithms/ZeroFreeRows", "Algorithms — the zero-free-row case (§IV.3)"),
+    ("Q1Paper/PaperI/Algorithms/BitComplexity", "Algorithms — bit complexity (appendix)"),
+    ("Q1Paper/PaperI/Algorithms/ExistsReal", "Algorithms — membership in ∃ℝ (§IV.4)"),
+    ("Q1Paper/PaperI/Bridges/ChartEquivalence", "Bridges — the chart equivalence"),
+    ("Q1Paper/PaperI/Read", "reading entries (the paper's order)"),
+    ("Q1Paper/Core/LinearAlgebra", "Core — shared linear algebra"),
+    ("Q1Paper/Core/RowSpaces", "Core — row spaces"),
+    ("Q1Paper/Core/Subspaces", "Core — subspaces and projections"),
 ]
 
 DECL = re.compile(r"^(?:noncomputable\s+)?(?:private\s+)?(theorem|lemma|def|abbrev|structure|instance)\s+(\w+)", re.M)

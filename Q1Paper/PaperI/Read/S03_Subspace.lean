@@ -1,4 +1,4 @@
-import Q1Paper.PaperI.S00_Interface.MainTheorems
+import Q1Paper.PaperI.MainTheorems
 
 /-!
 # §3.3 The subspace reduction

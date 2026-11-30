@@ -1,7 +1,7 @@
 # Paper I：Theorem 1 的忠实 Renegar 接口
 
 状态：**部分修复**（2026-11-30）。Lean 文件：
-`Q1Paper/PaperI/S06_Algorithms/RenegarFaithful.lean`。
+`Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean`。
 
 ## 原问题
 

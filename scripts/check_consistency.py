@@ -138,7 +138,7 @@ def main() -> int:
 
     # Table 5's caption says every numbered statement appears.  That is a claim about coverage, and
     # it is checkable: every claim-like \label in the paper must be listed in the generated index.
-    claims_md = ROOT / "Q1Paper" / "PaperI" / "S00_Interface" / "CLAIMS.md"
+    claims_md = ROOT / "Q1Paper" / "PaperI" / "CLAIMS.md"
     indexed: set[str] = set()
     if claims_md.exists():
         indexed = set(re.findall(r"`((?:lem|prop|clm|thm|cor):[\w-]+)`",

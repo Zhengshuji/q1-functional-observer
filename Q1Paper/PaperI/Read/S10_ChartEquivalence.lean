@@ -1,4 +1,4 @@
-import Q1Paper.PaperI.S00_Interface.MainTheorems
+import Q1Paper.PaperI.MainTheorems
 
 /-!
 # The chart equivalence: from the certificate to the decision problem
