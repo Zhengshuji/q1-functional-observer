@@ -174,7 +174,8 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/Read/All.lean` | 0 | 0 | — | Reading entry point of Paper V: §II (the fibre) and §III (the specialisation lemma). |
 | `Q1Paper/PaperV/Read/S01_Fibre.lean` | 0 | 0 | — | rename breaks the build instead of silently rotting the map. |
 | `Q1Paper/PaperV/Read/S02_Criterion.lean` | 0 | 0 | — | §III  The criterion: the specialisation lemma. |
-| `Q1Paper/PaperV/Research/All.lean` | 0 | 0 | — | two counterexamples. |
+| `Q1Paper/PaperV/Research/All.lean` | 0 | 0 | — | The build entry for Paper V's **research** modules — the Theorem 13 chart route. |
+| `Q1Paper/PaperV/Research/Counterexamples/All.lean` | 0 | 0 | — | file and `Research/All.lean` separately. |
 | `Q1Paper/PaperV/Research/Counterexamples/Rho.lean` | 44 | 2 | — | `bad at some λ  ⟹  ∃ λ ∈ spec(Z), ρ(λ) < d'`. |
 | `Q1Paper/PaperV/Research/Counterexamples/Thin.lean` | 10 | 0 | — | touched or imported beyond `Mathlib`. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/AwayChart.lean` | 13 | 0 | — | elements of `Away hw`, and their evaluation at a point with `hw ≠ 0`. |

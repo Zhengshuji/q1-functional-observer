@@ -1,5 +1,3 @@
-import Q1Paper.PaperV.Research.Counterexamples.Rho
-import Q1Paper.PaperV.Research.Counterexamples.Thin
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Charts.AwayChart
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Charts.AwayEval
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Charts.ChartCover
@@ -27,8 +25,13 @@ import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Incidence.QuotientRank
 /-!
 Q1Paper/PaperV/Research/All.lean
 
-The build entry for Paper V's **research** modules — the Theorem 13 chart route and the
-two counterexamples.
+The build entry for Paper V's **research** modules — the Theorem 13 chart route.
+
+The two counterexamples are built separately, by
+`Q1Paper/PaperV/Research/Counterexamples/All.lean`: `Thin.lean` and
+`Incidence/DiagonalComponents.lean` both declare `stdE` in `Q1Paper.PaperV`, so importing
+them into one environment fails (`environment already contains 'Q1Paper.PaperV.stdE.eq_1'`).
+Each compiles on its own; the duplicate is a known defect, not something this file hides.
 
 This file is deliberately separate from `Q1Paper/PaperV/MainTheorems.lean`:
 
@@ -39,6 +42,6 @@ This file is deliberately separate from `Q1Paper/PaperV/MainTheorems.lean`:
   compile, and they contain real lemmas, but they are not (yet) cited by a paper theorem
   whose statement the audit covers.
 
-Before this file existed, CI and `scripts/check.sh` each listed 25 module names by hand,
+Before this file existed, CI and `scripts/check.sh` each listed the module names by hand,
 which is why a rename could break one of them without the other noticing.
 -/

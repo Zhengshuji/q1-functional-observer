@@ -33,6 +33,7 @@ lake env lean Q1Paper/PaperV/Audit.lean > "${TMPDIR:-/tmp}/paperV_audit.log"
 python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperV_audit.log" Q1Paper/PaperV/Audit.lean
 python3 scripts/check_paperV_counts.py
 lake build Q1Paper.PaperV.Research.All
+lake build Q1Paper.PaperV.Research.Counterexamples.All
 lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRow
 
 # 3. the generated indexes must match the sources
