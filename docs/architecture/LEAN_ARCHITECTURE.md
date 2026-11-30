@@ -59,7 +59,7 @@ Paper I 只有 1 条（`Q1Paper/PaperII/Bridges/PaperI/API.lean`）、Paper V �
 | `MainTheorems.lean` | "Lean 必须加载什么"——实现，import 列表就是正式链 | 110 import | 15 import | 26 import |
 | `Claims.lean` | "论文声称什么、在哪证明"——纯叙述，零声明；改名会让 `ClaimsCheck` 失败 | 生成（由 `generate_paperI_claims.py`） | 手写 | 手写，带 complete/partial/paper-only 三档 |
 | `ClaimsCheck.lean` | `#check` 索引：一个条目一行，名字必须解析 | 26 个 `#check` | 87 个 | 93 个 |
-| `Audit.lean` | 公理足迹：每条被审计声明一行 `#print axioms` | 443 行 `#print`（文件 499 行） | 188 行（文件 274 行） | 93 行（文件 158 行） |
+| `Audit.lean` | 公理足迹：每条被审计声明一行 `#print axioms` | 443 行 `#print`（文件 499 行） | 194 行（文件 283 行） | 93 行（文件 158 行） |
 | `CLAIMS.md` / `MODULES.md` | 给不读 Lean 的读者的同一张表；由生成器产出 | 有 | 有 | 无（以 `Claims.lean` 代替） |
 
 要点：**审计的声明数 ≠ 条目数**。Paper I 的 26 个 `#check` 对应 26 个带声明的条目，而 443 条审计
@@ -98,7 +98,7 @@ Paper I 链上 107/123，Paper II 链上 16/29，Paper V 链上 27/60。
 （固定行模型）与 `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean` 都有 CI 里的单独构建目标。
 
 **审计范围可以大于链，但不能小于链**。`Q1Paper/PaperII/Audit.lean` 显式 import 25 个模块（含 `Algorithms/OPT`
-与 `Appendix/`），这两个不在 `MainTheorems` 里但仍在 188 条审计内；反过来，链上的声明必须进审计，
+与 `Appendix/`），这两个不在 `MainTheorems` 里但仍在 194 条审计内；反过来，链上的声明必须进审计，
 由 `check_audit_coverage.py` 保证。
 
 ## 7. 为什么这样切
@@ -108,5 +108,5 @@ Paper I 链上 107/123，Paper II 链上 16/29，Paper V 链上 27/60。
 2. **`MainTheorems` 是唯一的"正式链"判据**：不是目录名、不是文件位置，而是它的 import 列表。
    研究代码因此可以先长在 `Research/` 里，成熟后经一次显式改动（改 `MainTheorems` + 审计 + 声明表）
    才进入论文。
-3. **研究代码不污染审计数字**：93／188／443 这三个数字只有在"审计集合有明确边界"时才有意义；
+3. **研究代码不污染审计数字**：93／194／443 这三个数字只有在"审计集合有明确边界"时才有意义；
    边界由第 4 节的四个文件与第 5 节的检查器共同维持。

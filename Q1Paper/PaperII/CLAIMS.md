@@ -14,7 +14,7 @@ the linear-map/submodule version; *ingredient* = one step of a proof.
 | **Claim 4 (converse, complex designs)** (`claim:sandwich`) | every feasible W of the sandwich at t = dim(W/W0) is realised by a design | `Q1Paper.PaperII.feasible_to_DEC` | literal |
 | **Claim 4 (converse, real designs)** (`claim:sandwich`) | the same for DEC_c: real_compress followed by the compressed criterion | `Q1Paper.PaperII.real_compress`, `Q1Paper.PaperII.feasible_to_decC` | literal |
 | **Claim 3 (attainable row pairs, reused)** (`claim:rows`) | the attainable row pairs have dimension d_0 | `Q1Paper.claim3_attainable` | abstract core |
-| **Claim 6 (structural bound, reused)** (`claim:struct`) | omega + 1 <= dim W <= 2 omega | `Q1Paper.claim6_struct` | literal |
+| **Claim 6 (structural bound, reused)** (`claim:struct`) | omega + 1 <= dim W <= 2 omega; the lower half carries the hypothesis omega > 0 (in `claim6_struct` it is `0 < finrank (pi1 W)`), which a feasible W with W0 != 0 satisfies | `Q1Paper.claim6_struct` | literal |
 | **Claim 2 (pencil form, reused)** (`claim:compress`) | the pencil criterion is equivalent to the compressed criterion | `Q1Paper.PaperI.DEC_iff_compressed` | literal |
 | **Claim 5 (monotonicity, real designs)** (`lem:monotone`) | DEC_c(r) implies DEC_c(r') for r <= r' | `Q1Paper.PaperII.decC_mono` | literal |
 | **Claim 5 (saturation, complex designs)** (`lem:monotone`) | DEC(r) implies DEC(m) with m = dim(T/W0) | `Q1Paper.PaperII.dec_saturates` | literal |

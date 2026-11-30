@@ -6,8 +6,10 @@ Q1Paper/PaperII/Algorithms/OPT/BinarySearch.lean
 The numerical core of the paper's `O(log(l+2))` counting claim in the interface theorem:
 bisection over `N` candidates needs at most `Nat.log2 N + 1` halvings.
 
-The search algorithm itself is *not* formalised; what is formalised here is the arithmetic
-fact that makes its count logarithmic.
+The bisection itself is formalised here as the computable `bisectGo`, together with its invariant,
+its termination and the resulting call count: over `N` candidates it needs at most `Nat.log2 N + 1`
+halvings.  What is *not* formalised is an executable decision oracle to feed it — `decOrderPred` is
+`noncomputable` — and the threshold parameter `Q` of the paper's `OPT(Q)`; see `Oracle.lean`.
 -/
 
 namespace Q1Paper.PaperII

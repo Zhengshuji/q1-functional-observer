@@ -1,0 +1,101 @@
+import Q1Paper.PaperII.Algorithms.OPT.BinarySearch
+
+/-!
+Q1Paper/PaperII/Algorithms/OPT/Oracle.lean
+
+The interface the optimisation procedure needs, and the `OPT(Q)` search built on it.
+
+`bisectGo` is computable, but it needs a Boolean predicate.  `DEC` in this paper is a `Prop`
+(`DecOrder`), and the `Bool`-valued `decOrderPred` is `noncomputable`: it decides a proposition
+classically, so it is not an algorithm.  The computational content of `OPT` is therefore exactly
+one oracle — a Boolean function together with a proof that it decides the feasibility predicate.
+That is `DecisionOracle` below.
+
+**Which parameter the oracle is queried at.**  `OPT` searches over the *free-row count* `t`, and the
+order it returns is `r0 + t`.  So the predicate `optUpTo` consumes is the feasibility of the order
+`r0 + t`, not the feasibility of the order `t`.  When the instance is `DecOrder`, the oracle is
+therefore built at `fun t => DecOrder C A L0 (r0 + t)`; `shiftOracle` below does exactly that
+conversion, so `DecisionOracle (DecOrder C A L0)` can be reused without silently reading `t` as an
+order.
+
+Scope of what is proved here.  `optUpTo` is a definition; the four theorems below settle its branch
+structure and its witness — empty threshold, rejected upper end, accepted upper end, and the
+least-feasible-point specification.  What is *not* here: an executable decision backend (the oracle
+is a hypothesis), the `+∞`-vs-`tMin` contract phrased in terms of `tMinC`, and the constant in the
+call count.  Those belong to a `Threshold` module.
+-/
+
+namespace Q1Paper.PaperII
+
+/-- A decision oracle for `Dec`: a Boolean function that is correct at every order.  This is the
+only computational input `OPT` needs; it is *not* an instance of a solver. -/
+structure DecisionOracle (Dec : ℕ → Prop) where
+  /-- The Boolean answer at order `r`. -/
+  run : ℕ → Bool
+  /-- The oracle is correct at every order. -/
+  correct : ∀ r, run r = true ↔ Dec r
+
+/-- **Re-index an oracle along `t ↦ r0 + t`.**  `OPT` queries its oracle at the free-row count `t`,
+so an oracle for `Dec` at orders has to be shifted before it can be used: the result decides
+`fun t => Dec (r0 + t)`. -/
+def shiftOracle {Dec : ℕ → Prop} {r0 : ℕ} (O : DecisionOracle Dec) :
+    DecisionOracle (fun t => Dec (r0 + t)) where
+  run t := O.run (r0 + t)
+  correct t := O.correct (r0 + t)
+
+/-- **The paper's `OPT(Q)`.**  Searching over the free-row count `t` in `[0, min (Q - r0) M]`, it
+returns `r0 + t_min` when the upper end is feasible and `⊤` otherwise.  `M` is the structural bound
+(`2ℓ` in the paper); the published lower bound `q₀` is deliberately not built in — it would only
+shrink the window.  The predicate `run` is queried at `t`, i.e. it must decide the order `r0 + t`. -/
+def optUpTo (run : ℕ → Bool) (r0 Q M : ℕ) : WithTop ℕ :=
+  if Q < r0 then ⊤
+  else
+    let hi := min (Q - r0) M
+    if run hi then
+      (((r0 + (bisectGo run (hi.log2 + 1) 0 hi).1 : ℕ)) : WithTop ℕ)
+    else ⊤
+
+/-- **Empty threshold.**  When `Q < r0` there is no order to search, and `OPT(Q)` answers `⊤`. -/
+@[simp] theorem optUpTo_empty {run : ℕ → Bool} {r0 Q M : ℕ} (h : Q < r0) :
+    optUpTo run r0 Q M = ⊤ := by
+  simp [optUpTo, h]
+
+/-- **Rejected upper end.**  When the order bound is not empty but the oracle rejects the window's
+upper end, `OPT(Q)` answers `⊤`: no order up to `Q` is feasible. -/
+theorem optUpTo_eq_top_of_upper_false {run : ℕ → Bool} {r0 Q M : ℕ}
+    (hQ : ¬ Q < r0) (h : run (min (Q - r0) M) = false) :
+    optUpTo run r0 Q M = ⊤ := by
+  simp [optUpTo, hQ, h]
+
+/-- **Accepted upper end.**  When the window's upper end is accepted, `OPT(Q)` returns a finite
+order — the bisection's answer — and not `⊤`. -/
+theorem optUpTo_ne_top_of_upper_true {run : ℕ → Bool} {r0 Q M : ℕ}
+    (hQ : ¬ Q < r0) (h : run (min (Q - r0) M) = true) :
+    optUpTo run r0 Q M ≠ ⊤ := by
+  simp [optUpTo, hQ, h, WithTop.coe_ne_top]
+
+/-- **`OPT(Q)` is `⊤` or returns the least feasible `t` in the window.**  On a monotone oracle the
+answer is either `⊤` (no admissible order) or `r0 + t` where `t` lies in `[0, min (Q - r0) M]`, is
+accepted by the oracle, and nothing below it is: the bisection's answer, exhibited by the invariant
+`bisectGo_finds`. -/
+theorem optUpTo_spec {run : ℕ → Bool}
+    (hmono : ∀ a b : ℕ, a ≤ b → run a = true → run b = true) (r0 Q M : ℕ) :
+    optUpTo run r0 Q M = ⊤ ∨
+      ∃ t ≤ min (Q - r0) M,
+        optUpTo run r0 Q M = ((r0 + t : ℕ) : WithTop ℕ) ∧ run t = true ∧
+          ∀ t' < t, run t' = false := by
+  by_cases hQ : Q < r0
+  · exact Or.inl (optUpTo_empty hQ)
+  · dsimp only [optUpTo]
+    rw [if_neg hQ]
+    by_cases hr : run (min (Q - r0) M) = true
+    · have hfind := bisectGo_finds run hmono 0 (min (Q - r0) M) (Nat.zero_le _) hr (Or.inl rfl)
+      refine Or.inr ⟨(bisectGo run ((min (Q - r0) M).log2 + 1) 0 (min (Q - r0) M)).1, ?_, ?_,
+        hfind.1, hfind.2.2⟩
+      · have hspec := bisectGo_spec run ((min (Q - r0) M).log2 + 1) 0 (min (Q - r0) M)
+          (Nat.zero_le _)
+        exact le_trans hspec.2.1 hspec.2.2.1
+      · rw [if_pos hr]
+    · exact Or.inl (by rw [if_neg hr])
+
+end Q1Paper.PaperII

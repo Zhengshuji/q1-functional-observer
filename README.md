@@ -27,7 +27,7 @@ docs/
 Q1Paper/          the Lean 4 sources
   Core/                    shared basis (7 modules: linear algebra, row spaces, subspaces)
   PaperI/                  123 modules: Model, Reduction, Certificate, Algorithms, Bridges, Read
-  PaperII/                 29 modules: Bridges/PaperI, Reduction, MinimumOrder, SpectralLowerBound,
+  PaperII/                 30 modules: Bridges/PaperI, Reduction, MinimumOrder, SpectralLowerBound,
                            Tightness, RealDesigns, Algorithms, Appendix
   PaperV/                  60 modules: Models/{ExpandedAllRowsFree,PrescribedRows}, Research/, Read
 verification/     exact-arithmetic programs, as a Python package (see verification/README.md)
@@ -52,7 +52,7 @@ same thing.  Papers: `cd paper && pdflatex paper_I_dec.tex` (twice) or `latexmk 
 
 ## What is kernel-checked
 
-The three axiom audits print **443** (Paper I), **188** (Paper II) and **93** (Paper V)
+The three axiom audits print **443** (Paper I), **194** (Paper II) and **93** (Paper V)
 declarations; the accepted set is exactly `propext`, `Classical.choice`, `Quot.sound`
 (`scripts/checks/lean/check_axiom_audit.py` fails on anything else, including `sorryAx`).  There is
 no `sorry`, no `admit` and no custom axiom in the tree.

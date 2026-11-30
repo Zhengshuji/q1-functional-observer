@@ -21,6 +21,7 @@ The entry points and their separate jobs:
 |---|---:|---:|---|---|
 | `Algorithms/FIND/Lift.lean` | 3 | 0 | `exists_generalizedInverse`, `lift_chart_coordinates`, `affine_lift_sharedDenominator` | The rational generalized inverse and the exact chart lift used in FIND. |
 | `Algorithms/OPT/BinarySearch.lean` | 11 | 2 | `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le` |  |
+| `Algorithms/OPT/Oracle.lean` | 3 | 4 | `and`, `DecisionOracle`, `shiftOracle` |  |
 | `Appendix/Main.lean` | 1 | 2 | `appendixPencil0`, `appendixKernel`, `appendix_pencil_kernel` |  |
 | `Bridges/PaperI/API.lean` | 0 | 0 |  |  |
 | `Bridges/PaperI/Encoding.lean` | 5 | 2 | `Mcol`, `Φ`, `Mcol_left` |  |

@@ -50,7 +50,8 @@ PAPER_ITEMS = [
      "the attainable row pairs have dimension d_0",
      ["Q1Paper.claim3_attainable"], "abstract core"),
     ("claim:struct", "Claim 6 (structural bound, reused)",
-     "omega + 1 <= dim W <= 2 omega",
+     "omega + 1 <= dim W <= 2 omega; the lower half carries the hypothesis omega > 0 "
+     "(in `claim6_struct` it is `0 < finrank (pi1 W)`), which a feasible W with W0 != 0 satisfies",
      ["Q1Paper.claim6_struct"], "literal"),
     ("claim:compress", "Claim 2 (pencil form, reused)",
      "the pencil criterion is equivalent to the compressed criterion",

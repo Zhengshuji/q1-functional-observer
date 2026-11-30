@@ -21,15 +21,15 @@ lake build Q1Paper.PaperI.MainTheorems
 lake build Q1Paper.PaperI.Algorithms.FixedOrder.ChartCount
 lake env lean Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean
 lake build Q1Paper.PaperI.Read.All
-lake env lean Q1Paper/PaperI/Audit.lean > "$TMP/paperI_audit.log"
+lake env lean Q1Paper/PaperI/Audit.lean 2>&1 | tee "$TMP/paperI_audit.log"
 $PY scripts/checks/lean/check_axiom_audit.py "$TMP/paperI_audit.log" Q1Paper/PaperI/Audit.lean
 
 # ---- Paper II ----------------------------------------------------------------------
 lake build Q1Paper.PaperII.MainTheorems
-lake build Q1Paper.PaperII.Algorithms.OPT.BinarySearch Q1Paper.PaperII.Appendix.Main
+lake build Q1Paper.PaperII.Algorithms.OPT.BinarySearch Q1Paper.PaperII.Algorithms.OPT.Oracle Q1Paper.PaperII.Appendix.Main
 lake env lean Q1Paper/PaperII/ClaimsCheck.lean
 lake build Q1Paper.PaperII.Read.All
-lake env lean Q1Paper/PaperII/Audit.lean > "$TMP/paperII_audit.log"
+lake env lean Q1Paper/PaperII/Audit.lean 2>&1 | tee "$TMP/paperII_audit.log"
 $PY scripts/checks/lean/check_axiom_audit.py "$TMP/paperII_audit.log" Q1Paper/PaperII/Audit.lean
 
 # ---- Paper V -----------------------------------------------------------------------
@@ -41,7 +41,7 @@ lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRowFibreDim
 lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRowA0ker
 lake env lean Q1Paper/PaperV/ClaimsCheck.lean
 lake build Q1Paper.PaperV.Read.All
-lake env lean Q1Paper/PaperV/Audit.lean > "$TMP/paperV_audit.log"
+lake env lean Q1Paper/PaperV/Audit.lean 2>&1 | tee "$TMP/paperV_audit.log"
 $PY scripts/checks/lean/check_axiom_audit.py "$TMP/paperV_audit.log" Q1Paper/PaperV/Audit.lean
 $PY scripts/checks/lean/check_paperV_counts.py
 

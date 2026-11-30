@@ -10,6 +10,7 @@ depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
 import Q1Paper.PaperII.Algorithms.FIND.Lift
 import Q1Paper.PaperII.Algorithms.OPT.BinarySearch
+import Q1Paper.PaperII.Algorithms.OPT.Oracle
 import Q1Paper.PaperII.Appendix.Main
 import Q1Paper.PaperII.Bridges.PaperI.API
 import Q1Paper.PaperII.Bridges.PaperI.Encoding
@@ -54,6 +55,14 @@ import Q1Paper.PaperII.Tightness.GraphExtraction.Main
 #print axioms Q1Paper.PaperII.decOrderPred
 #print axioms Q1Paper.PaperII.decOrderPred_true_iff
 #print axioms Q1Paper.PaperII.tMinC_eq_bisectGo
+
+-- Algorithms/OPT/Oracle.lean
+#print axioms Q1Paper.PaperII.shiftOracle
+#print axioms Q1Paper.PaperII.optUpTo
+#print axioms Q1Paper.PaperII.optUpTo_empty
+#print axioms Q1Paper.PaperII.optUpTo_eq_top_of_upper_false
+#print axioms Q1Paper.PaperII.optUpTo_ne_top_of_upper_true
+#print axioms Q1Paper.PaperII.optUpTo_spec
 
 -- Appendix/Main.lean
 #print axioms Q1Paper.PaperII.appendixPencil0
