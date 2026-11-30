@@ -91,7 +91,8 @@ def main() -> int:
         (issues if fqn in audited else warnings).append(msg)
 
     keep = tracked()
-    docs = sorted(p for p in [ROOT / "README.md"] + list(ROOT.glob("docs/**/*.md"))
+    docs = sorted(p for p in ([ROOT / "README.md"] + list(ROOT.glob("docs/**/*.md"))
+                              + list(ROOT.glob("paper/zh/*.md")))
                   if p.relative_to(ROOT).as_posix() in keep
                   and not p.relative_to(ROOT).as_posix().startswith(EXCLUDE_DOCS))
     for doc in docs:
