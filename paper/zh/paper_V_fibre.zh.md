@@ -157,9 +157,9 @@ $T$ 是内在的，但 $Z''$ 与 $T$ 的描述随 $\mathbb C^n$ 中补空间的�
 
 **定理 8**（单侧检验）
 
-固定该族中一个非零元素 $f$，并从其余元素中取一个常系数组合 $g_c=\sum_j c_jf_j$；令 $D_c=\operatorname{Res}_\lambda(f,g_c)$。若纤维是坏的（定义 9），则对每个 $c$ 有 $D_c\equiv0$。若纤维可行，则 $D_c\equiv0$ 只在系数空间的一个真闭子集上成立：对一般的 $c$ 有 $\gcd(f,g_c)=1$ 且 $D_c\not\equiv0$（引理 28）。于是，从网格中抽样 $c$、从网格中抽样 $t_0$，并在 $D_c(t_0)\ne0$ 时判定纤维可行，是单侧的：坏的纤维从不会被报为可行，而可行的纤维被报出的概率至少为 $1-2d'^{2}/|S|-d'/|S_c|$，其中 $|S_c|$ 是系数网格的大小，且两个网格是*独立*抽样的；该界适用于可行的纤维（对坏的纤维接受概率为零，陈述是空的），族的退化情形按附录 A-B 删除。$D_c$ 在 $c$ 中的次数至多 $d'$，因为 $\operatorname{Res}_\lambda(f,g_c)$ 关于 $g_c$ 的系数是 $\deg f\le d'$ 次齐次的，而每个系数关于 $c$ 是线性的。
+固定该族中一个 $\lambda^{d'}$ 系数 $\det H_{I,J}$ 非零的元素 $f$（因 $\operatorname{rank}H=d'$ 这样的元素存在，其 $\lambda$ 次数为 $d'$，且在任一特殊化下仍为 $d'$），并从其余元素中取一个常系数组合 $g_c=\sum_j c_jf_j$（其在参数函数域上的 $\lambda$ 次数记为 $m_c$）；令 $D_c=\det S_{d',m_c}(f,g_c)$，即\emph{固定}尺寸 $(d',m_c)$ 的 Sylvester 矩阵的行列式。若纤维是坏的（定义 9），则对每个 $c$ 有 $D_c\equiv0$。若纤维可行，则 $D_c\equiv0$ 只在系数空间的一个真闭子集上成立：对一般的 $c$ 有 $\gcd(f,g_c)=1$ 且 $D_c\not\equiv0$（引理 28）。于是，从网格中抽样 $c$、从网格中抽样 $t_0$，并在 $D_c(t_0)\ne0$ 时判定纤维可行，是单侧的：坏的纤维从不会被报为可行，而可行的纤维被报出的概率至少为 $1-2d'^{2}/|S|-d'/|S_c|$，其中 $|S_c|$ 是系数网格的大小，且两个网格是*独立*抽样的；该界适用于可行的纤维（对坏的纤维接受概率为零，陈述是空的），族的退化情形按附录 A-B 删除。$D_c$ 在 $c$ 中的次数至多 $d'$，因为 $\det S_{d',m_c}(f,g_c)$ 关于 $g_c$ 的系数是 $d'$ 次齐次的，而每个系数关于 $c$ 是线性的。
 
-**证明**：若纤维的每一点都是坏的，则对每个 $t$，特殊化后的各子式有公共根；由于 $f$ 与 $g_c$ 都是该族的成员，故 $\gcd(f(t,\cdot),g_c(t,\cdot))\ne1$，于是结式恒为零：$D_c\equiv0$。若纤维可行，则 $\deg g=0$，故存在纤维中的点 $t_0$，使特殊化后的各子式互素。在该点处，引理 28 的论证（在域 $\mathbb C$ 上施行）产生一个关于*常*系数向量 $c\in\mathbb C^{m-1}$ 的非零多项式 $h(c)$，其次数至多 $d'$，其零点集包含所有满足 $\gcd(f(t_0),g_c(t_0))\ne1$ 的 $c$。于是使 $D_c\equiv0$ 的常数 $c$ 构成 $\mathbb C^{m-1}$ 中由 $h$ 截出的真闭子集，在其外 $D_c\not\equiv0$。两个抽样步骤（系数向量 $c$ 与纤维点 $t_0$）相互独立，对 $t$ 次数至多 $2d'^{2}$ 的 $D_c$ 应用 Schwartz–Zippel 引理即得所述界。∎
+**证明**：若纤维的每一点都是坏的，则对每个 $t$，特殊化后的各子式有公共根；由于 $f$ 与 $g_c$ 都是该族的成员，故 $\gcd(f(t,\cdot),g_c(t,\cdot))\ne1$。$S_{d',m_c}(f,g_c)$ 的元素是 $t$ 的多项式，故 $D_c(t)$ 是特殊化后矩阵的行列式；有公共根使该矩阵奇异，与 $g_c$ 特殊化后的次数无关（公共因子给出固定尺寸下的非零核向量）。于是对每个 $t$ 有 $D_c(t)=0$，即 $D_c\equiv0$——这里不需要次数保持。若纤维可行，则 $\deg g=0$，故存在纤维中的点 $t_0$，使特殊化后的各子式互素。在该点处，引理 28 的论证（在域 $\mathbb C$ 上施行）产生一个关于*常*系数向量 $c_0\in\mathbb C^{m-1}$ 的非零多项式 $h(c_0)$，其次数至多 $d'$，其零点集包含所有满足 $\gcd(f(t_0),g_c(t_0))\ne1$ 的 $c$。于是使 $D_c\equiv0$ 的常向量 $c_0$ 构成 $\mathbb C^{m-1}$ 中由 $h$ 截出的真闭子集，在其外 $D_c\not\equiv0$。两个抽样步骤（系数向量 $c$ 与纤维点 $t_0$）相互独立，对 $t$ 次数至多 $2d'^{2}$ 的 $D_c$ 应用 Schwartz–Zippel 引理即得所述界。∎
 
 ## IV 坏集
 
@@ -530,7 +530,7 @@ $$
 
 **证明**：令 $h=\gcd(f_1,\dots,f_m)$，写 $f_j=h\tilde f_j$，其中 $\gcd(\tilde f_1,\dots,\tilde f_m)=1$；于是需要证明等于一的是 $\gcd(\tilde f_1,\sum_j c_j\tilde f_j)$。若 $\tilde f_1$ 与 $\sum_{j\ge2}c_j\tilde f_j$ 的公因子 $\delta$ 非常数，则对 $\delta$ 的有限多个根 $\alpha$ 有 $\sum_{j\ge2}c_j\tilde f_j(\alpha)=0$。每个这样的方程都是关于 $c$ 的非零线性条件（向量 $(\tilde f_2(\alpha),\dots)$ 不为零，否则 $\alpha$ 会是所有 $\tilde f_j$ 的公共根）。因此有限多个超平面排除了坏的 $c$，其余集是非空 Zariski 开集。∎
 
-把该引理应用于 $d'$ 阶子式族 $\{f_I\}$（取 $K=\mathbb C(t)$），得到二元族 $(f,g_c)$，其中 $g_c=\sum_{j\ge2}c_jf_j$、$c$ 在 $\mathbb C(t)^{m-1}$ 的某个非空开子集中；其结式就是定理 8 的多项式 $D_c$，而它在纤维各点的特殊化正是检验所评估的结式。定理 8 的概率界中使用的常向量 $c\in\mathbb C^{m-1}$ 来自在纤维的某点 $t_0$ 处、在域 $\mathbb C$ 上对特殊化族 $\{f_I(t_0,\cdot)\}$ 应用同一引理。恒等式 $\deg\gcd(f,g_c)\ge1\iff\operatorname{Res}_\lambda(f,g_c)=0$ 是正次数两个多项式的经典求根判据，见文献 [8] 第 6 章。
+把该引理应用于 $d'$ 阶子式族 $\{f_I\}$（取 $K=\mathbb C(t)$），得到二元族 $(f,g_{c_{\mathrm{gen}}})$，其中 $g_{c_{\mathrm{gen}}}=\sum_{j\ge2}c_{\mathrm{gen},j}f_j$、$c_{\mathrm{gen}}$ 在 $\mathbb C(t)^{m-1}$ 的某个非空开子集中；固定尺寸 Sylvester 行列式 $D_{c_{\mathrm{gen}}}$ 就是定理 8 的多项式 $D_c$（代入一般系数），而它在纤维各点的特殊化正是检验所评估的行列式。定理 8 的概率界中使用的常向量 $c_0\in\mathbb C^{m-1}$ 来自在纤维的某点 $t_0$ 处、在域 $\mathbb C$ 上对特殊化族 $\{f_I(t_0,\cdot)\}$ 应用同一引理；$c_0$ 与 $c_{\mathrm{gen}}$ 是两个不同对象，不能互相代入。恒等式 $\deg\gcd(f,g_c)\ge1\iff\operatorname{Res}_\lambda(f,g_c)=0$ 是正次数两个多项式的经典求根判据，见文献 [8] 第 6 章。
 
 在应用引理之前必须先分离两种退化情形。该族不可能恒为零：行 $I$ 与列 $J$ 上子式的 $\lambda^{d'}$ 系数是 $\det H_{IJ}$，而 $\operatorname{rank}H=d'$ 使其中某些非零。且若某个元素是非零常数，则该族没有公共根、覆盖集为空。除此之外，族中含非零元素 $f$，而恒为零的元素直接删除——它们不施加任何条件——之后引理 28 适用于剩下的非零元素。求根判据是对正次数的两个多项式陈述的；若保留的 $f$ 次数为零，则它是非零常数，上述第二种情形已适用。
 
@@ -542,10 +542,10 @@ $\mathrm{Gr}(d',k)$ 的标准坐标卡是 Plücker 坐标 $\alpha$ 不为零的�
 
 ## 参考文献
 
-1. J. A. Fernando, H. Trinh, L. Jennings. Functional observability and the design of minimum order linear functional observers. *IEEE Trans. Automat. Control* 55(5):1268–1273, 2010.
-2. M. Darouach, J. A. Fernando. On functional observability and functional observer design. *Automatica*, vol. 173, Art. no. 112115, 2025, doi: 10.1016/j.automatica.2025.112115.
-3. J. A. Fernando. A minimum-order functional observer beyond the Darouach and Luenberger constructions. arXiv:2609.33615, 2026 (preprint).
-4. J. A. Fernando. Complete characterization of minimum-order functional observers from Darouach to Luenberger. arXiv:2609.37992, 2026 (preprint).
+1. T. L. Fernando, H. M. Trinh, L. Jennings. Functional observability and the design of minimum order linear functional observers. *IEEE Trans. Automat. Control* 55(5):1268–1273, 2010.
+2. M. Darouach, T. Fernando. On functional observability and functional observer design. *Automatica*, vol. 173, Art. no. 112115, 2025, doi: 10.1016/j.automatica.2025.112115.
+3. T. Fernando. A minimum-order functional observer beyond the Darouach and Luenberger constructions. arXiv:2609.33615, 2026 (preprint).
+4. T. Fernando. Complete characterization of minimum-order functional observers from Darouach to Luenberger. arXiv:2609.37992, 2026 (preprint).
 5. Z. Liu. Deciding functional observer feasibility: compression, certificates, and parameterized algorithms. Companion paper (Paper I).
 6. Z. Liu. Minimum order and minimum-order construction for functional observers. Companion paper (Paper II).
 7. R. A. Horn, C. R. Johnson. *Matrix Analysis*. 2nd ed. Cambridge Univ. Press, 2013.

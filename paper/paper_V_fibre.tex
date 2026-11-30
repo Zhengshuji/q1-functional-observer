@@ -363,21 +363,27 @@ $l[N\ AN]=K_i$, which adds only polynomial height.
 \end{proof}
 
 \begin{thm}[One-sided test]\label{thm:rp}
-Fix a nonzero member $f$ of the family and draw a constant-coefficient combination
-$g_c=\sum_j c_jf_j$ of the remaining members; put $D_c=\operatorname{Res}_\lambda(f,g_c)$. If the fibre is bad (Definition~\ref{def:bad}) then $D_c\equiv0$ for every $c$. If the fibre is feasible then $D_c\equiv0$ only on a proper closed subset of coefficient space: for
+Fix a member $f$ of the family whose $\lambda^{d'}$-coefficient $\det H_{I,J}$ is nonzero --- such a
+member exists because $\operatorname{rank}H=d'$, and its $\lambda$-degree is $d'$ and stays $d'$ under
+every specialisation --- and draw a constant-coefficient combination $g_c=\sum_j c_jf_j$ of the
+remaining members, of generic $\lambda$-degree $m_c$; put $D_c=\det S_{d',m_c}(f,g_c)$, the determinant
+of the Sylvester matrix of the \emph{fixed} sizes $(d',m_c)$. If the fibre is bad (Definition~\ref{def:bad}) then $D_c\equiv0$ for every $c$. If the fibre is feasible then $D_c\equiv0$ only on a proper closed subset of coefficient space: for
 generic $c$ one has $\gcd(f,g_c)=1$ and $D_c\not\equiv0$ (Lemma~\ref{lem:generic-combo}). Consequently, sampling $c$ from a grid and $t_0$ from a grid, and declaring the fibre feasible when
 $D_c(t_0)\ne0$, is one-sided: a bad fibre is never reported feasible, and a feasible fibre is reported
 with probability at least $1-2d'^{2}/|S|-d'/|S_c|$, where $|S_c|$ is the coefficient grid size and the
 two grids are sampled \emph{independently}; the bound applies to a feasible fibre (for a bad one the
 acceptance probability is zero and the statement is vacuous), and the degenerate cases of the family are
-deleted as in Appendix~\ref{app:root}. The degree of $D_c$ in $c$ is at most $d'$, because $\operatorname{Res}_\lambda(f,g_c)$ is homogeneous of
-degree $\deg f\le d'$ in the coefficients of $g_c$, each of which is linear in $c$.
+deleted as in Appendix~\ref{app:root}. The degree of $D_c$ in $c$ is at most $d'$, because $\det S_{d',m_c}(f,g_c)$ is homogeneous of
+degree $d'$ in the coefficients of $g_c$, each of which is linear in $c$.
 \end{thm}
 
 \begin{proof}
 If every point of the fibre is bad then for every $t$ the specialised minors have a common root; since
-$f$ and $g_c$ are members of that family, $\gcd(f(t,\cdot),g_c(t,\cdot))\ne1$ for every $t$, so their
-resultant vanishes identically: $D_c\equiv0$. If the fibre is feasible, then $\deg g=0$
+$f$ and $g_c$ are members of that family, $\gcd(f(t,\cdot),g_c(t,\cdot))\ne1$ for every $t$.  The
+entries of $S_{d',m_c}(f,g_c)$ are polynomials in $t$, so $D_c(t)$ is the determinant of the
+$t$-specialised matrix; a common root makes that matrix singular whatever the specialised degree of
+$g_c$ is, because a common factor gives a nonzero kernel vector of the fixed size.  Hence $D_c(t)=0$
+for every $t$, i.e.\ $D_c\equiv0$: no degree preservation is used here. If the fibre is feasible, then $\deg g=0$
 so there is a point $t_0$ of the fibre at which the specialised minors are coprime. At that point the
 argument of Lemma~\ref{lem:generic-combo}, applied over the field $\mathbb C$, produces a nonzero
 polynomial $h(c)$ of degree at most $d'$ in the \emph{constant} coefficient vector $c\in\mathbb C^{m-1}$,
@@ -662,8 +668,7 @@ coefficient test of Proposition~\ref{prop:coeff} a test of the whole fibre rathe
 Let $s=\dim(U_0\cap T)$ and suppose $d'+\tau-k\ge s$ with $\tau=\dim T_{\ker}$, $d'\ge\dim U_0$, and (for the
 openness and density statements) $q>d'$ together with the common-direction hypothesis of
 Theorem~\ref{thm:factor}, and suppose $\rho:=d'+\tau-k\ge1$. Let
-$\mathcal S_\rho=\{U:\dim(U\cap T)=\rho\}$ be the \emph{generic} stratum; by $\rho\ge s$ every $U\in\mathcal
-S_r$ containing $U_0$ satisfies $U+T=\mathbb C^{k}$, so compatibility is automatic there and
+$\mathcal S_\rho=\{U:\dim(U\cap T)=\rho\}$ be the \emph{generic} stratum; by $\rho\ge s$ every $U\in\mathcal S_\rho$ containing $U_0$ satisfies $U+T=\mathbb C^{k}$, so compatibility is automatic there and
 $\mathcal S_\rho\subseteq\mathcal C$. Then the following procedure accepts one-sidedly \emph{within
 $\mathcal S_\rho$}: draw a rational $U\in\mathcal S_\rho$ containing $U_0$, test the fibre with
 Theorem~\ref{thm:rp}, and accept when a witness is found.  The statement is about the
@@ -1167,11 +1172,14 @@ exclude the bad $c$, and their complement is a nonempty Zariski-open set.
 \end{proof}
 
 Applied to the family of $d'$-minors $\{f_I\}$ over $K=\mathbb C(\mathbf y)$, the lemma produces a
-two-member family $(f,g_c)$ with $g_c=\sum_{j\ge2}c_jf_j$ and $c$ in a nonempty open subset of
-$\mathbb C(\mathbf y)^{m-1}$; its resultant is the polynomial $D_c$ of Theorem~\ref{thm:rp}, and its
-specialisations at the points of the fibre are the resultants the test evaluates.  The constant vector
-$c\in\mathbb C^{m-1}$ used in the probability bound of Theorem~\ref{thm:rp} comes from applying the same
-lemma over $\mathbb C$ to the specialised family $\{f_I(t_0,\cdot)\}$ at a point $t_0$ of the fibre.
+two-member family $(f,g_{c_{\mathrm{gen}}})$ with $g_{c_{\mathrm{gen}}}=\sum_{j\ge2}c_{\mathrm{gen},j}f_j$
+and $c_{\mathrm{gen}}$ in a nonempty open subset of $\mathbb C(\mathbf y)^{m-1}$; the fixed-size
+Sylvester determinant $D_{c_{\mathrm{gen}}}$ is the polynomial $D_c$ of Theorem~\ref{thm:rp} with the
+generic coefficients substituted, and its specialisations at the points of the fibre are the
+determinants the test evaluates.  The constant vector $c_0\in\mathbb C^{m-1}$ used in the probability
+bound of Theorem~\ref{thm:rp} comes from applying the same lemma over $\mathbb C$ to the specialised
+family $\{f_I(t_0,\cdot)\}$ at a point $t_0$ of the fibre; $c_0$ and $c_{\mathrm{gen}}$ are different
+objects and are not identified.
 The identity
 $\deg\gcd(f,g_c)\ge1\iff\operatorname{Res}_\lambda(f,g_c)=0$ is the classical root criterion for two
 polynomials of positive degree \cite[Ch.~6]{vzgg13}.
