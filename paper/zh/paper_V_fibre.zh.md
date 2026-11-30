@@ -13,20 +13,20 @@
 
 ## 摘要
 
-对具有量测输出与指定观测器行分块 $L_0$ 的线性系统，$q$ 阶函数观测器（functional observer）存在，当且仅当某个矩阵 $L=[L_0;R]$ 同时满足一个代数秩条件与一个谱秩条件。这样的 $R$ 是否存在是一个量词交替：所问的是观测器行空间的某个子空间，使得某一族矩阵在其上具有常秩。本文直接研究该族矩阵。固定观测器的压缩行空间 $U$ 并转到自由行后，$LA$ 的可取值构成一个仿射空间——即*纤维*（fibre）——非空时其维数为 $q\,a$，其中 $a=\dim(U\cap T)$，而 $T$ 是在不可观测子空间上消失的行对所能达到的内在空间。在纤维上，谱条件等价于单个最大公因式的次数为零，该最大公因式在纤维的有理函数域上计算；对每个固定的压缩秩，判据是多项式的，且不需要降秩轨迹（drop locus）递归，即不需要对哪个子式非零作情形区分。随后我们刻画整个纤维失败的情形。若观测器行数 $q$ 超过压缩秩 $d'$，且纤维方向对所有行相同——本文正是这种情形——则纤维的失败必然是一个固定的谱因子：公因式与纤维参数无关。于是坏集在每个 $a=\dim(U\cap T)$ 为常数的层上闭（在整个 Grassmann 流形上的闭性一般不成立；第 VI 节 (E)），可行集在该层上相对开，而不可行恰等价于整个相容层都由坏点构成。失败检验归结为检查某个结式是否恒为零，这给出对单个纤维的单侧（随机）检验；在一个显式的参数区域上——当相容性自动成立时——外层存在性问题继承这种单侧接受，且不声称任何外部概率界。我们还记录了该判据*没有*解决什么：相容性是真实约束的薄层仍然可以可行——薄层不会自动变坏——但在该处判定包含关系仍然开放，且不声称任何硬度结论。
+对具有量测输出与指定观测器行分块 $L_0$ 的线性系统，$q$ 阶函数观测器（functional observer）存在，当且仅当某个矩阵 $L=[L_0;R]$ 同时满足一个代数秩条件与一个谱秩条件。这样的 $R$ 是否存在是一个量词交替：所问的是观测器行空间的某个子空间，使得某一族矩阵在其上具有常秩。本文直接研究该族矩阵。固定观测器的压缩行空间 $U$ 并转到自由行后，$LA$ 的可取值构成一个仿射空间——即*纤维*（fibre）——在**全自由扩大模型**（全部 $q$ 行都可变）中非空时其维数为 $q\,a$，其中 $a=\dim(U\cap T)$，而 $T$ 是在不可观测子空间上消失的行对所能达到的内在空间。在纤维上，谱条件等价于单个最大公因式的次数为零，该最大公因式在纤维的有理函数域上计算；对每个固定的压缩秩，判据是多项式的，且不需要降秩轨迹（drop locus）递归，即不需要对哪个子式非零作情形区分。随后我们刻画整个纤维失败的情形。在全自由模型中，若观测器行数 $q$ 超过压缩秩 $d'$，且纤维方向对所有行相同——本文正是这种情形——则纤维的失败必然是一个固定的谱因子：公因式与纤维参数无关。于是坏集在每个 $a=\dim(U\cap T)$ 为常数的层上闭（在整个 Grassmann 流形上的闭性一般不成立；第 VI 节 (E)），可行集在该层上相对开，而不可行恰等价于整个相容层都由坏点构成。失败检验归结为检查某个结式是否恒为零，这给出对单个纤维的单侧（随机）检验；在一个显式的参数区域上——当相容性自动成立时——外层存在性问题继承这种单侧接受，且不声称任何外部概率界。我们还记录了该判据*没有*解决什么：相容性是真实约束的薄层仍然可以可行——薄层不会自动变坏——但在该处判定包含关系仍然开放，且不声称任何硬度结论。
 
 ## I 引言
 
 函数观测器在不估计状态本身的前提下估计状态的指定线性函数，其阶可以远低于 Luenberger 观测器的阶。设计问题是定量的：对给定系统与给定的一组泛函，哪些阶可以达到，以及能否廉价地判定？该特征刻画是经典的 [1, 2]，并且最近已按阶逐阶补全 [3, 4]；计算问题尚未解决。姊妹论文 [5] 给出判定指定阶观测器是否存在的参数化上界；姊妹论文 [6] 确定最小阶。两者都在下文引入的压缩对象上工作，但都未分析本文所研究的对象。
 
-两个观测器条件把观测器矩阵与其和系统矩阵的乘积耦合在一起：同一组自由行同时产生两者。记 $\mathcal L=[L_0;R]$，并用 $L$ 表示 $\mathcal L$。取 $K_0=\ker[C;CA]$ 及 $K_0$ 的一组基 $N$，两个条件为
+两个观测器条件把观测器矩阵与其和系统矩阵的乘积耦合在一起：同一组自由行同时产生两者。记 $L=[L_0;R]$ 为观测器矩阵（矩阵符号不用 $\mathcal L$），输入长度记为 $\mathcal L_{\mathrm{in}}$。取 $K_0=\ker[C;CA]$ 及 $K_0$ 的一组基 $N$，两个条件为
 
 $$
-\operatorname{rank}[\mathcal LA;\mathcal L;CA;C]=\operatorname{rank}[\mathcal L;CA;C],\tag{1}
+\operatorname{rank}[LA;L;CA;C]=\operatorname{rank}[L;CA;C],\tag{1}
 $$
 
 $$
-\operatorname{rank}[\lambda\mathcal L-\mathcal LA;CA;C]=\operatorname{rank}[\mathcal L;CA;C] \quad\text{for all }\lambda .\tag{2}
+\operatorname{rank}[\lambda L-LA;CA;C]=\operatorname{rank}[L;CA;C] \quad\text{for all }\lambda .\tag{2}
 $$
 
 两者都只通过两个压缩块依赖 $L$
@@ -57,7 +57,18 @@ $$
 
 ### II-A 记号
 
-矩阵的元素为复数、数据为有理数；$\operatorname{row}M$ 表示行空间，$\operatorname{rank}M$ 表示其维数。对子空间 $U$ 与有 $k$ 列的矩阵 $X$，$UX=\{uX:u\in U\}$ 是子空间；对有 $q$ 行的矩阵 $X$ 与 $U\subseteq\mathbb C^{k}$，用 $U-X$ 表示第 $i$ 行落在 $U-X_i$ 中的矩阵之集；关于 $U-X$ 的陈述按行理解。矩阵束（pencil）是元素为 $\lambda$ 的至多一次多项式的矩阵。$\mathbb C^k$ 的 $d'$ 维子空间构成的 Grassmann 流形记为 $\mathrm{Gr}(d',k)$；包含固定 $U_0$ 的子空间写作 $U\supseteq U_0$。对域 $F$ 与集合 $S\subseteq F[\lambda]$，$\gcd S$ 表示首一最大公因式，并约定 $\gcd\varnothing=1$。
+矩阵的元素为复数、数据为有理数；$\operatorname{row}M$ 表示行空间，$\operatorname{rank}M$ 表示其维数。对子空间 $U$ 与有 $k$ 列的矩阵 $X$，$UX=\{uX:u\in U\}$ 是子空间；对有 $q$ 行的矩阵 $X$ 与 $U\subseteq\mathbb C^{k}$，用 $U-X$ 表示第 $i$ 行落在 $U-X_i$ 中的矩阵之集；关于 $U-X$ 的陈述按行理解。矩阵束（pencil）是元素为 $\lambda$ 的至多一次多项式的矩阵。
+
+**与姊妹论文的符号接口。** 全局记号以 Paper I 与 Paper II 为准；本文的对应关系是：
+
+* $L=[L_0;R]$ 是观测器矩阵，$r_0$ 是规定行数，$r=q-r_0$ 是自由行数，$\mathcal L_{\mathrm{in}}$ 是输入长度。
+* $d'=\omega=\operatorname{rank}H$，其中 $\omega$ 是 Paper I/II 的压缩秩。
+* $\mathcal T_{\mathrm{pair}}=\operatorname{row}[N\ \ AN]$ 是完整可达行对空间；$T_{\ker}=\{lAN:\ lN=0\}$ 是本文使用的第二分量空间，本文简写 $T:=T_{\ker}$，它不等于 $\mathcal T_{\mathrm{pair}}$。
+* $a_{\mathrm{fib}}=\dim(U\cap T_{\ker})$ 是纤维交维数；Paper I/II 使用的 $a_0=\operatorname{rank}[U_0;V_0]$ 是另一个不变量。本文的 $a$ 一律指 $a_{\mathrm{fib}}$。
+* $t_{\mathrm{quot}}=\dim(W/W_0)$ 是 Paper II 的商空间维数；本文用 $\tau=\dim T_{\ker}$，区域参数是 $\rho=d'+\tau-k$（不是 $r$）。
+* $M_{\mathrm{pair}}=[N\ AN]$，$U_0=\operatorname{row}(L_0N)$，$V_0=\operatorname{row}(L_0AN)$，$W_0=\operatorname{row}(L_0M_{\mathrm{pair}})$，$W=\operatorname{row}[H\ H_A]$。注意 $W_0=\operatorname{row}[U_0\ V_0]$：只用 $U_0$ 会丢掉部分规定行信息，故固定行陈述使用整块 $(H_0,H_{A,0})=(L_0N,L_0AN)$。
+* $E=AN-NZ'$ 是式 (6) 中的矩阵分解，**不是** $W$；定理 13 与定理 29 的方向矩阵写作 $M_{\mathrm{dir}}$（不是 $M$）。
+$\mathbb C^k$ 的 $d'$ 维子空间构成的 Grassmann 流形记为 $\mathrm{Gr}(d',k)$；包含固定 $U_0$ 的子空间写作 $U\supseteq U_0$。对域 $F$ 与集合 $S\subseteq F[\lambda]$，$\gcd S$ 表示首一最大公因式，并约定 $\gcd\varnothing=1$。
 
 ### II-B 可达行对与纤维
 
@@ -79,13 +90,13 @@ $$
 T=\{lAN:\ lN=0\}\subseteq\mathbb C^{k}.\tag{6}
 $$
 
-该空间只依赖 $A$ 与 $K_0$，不依赖任何坐标选取：若 $lN=0$，则对每个 $Z'$ 有 $lNZ'=0$，且 $T=\{l(AN-NZ'):lN=0\}$。取 $Z'\in\mathbb C^{k\times k}$ 并记 $W=AN-NZ'$；则 $(lN,lAN)=(lN,\,lNZ'+lW)$，故
+该空间只依赖 $A$ 与 $K_0$，不依赖任何坐标选取：若 $lN=0$，则对每个 $Z'$ 有 $lNZ'=0$，且 $T=\{l(AN-NZ'):lN=0\}$。取 $Z'\in\mathbb C^{k\times k}$ 并记 $E=AN-NZ'$；则 $(lN,lAN)=(lN,\,lNZ'+lE)$，故
 
 $$
 H_A=HZ''+G',\qquad Z''=Z'+W_{\mathrm{top}},\qquad G'\in T^{q},\tag{7}
 $$
 
-这里 $W=AN-NZ'$ 是 $n\times k$ 的，并按 $W=NW_{\mathrm{top}}+[0;W_{\mathrm{bot}}]$ 分解，其中 $W_{\mathrm{top}}\in\mathbb C^{k\times k}$、$W_{\mathrm{bot}}\in\mathbb C^{(n-k)\times k}$；式 (6) 的空间 $T$ 等于 $\operatorname{row}(W_{\mathrm{bot}})$，且 $Z''=Z'+W_{\mathrm{top}}$。$Z'$ 的不同选取在 $T^{q}$ 内平移 $G'$ 并改变参数化，而不改变矩阵束 $\lambda H-H_A$。
+这里 $E=AN-NZ'$ 是 $n\times k$ 的，并按 $E=NE_{\mathrm{top}}+[0;E_{\mathrm{bot}}]$ 分解，其中 $E_{\mathrm{top}}\in\mathbb C^{k\times k}$、$E_{\mathrm{bot}}\in\mathbb C^{(n-k)\times k}$；式 (6) 的空间 $T$ 等于 $\operatorname{row}(E_{\mathrm{bot}})$，且 $Z''=Z'+E_{\mathrm{top}}$。$Z'$ 的不同选取在 $T^{q}$ 内平移 $G'$ 并改变参数化，而不改变矩阵束 $\lambda H-H_A$。
 
 **定理 2**（纤维）
 
@@ -198,10 +209,10 @@ $$
 \tag{9}
 $$
 
-*(i) 纤维维数。* 对固定的 $(\alpha,[v])$ 且 $Mv\ne0$，式 (9) 的解 $Y$ 构成 $\mathbb C^{qa}$ 中维数恰为 $qa-q$ 的仿射子空间：方程组读作 $Y_i\,(Mv)=((\alpha X-B_0)_i)v$，$i=1,\dots,q$，而由于 $Mv\neq0$，每个方程是对其自身那一行 $Y_i$ 的 $a$ 个坐标的非平凡线性条件，各行具有互不相交的未知量集合。*(ii) 开的部分。* 令
+*(i) 纤维维数。* 对固定的 $(\alpha,[v])$ 且 $M_{\mathrm{dir}}v\ne0$，式 (9) 的解 $Y$ 构成 $\mathbb C^{qa}$ 中维数恰为 $qa-q$ 的仿射子空间：方程组读作 $Y_i\,(M_{\mathrm{dir}}v)=((\alpha X-B_0)_i)v$，$i=1,\dots,q$，而由于 $M_{\mathrm{dir}}v\neq0$，每个方程是对其自身那一行 $Y_i$ 的 $a$ 个坐标的非平凡线性条件，各行具有互不相交的未知量集合。*(ii) 开的部分。* 令
 
 $$
-\mathcal I^{\circ}=\{(Y,\alpha,[v])\in\mathcal I:\ Mv\ne0\}.\tag{10}
+\mathcal I^{\circ}=\{(Y,\alpha,[v])\in\mathcal I:\ M_{\mathrm{dir}}v\ne0\}.\tag{10}
 $$
 
 在 $\mathcal I^{\circ}$ 上，到 $\mathbb A^{1}\times\mathbb P^{d'-1}$ 的投影的所有纤维维数都是 $qa-q$，而底空间维数为 $1+(d'-1)=d'$。由可构集的标准纤维维数不等式（纤维维数是上半连续的，故总维数至多等于底维数加纤维维数），
@@ -210,7 +221,7 @@ $$
 \dim\mathcal I^{\circ}\le qa-q+d'<qa .\tag{11}
 $$
 
-下一步我们使用标准事实：可构集在态射下的像之闭包，其维数不超过源集的维数。集合 $Z:=\overline{\pi(\mathcal I^{\circ})}$（其中 $\pi:\mathcal I\to\mathbb C^{qa}$ 是投影）是 $\mathbb C^{qa}$ 的真闭子集：它按定义为闭，且 $\dim Z\le\dim\mathcal I^{\circ}<qa$。这里必须取闭包——$\pi$ 在开的部分 $\mathcal I^{\circ}$ 上*不*是紧合的，故 $\pi(\mathcal I^{\circ})$ 本身不必闭，只有其闭包是闭的。因此对 $Y\notin Z$，$\mathcal I^{\circ}$ 中没有点位于 $Y$ 之上：$P(Y,\cdot)$ 的每个公共根都满足 $Mv=0$。在这样的根处方程化为 $(\alpha X-B_0)v=0$，完全不含 $Y$。
+下一步我们使用标准事实：可构集在态射下的像之闭包，其维数不超过源集的维数。集合 $Z:=\overline{\pi(\mathcal I^{\circ})}$（其中 $\pi:\mathcal I\to\mathbb C^{qa}$ 是投影）是 $\mathbb C^{qa}$ 的真闭子集：它按定义为闭，且 $\dim Z\le\dim\mathcal I^{\circ}<qa$。这里必须取闭包——$\pi$ 在开的部分 $\mathcal I^{\circ}$ 上*不*是紧合的，故 $\pi(\mathcal I^{\circ})$ 本身不必闭，只有其闭包是闭的。因此对 $Y\notin Z$，$\mathcal I^{\circ}$ 中没有点位于 $Y$ 之上：$P(Y,\cdot)$ 的每个公共根都满足 $M_{\mathrm{dir}}v=0$。在这样的根处方程化为 $(\alpha X-B_0)v=0$，完全不含 $Y$。
 
 接下来要从稠密开集 $\{Y\notin Z\}$ 过渡到整个纤维。按假设纤维是坏的，故对*每个* $Y$ 都存在公共根；而由上一段，$Z$ 之外任一点的每个公共根都来自有限的无参数集合
 
@@ -368,7 +379,7 @@ $$
 
 两篇姊妹论文通过枚举候选 $U$ 并用坐标卡系统逐一检验来判定存在性与最小阶。定理 4 是固定 $U$ 时该检验的直接替代：它把逐阶的坐标卡系统换为纤维函数域上的一个 gcd，且不需要对哪个子式非零作情形区分。两个结论是直接的，也正是值得把纤维单独隔离出来的原因。
 
-*固定阶。* 在 [5] 的 $\mathcal L^{O(q^2)}$ 固定阶算法内部，每个候选都已在固定压缩秩上处理；用定理 4 替换逐卡系统保持该界，并从内层检验中去掉坐标卡递归。*未*声称的是外层指数的改进：$U$ 的枚举未被触及。
+*固定阶。* 在 [5] 的 $\mathcal L_{\mathrm{in}}^{O(q^2)}$ 固定阶算法内部，每个候选都已在固定压缩秩上处理；用定理 4 替换逐卡系统保持该界，并从内层检验中去掉坐标卡递归。*未*声称的是外层指数的改进：$U$ 的枚举未被触及。
 
 *最小阶。* [6] 的单调搜索对递增的 $q$ 询问是否存在维数 $d'\le q$ 的可行 $U$。定理 15 恰好说明整个维数层何时回答“否”，即当相容层包含于坏集时；定理 19 的区域正是可以用单个样本反驳该包含关系的地方。薄层（第 VI 节 (A)）恰是两篇论文目前都无法用抽样判定的那部分搜索。
 
@@ -390,7 +401,7 @@ $$
 | 定理 4（判据） | 已证明 | $d'\ge1$；$\mathcal F_U\ne\varnothing$ |
 | 引理 5、推论 10 | 已证明 | 特殊化 |
 | 定理 6（内在形式） | 已证明 |  |
-| 定理 7（见证） | 有条件 | $U$ 有理；位长关于结式高度 $H_D$ 是多项式的，而非仅关于 $\mathcal L$（开放 (B)） |
+| 定理 7（见证） | 有条件 | $U$ 有理；位长关于结式高度 $H_D$ 是多项式的，而非仅关于 $\mathcal L_{\mathrm{in}}$（开放 (B)） |
 | 定理 8（单侧检验） | 已证明 | 可靠性；给定网格时的概率 |
 | 定理 13（固定因子） | 已证明 | $q>d'$，公共方向 |
 | 命题 11（系数检验） | 已证明 | 一致坏性 |
@@ -437,7 +448,9 @@ $$
 
 假设 $G_0\in T^{r_0}$ 且 $H_0Z''+G_0\in U^{r_0}$。则固定 $L_0$ 下可取的 $H_A$ 为 $HZ''+G$，其中 $G$ 的前 $r_0$ 行等于 $G_0$，其余各行 $G_i\in T\cap(U-H_iZ'')$。纤维是 $r$ 个 $T\cap U$ 的陪集之积，维数 $r\,a=(q-r_0)a$；否则为空。
 
-**证明**：前 $r_0$ 行由 $L_0$ 固定；对每个自由行，定理 2 的论证分别适用，故 $r$ 个陪集之积的维数为 $r\dim(T\cap U)$。两个固定行条件恰是要求规定行自身满足 式 (1) 并落在可取值的仿射空间中。∎
+**证明**：前 $r_0$ 行由 $L_0$ 固定；对每个自由行，定理 2 的论证分别适用，故 $r$ 个陪集之积的维数为 $r\dim(T\cap U)$。两个固定行条件恰是要求规定行自身满足 式 (1) 并落在可取值的仿射空间中。
+
+这两个假设是 $H$ 上两个条件在规定行一侧的对应物：$G_0\in T^{r_0}$ 说明 $L_0$ 的各行可达——当 $L_0$ 由系统给出时，它由式 (6) 中 $T$ 的构造自动成立；$H_0Z''+G_0\in U^{r_0}$ 则说明规定行自身满足 式 (1)。固定行陈述在两者都成立时正是关于这个 $L_0$ 的；把它们写成假设，是为了让定理也覆盖并不来自某个设计的抽象块 $(H_0,H_{A,0})$。∎
 
 *固定谱因子。* 取行满秩分解 $H=XV$（$V\in\mathbb C^{d'\times k}$）及右逆 $V^{+}$，定义固定行约化束
 
@@ -455,21 +468,21 @@ $$
 
 假设 $d'\ge1$、固定行纤维非空、$r\ge1$，且 $\dim\mathcal B_0<r$。若固定行纤维的每一点都逐点坏，则它是一致坏的：存在与 $Y$ 无关的 $\lambda_0$，使每一点都在该处降秩，等价地 $g\in\mathbb C[\lambda]$。
 
-**证明思路**：若 $a=0$ 则参数空间只有一点，无须论证；设 $a\ge1$。令
+**证明思路**：若 $a=0$，由定理 28 固定行纤维退化为单点 $Y_0$；逐点坏在 $Y_0$ 处给出 $\lambda_0$ 使 $\operatorname{rank}(\lambda_0X-B_0-Y_0M_{\mathrm{dir}})<d'$，而纤维只有这一点，故已是一致坏，无须再论证。以下设 $a\ge1$。令
 
 $$
-\mathcal I^\circ=\{(Y,\alpha,[v]):\ (\alpha,[v])\in\mathcal B_0,\ Mv\ne0,\
+\mathcal I^\circ=\{(Y,\alpha,[v]):\ (\alpha,[v])\in\mathcal B_0,\ M_{\mathrm{dir}}v\ne0,\
 (\alpha X-B_0-Y\,M_{\mathrm{dir}})v=0\}.
 $$
 
-对固定的 $(\alpha,[v])$（$Mv\ne0$），每个自由行给出一个关于其 $a$ 个坐标的独立非平凡线性条件，故该点上的纤维维数为 $r(a-1)$，于是 $\dim\mathcal I^\circ\le\dim\mathcal B_0+r(a-1)<ra$，其投影的闭包 $Z$ 在 $\mathbb C^{ra}$ 中是真子集。若 $Y\notin Z$ 处存在公共根，则 $Mv=0$，自由行方程退化为 $(\alpha X-B_0)v=0$，故 $\alpha$ 落在
+对固定的 $(\alpha,[v])$（$M_{\mathrm{dir}}v\ne0$），每个自由行给出一个关于其 $a$ 个坐标的独立非平凡线性条件，故该点上的纤维维数为 $r(a-1)$，于是 $\dim\mathcal I^\circ\le\dim\mathcal B_0+r(a-1)<ra$，其投影的闭包 $Z$ 在 $\mathbb C^{ra}$ 中是真子集。若 $Y\notin Z$ 处存在公共根，则 $M_{\mathrm{dir}}v=0$，自由行方程退化为 $(\alpha X-B_0)v=0$，故 $\alpha$ 落在
 
 $$
 A_0^{\ker}=\left\{\alpha:\ \operatorname{rank}
-\begin{bmatrix}P_0^{\mathrm{red}}(\alpha)\\ \alpha X-B_0\\ M\end{bmatrix}<d'\right\}
+\begin{bmatrix}P_0^{\mathrm{red}}(\alpha)\\ \alpha X-B_0\\ M_{\mathrm{dir}}\end{bmatrix}<d'\right\}
 $$
 
-中，而 $A_0^{\ker}$ 是 $\mathbb A^1$ 中的 Zariski 闭集。若 $A_0^{\ker}=\mathbb A^1$，则对每个 $\alpha$ 都存在非零 $v$ 同时满足三式，于是每个 $Y$ 都在该 $\alpha$ 处有公共根，纤维一致坏；否则 $A_0^{\ker}$ 有限。接下来对 $R=\mathbb C[Y]$ 上的各 $d'$ 阶子式取 $K=\operatorname{Frac}(R)$ 上的首一 gcd $g$：若 $g=1$，Bézout 给 $\sum_j h_jf_j=1$，清分母得非零 $E(Y)\in(f_1,\dots,f_s)$，于是在 $E(Y)\ne0$ 的非空开集上无公共根，与逐点坏矛盾；故 $k=\deg g\ge1$。清分母后 $g_Y(\lambda)=G(Y,\lambda)/D(Y)$ 在某非空开集 $\Omega$ 上首一，且是特殊化后各子式的公因式；对 $Y\in\Omega\setminus Z$，$g$ 的根都落在有限的 $A_0^{\ker}$ 中，而每个 $d'$ 阶子式的 $\lambda$ 次数不超过 $d'$，故 $k\le d'$。取 $\varphi(\lambda)=\prod_{\alpha\in A_0^{\ker}}(\lambda-\alpha)^{d'}$，则在 $\Omega\setminus Z$ 上 $g_Y\mid\varphi$；固定次数且整除固定 $\varphi$ 的首一多项式只有有限多个，故 $g$ 作为不可约参数空间上的有理函数的系数为常数，即 $g\in\mathbb C[\lambda]$；其任一零点即所需的统一谱点。∎
+中，而 $A_0^{\ker}$ 是 $\mathbb A^1$ 中的 Zariski 闭集。若 $A_0^{\ker}=\mathbb A^1$，则对每个 $\alpha$ 都存在非零 $v$ 同时满足三式，于是每个 $Y$ 都在该 $\alpha$ 处有公共根，纤维一致坏；否则 $A_0^{\ker}$ 有限。接下来对 $R=\mathbb C[Y]$ 上的各 $d'$ 阶子式取 $K=\operatorname{Frac}(R)$ 上的首一 gcd $g$：若 $g=1$，Bézout 给 $\sum_j h_jf_j=1$，清分母得非零 $E(Y)\in(f_1,\dots,f_s)$，于是在 $E(Y)\ne0$ 的非空开集上无公共根，与逐点坏矛盾；故 $k=\deg g\ge1$。剩下要把 $g$ 特殊化说清楚。写 $g=\sum_{j=0}^{k}c_j\lambda^{j}$（$c_k=1$，$c_j\in K$），并对每个 $j$ 写 $f_j/g=h_j\in K[\lambda]$。取 $D\in R$（$D\ne0$）同时清除 $c_0,\dots,c_{k-1}$ 与所有 $h_j$ 系数的分母，令 $G=D\,g\in R[\lambda]$。则在非空开集 $\Omega=\{Y:\ D(Y)\ne0\}$ 上，特殊化 $g_Y=G(\,\cdot\,,Y)/D(Y)$ 是 $\mathbb C$ 上次数为 $k$ 的首一多项式，且整除每个 $(f_j)_Y$（因 $D(Y)\,h_j(Y,\cdot)$ 的系数是多项式）；这一步正是需要公共分母的地方。对 $Y\in\Omega\setminus Z$，$g$ 的根都落在有限的 $A_0^{\ker}$ 中，而每个 $d'$ 阶子式的 $\lambda$ 次数不超过 $d'$，故 $k\le d'$。取 $\varphi(\lambda)=\prod_{\alpha\in A_0^{\ker}}(\lambda-\alpha)^{d'}$，则在 $\Omega\setminus Z$ 上 $g_Y\mid\varphi$；固定次数且整除固定 $\varphi$ 的首一多项式只有有限多个，故 $g$ 作为不可约参数空间上的有理函数的系数为常数，即 $g\in\mathbb C[\lambda]$；其任一零点即所需的统一谱点。∎
 
 *更正的适用范围。* 定理 28、29 取代定理 2、13 在“规定行”读法下的位置；后者对全自由扩大模型仍然成立。上面的反例满足 $q>d'$，但不满足 $\dim\mathcal B_0<r$，故与定理 29 不矛盾。
 

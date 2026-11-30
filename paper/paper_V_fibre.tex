@@ -485,13 +485,13 @@ the incidence variety
 &\subseteq\mathbb C^{qa}\times\mathbb A^{1}\times\mathbb P^{d'-1}.
 \end{aligned}
 \end{equation}
-\emph{(i) Fibre dimension.} For fixed $(\alpha,[v])$ with $Mv\ne0$
+\emph{(i) Fibre dimension.} For fixed $(\alpha,[v])$ with $M_{\mathrm{dir}}v\ne0$
 the solutions $Y$ of (\ref{eq:incidence}) form an affine subspace of $\mathbb C^{qa}$ of dimension
 exactly $qa-q$: the system reads $Y_i\,(Mv)=((\alpha X-B_0)_i)v$ for $i=1,\dots,q$, and since
-$Mv\neq0$ each equation is a nontrivial linear condition on the $a$ coordinates of its own row $Y_i$,
+$M_{\mathrm{dir}}v\neq0$ each equation is a nontrivial linear condition on the $a$ coordinates of its own row $Y_i$,
 the rows having disjoint sets of unknowns. \emph{(ii) The open part.} Let
 \begin{equation}\label{eq:Icirc}
-\mathcal I^{\circ}=\{(Y,\alpha,[v])\in\mathcal I:\ Mv\ne0\}.
+\mathcal I^{\circ}=\{(Y,\alpha,[v])\in\mathcal I:\ M_{\mathrm{dir}}v\ne0\}.
 \end{equation}
 On $\mathcal I^{\circ}$ the projection to $\mathbb A^{1}\times\mathbb P^{d'-1}$ has all fibres of
 dimension $qa-q$, and the base has dimension $1+(d'-1)=d'$. By the standard fibre-dimension
@@ -507,7 +507,7 @@ proper closed subset of $\mathbb C^{qa}$: it is closed by definition, and $\dim 
 I^{\circ}<qa$. The closure has to be taken here --- $\pi$ is \emph{not} proper on the open part
 $\mathcal I^{\circ}$, so $\pi(\mathcal I^{\circ})$ itself need not be closed, only its closure is. So for
 $Y\notin Z$ no point of $\mathcal I^{\circ}$ lies over $Y$: every common root of $P(Y,\cdot)$ has
-$Mv=0$. At such a root the equation reduces to $(\alpha X-B_0)v=0$, which does not involve $Y$ at
+$M_{\mathrm{dir}}v=0$. At such a root the equation reduces to $(\alpha X-B_0)v=0$, which does not involve $Y$ at
 all.
 
 It remains to pass from the dense open set $\{Y\notin Z\}$ to the whole fibre. The fibre is bad by
@@ -966,6 +966,8 @@ The first $r_0$ rows are fixed by $L_0$. For each free row the argument of
 Theorem~\ref{thm:fibre} applies separately; the product of the $r$ cosets has dimension
 $r\dim(T\cap U)$. The two fixed-row conditions are exactly the requirements that the prescribed
 rows themselves satisfy $(5a)$ and lie in the admissible affine space.
+
+The two hypotheses are the prescribed-row counterparts of the two conditions on $H$: $G_0\in T^{r_0}$ says the rows of $L_0$ are attainable, which holds by construction of $T$ in \eqref{eq:decomp} when $L_0$ comes with the system, and $H_0Z''+G_0\in U^{r_0}$ says the prescribed rows themselves satisfy $(5a)$.  The fixed-row statements below are about a fixed $L_0$ precisely when both hold; they are stated as hypotheses so that the theorem also covers an abstract block $(H_0,H_{A,0})$ that does not come from a design.
 \end{proof}
 
 \emph{Fixed spectral factor.} Take a full-row-rank factorisation $H=XV$ with
@@ -986,34 +988,32 @@ of $Y$ at which every point drops rank, equivalently $g\in\mathbb C[\lambda]$.
 \end{thm}
 
 \begin{proof}
-If $a=0$ the parameter space is a single point and there is nothing to prove, so assume $a\ge1$.
+If $a=0$ then $T\cap U=0$, so the fixed-row fibre is a single point $Y_0$ by Theorem~\ref{thm:fibre-fixed}; pointwise badness at $Y_0$ gives $\lambda_0$ with $\operatorname{rank}(\lambda_0X-B_0-Y_0M_{\mathrm{dir}})<d'$, which already is uniform badness because the fibre has only that point, and we are done.  Assume therefore $a\ge1$.
 Let
 $$
-\mathcal I^\circ=\{(Y,\alpha,[v]):\ (\alpha,[v])\in\mathcal B_0,\ Mv\ne0,\
+\mathcal I^\circ=\{(Y,\alpha,[v]):\ (\alpha,[v])\in\mathcal B_0,\ M_{\mathrm{dir}}v\ne0,\
 (\alpha X-B_0-Y\,M_{\mathrm{dir}})v=0\}.
 $$
-For fixed $(\alpha,[v])\in\mathcal B_0$ with $Mv\ne0$, each free row gives one independent
+For fixed $(\alpha,[v])\in\mathcal B_0$ with $M_{\mathrm{dir}}v\ne0$, each free row gives one independent
 non-trivial linear condition on its $a$ coordinates, so the fibre over $(\alpha,[v])$ has dimension
 $r(a-1)$. Hence
 $$
 \dim\mathcal I^\circ\le\dim\mathcal B_0+r(a-1)<r+r(a-1)=ra,
 $$
 and the closure $Z$ of its projection to $\mathbb C^{ra}$ is proper. If $Y\notin Z$ has a common
-root, then $Mv=0$; the free-row equations reduce to $(\alpha X-B_0)v=0$, so $\alpha$ belongs to
+root, then $M_{\mathrm{dir}}v=0$; the free-row equations reduce to $(\alpha X-B_0)v=0$, so $\alpha$ belongs to
 $$
 A_0^{\ker}=\left\{\alpha:\ \operatorname{rank}
-\begin{bmatrix}P_0^{\mathrm{red}}(\alpha)\\ \alpha X-B_0\\ M\end{bmatrix}<d'\right\}.
+\begin{bmatrix}P_0^{\mathrm{red}}(\alpha)\\ \alpha X-B_0\\ M_{\mathrm{dir}}\end{bmatrix}<d'\right\}.
 $$
 The set $A_0^{\ker}$ is Zariski closed in $\mathbb A^1$. If $A_0^{\ker}=\mathbb A^1$, then for every
-$\alpha$ there is a nonzero $v$ with $P_0^{\mathrm{red}}(\alpha)v=0$, $(\alpha X-B_0)v=0$ and $Mv=0$; for every $Y$
+$\alpha$ there is a nonzero $v$ with $P_0^{\mathrm{red}}(\alpha)v=0$, $(\alpha X-B_0)v=0$ and $M_{\mathrm{dir}}v=0$; for every $Y$
 this $v$ is a common root at $\alpha$, so the fibre is uniformly bad. Otherwise $A_0^{\ker}$ is finite.
 
 Let $f_1,\dots,f_s$ be the $d'$-minors over $R=\mathbb C[Y]$, and let $g$ be their monic gcd over
 $K=\operatorname{Frac}(R)$. If $g=1$, Bézout gives $\sum_j h_jf_j=1$; clearing denominators yields a
 nonzero $E(Y)$ in the ideal $(f_1,\dots,f_s)$, so on the nonempty open set $E(Y)\ne0$ there is no
-common root, contradicting pointwise badness. Thus $k=\deg g\ge1$. After clearing denominators,
-$g_Y(\lambda)=G(Y,\lambda)/D(Y)$ is monic on a nonempty open set $\Omega$ and is a common divisor
-of the specialised minors. For $Y\in\Omega\setminus Z$ all its roots lie in $A_0^{\ker}$, and
+common root, contradicting pointwise badness. Thus $k=\deg g\ge1$. It remains to see that $g$ specialises.  Write $g=\sum_{j=0}^{k}c_j\lambda^{j}$ with $c_k=1$ and $c_j\in K$, and for each $j$ write $f_j/g=h_j\in K[\lambda]$.  Choose $D\in R$, $D\ne0$, clearing the denominators of $c_0,\dots,c_{k-1}$ and of the coefficients of every $h_j$, and put $G=D\,g\in R[\lambda]$.  On the nonempty open set $\Omega=\{Y:\ D(Y)\ne0\}$ the specialisation $g_Y=G(\,\cdot\,,Y)/D(Y)$ is a monic polynomial of degree $k$ over $\mathbb C$ and divides every $(f_j)_Y$, since $D(Y)\,h_j(Y,\cdot)$ has polynomial coefficients: this is the step that needs the common denominator.  For $Y\in\Omega\setminus Z$ all roots of $g_Y$ lie in $A_0^{\ker}$, and
 $k\le d'$ because each $d'$-minor has $\lambda$-degree at most $d'$. With
 $\varphi(\lambda)=\prod_{\alpha\in A_0^{\ker}}(\lambda-\alpha)^{d'}$ we have $g_Y\mid\varphi$ on
 $\Omega\setminus Z$. A monic polynomial of fixed degree dividing the fixed $\varphi$ has only
