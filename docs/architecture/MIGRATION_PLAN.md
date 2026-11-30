@@ -239,8 +239,31 @@ gh run watch          # 或 gh run list --branch refactor/repository-architectur
 `verification/README.md` 重写时按用户草案的五档证据分级（Exact identity check / Independent checker /
 Algorithm implementation / Regression test / Lean kernel proof），并写清每一档"能说明什么、不能说明什么"。
 
-## 9. 不做的事
+## 9. Phase 2a 已落地（2026-11-30，`refactor/` 分支）
 
+新增 `Q1Paper/PaperI/API.lean`（14 个 import，无声明），把 Paper II 的三条 Paper I 依赖边
+（`Interface`、`Realification`、`FindLift`）全部改走它。声明名、假设、审计口径都没动。
+
+实测效果（`git ls-files` 重算闭包，CI 绿于 8445145）：
+
+| 指标 | 改前 | 改后 |
+|---|---|---|
+| `PaperII.MainTheorems` 闭包 | 128 个模块 | **65** 个 |
+| 其中 Paper II 自己 | 14 | 14 |
+| 其中 Paper I / Core 侧 | 114 | **51** |
+| 被拉进来的 root 模块 | 30 | 24 |
+| `Paper II → Paper I.MainTheorems` 的 import | 1 条 | 0 条 |
+
+也就是说一次改动就砍掉了 Paper II 一半的编译依赖，而三篇的审计行数（443 / 188 / 79）与
+`ClaimsCheck` 全部不变。这次还暴露了两个可复用的事实：
+
+1. **`import` 必须写在文件最前面**，模块 docstring 只能放在 import 之后（第一版 API.lean 把
+   `/-!` 放前面，CI 直接报 `invalid 'import' command`）。仓库里已有的入口文件都是这个顺序。
+2. 51 个模块里最大的一块是 `Claims38`（Claims 3–8 的桥，自己 import 9 个模块）。Paper II 其实
+   只用到 Claim 3/4/5/6/7 与 `pairRowSpace`；**Phase 3 可以把 `Claims38` 按 Claim 拆开**，
+   让 Paper II 只拿需要的两三个 —— 这是下一步最划算的依赖削减，但属于代码拆分，单独提交。
+
+## 10. 不做的事
 - 不动 `paper/`：`.tex`、`.pdf`、`zh/*.zh.md` 的目录与编译链路保持现状（Paper V 有平行工作线，
   论文源的搬迁必须与 Lean 重构解耦）。
 - 不动任何定理陈述、假设、命名。这次重构只改"东西放在哪"，不改"说了什么"。

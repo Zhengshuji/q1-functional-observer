@@ -3,6 +3,10 @@
 数据来源：`git ls-files Q1Paper` 的 215 个 `.lean`（`scripts/local/refactor_inventory.py` 解析），
 2026-11-30 @ 83143d7。所有数字都是可重放的，不是估计。
 
+> **快照说明。** 本文描述重构**前**（83143d7）的依赖。Phase 2a（commit 8445145）已经把
+> §2 的三条边全部改走 `Q1Paper/PaperI/API.lean`：Paper II 的闭包从 128 降到 65，
+> 见 `MIGRATION_PLAN.md` §9。§3–§8 的结论不受影响。
+
 ## 1. 三篇的闭包
 
 | 入口 | 闭包 | 其中属于本篇 | 说明 |
