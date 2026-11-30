@@ -25,10 +25,13 @@
 | Claim 7 单调性 $\mathrm{DEC}(q)\Rightarrow\mathrm{DEC}(q+1)$ | Formal（推广形式） | `CLAIMS.md` `[Lean]` |
 | Claim 8 秩一致判据（秩形式与析取形式） | Formal | `CLAIMS.md` `[Lean]` |
 | Claim 9–12 Bézout 族、窗口矩阵、Gram 证书、全列秩 pencil | Formal（9 字面、10 推广、11–12 抽象） | `CLAIMS.md` `[Lean]` |
-| Claim 13–16 有理基、chart 数据、系数与 Gram 位长、零自由行 | Formal | `CLAIMS.md` `[Lean]` |
-| Proposition 4（$r=0$ 化为 $(R0)$） | Formal | `CLAIMS.md` `[Lean]` |
-| Theorem 1（固定阶上界）、Theorem 2（FPT 上界） | Conditional | `CLAIMS.md` `[Lean-conditional]`，相对实代数后端 |
-| Theorem 5（$\exists\mathbb R$ 编码，双向、无抽象假设） | Formal | `CLAIMS.md` `[Lean]` |
+| Claim 13、14 有理基与 chart 数据（含 $\tau_M$ 界） | Formal（抽象表述） | `CLAIMS.md` 两条各自 `[Lean]`、literal、complete |
+| Claim 15 铅笔子式系数与 Gram 条目的位长 | Formal（**只**覆盖这两条引理） | `CLAIMS.md` 拆成 (coefficients) 与 (Gram entries) 两行；从输入到 ETR 系统的完整规模核算不在其中，见附录 A（论文层面） |
+| Claim 16 零自由行 | Formal | `CLAIMS.md` `[Lean]` |
+| Proposition 4（$r=0$ 归约为 $(R0)$，即两条件 $\leftrightarrow$ 该系统） | Formal（语义等价） | `prop4_r0_iff_spectral`，literal、complete；**不含**该系统的多项式位复杂度，那部分论文层面、且由 `decide_r0.py` 作实例证据 |
+| Theorem 1（固定阶上界）、Theorem 2（FPT 上界） | Conditional | `CLAIMS.md` `[Lean-conditional]`，相对实代数后端；更忠实的 `RenegarFaithful` 接口尚未进 `MainTheorems`/`Audit` |
+| Theorem 5 的语义编码（`DECℂ` $\leftrightarrow$ 存在编码见证，自动构造核基） | Formal | `DECℂ_iff_exists_encodes_auto`，`[Lean]` |
+| Theorem 5 的编码规模与多项式时间构造 | Paper-only | 与上一条分开：`CLAIMS.md` 无对应声明 |
 | Claim 19／21 位代价记账 | Partial | `[Lean]`，但 bridge 列为 `model only`：代价模型的算术已证，到实际运行的精细化未做 |
 | 两个 Corollary（算术代价、位模型时间） | Paper-only | `CLAIMS.md` 中标 `[Paper]`，无对应声明 |
 | 压缩层 chart 等价 `PhiPoint` $\leftrightarrow$ `complexDEC` | Formal（完备方向带 $\omega\ge1$） | 仓库根 `README.md`、`docs/paper_i/GUIDE.md`；`ComplexSoundness.decComplex_of_phiPoint`、`ComplexCompleteness.phiPoint_of_complexDEC` |

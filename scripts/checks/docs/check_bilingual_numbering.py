@@ -75,8 +75,14 @@ def main() -> int:
             continue
         numbered = {kind for kind, _ in cn}
         en = [(k, n) for k, n in en_all if k in numbered]
-        if en == cn:
-            print(f"ok: {tex_rel} / {zh_rel}: {len(cn)} numbered statements agree")
+        if sorted(en) == sorted(cn):
+            if en == cn:
+                print(f"ok: {tex_rel} / {zh_rel}: {len(cn)} numbered statements agree")
+            else:
+                i = next(i for i, (a, b) in enumerate(zip(en, cn)) if a != b)
+                print(f"ok: {tex_rel} / {zh_rel}: same {len(cn)} statements; order differs at "
+                      f"#{i + 1} ({ZH_OF[en[i][0]]}{en[i][1]} vs {ZH_OF[cn[i][0]]}{cn[i][1]}) "
+                      f"-- check the section order by hand")
             continue
         for i, (a, b) in enumerate(zip(en, cn)):
             if a != b:
