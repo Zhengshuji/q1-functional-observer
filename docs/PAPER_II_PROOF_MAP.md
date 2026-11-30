@@ -26,9 +26,9 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 | paper item | declaration | file:line | status |
 |---|---|---|---|
 | `W = row[L N  L A N]`, `W₀`, `T` | `W0`, `TR`, `WR` | `PaperII/Reduction/Sandwich/Forward.lean:64,69,74` | literal |
-| the two encodings agree (row(`[N AN]`) ↔ pairs) | `map_rowSpace_Mcol` | `PaperII/Bridges/PaperI/Encoding.lean:91` | literal |
-| `t = dim (W/W₀)` | `t`, `t_eq_finrank_sub`, `t_le_iff` | `PaperII/Bridges/PaperI/Encoding.lean:121,125,136` | literal |
-| feasibility = the two compressed conditions | `IsFeasible`, `isFeasible_pairRowSpace_iff` | `PaperII/Bridges/PaperI/Encoding.lean:163,168` | literal |
+| the two encodings agree (row(`[N AN]`) ↔ pairs) | `map_rowSpace_Mcol` | `PaperII/Bridges/PaperI/Encoding.lean:83` | literal |
+| `t = dim (W/W₀)` | `t`, `t_eq_finrank_sub`, `t_le_iff` | `PaperII/Reduction/Definitions.lean:33,37,48` | literal |
+| feasibility = the two compressed conditions | `IsFeasible`, `isFeasible_pairRowSpace_iff` | `PaperII/Reduction/Definitions.lean:75,80` | literal |
 
 ## §III The sandwich in Paper II's form
 

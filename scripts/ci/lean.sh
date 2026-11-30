@@ -50,5 +50,10 @@ $PY scripts/generate/lean/generate_reading_entries.py --check
 $PY scripts/checks/docs/check_consistency.py
 $PY scripts/checks/lean/check_audit_coverage.py
 
+# ---- architecture rules (the directory layout must mean something) ------------------
+$PY scripts/checks/lean/check_import_graph.py
+$PY scripts/checks/repository/check_file_policy.py
+$PY scripts/checks/selftest_policies.py
+
 # ---- Paper I claims index is machine-checked ----------------------------------------
 lake env lean Q1Paper/PaperI/ClaimsCheck.lean

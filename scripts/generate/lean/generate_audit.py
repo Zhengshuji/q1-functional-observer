@@ -38,22 +38,6 @@ Generated from the `PaperII/` sources (declaration names only) by
 depend only on `propext`, `Classical.choice` and `Quot.sound`.
 -/
 
-import Q1Paper.PaperII.Bridges.PaperI.Encoding
-import Q1Paper.PaperII.Reduction.Sandwich.Forward
-import Q1Paper.PaperII.MinimumOrder.Monotonicity.Complex
-import Q1Paper.PaperII.SpectralLowerBound.Main
-import Q1Paper.PaperII.Reduction.Sandwich.Converse
-import Q1Paper.PaperII.MinimumOrder.Saturation.Complex
-import Q1Paper.PaperII.MinimumOrder.Characterization.Complex
-import Q1Paper.PaperII.Tightness.GraphConstruction.Main
-import Q1Paper.PaperII.Tightness.GraphExtraction.Main
-import Q1Paper.PaperII.RealDesigns.Realification
-import Q1Paper.PaperII.Tightness.Characterization
-import Q1Paper.PaperII.RealDesigns.Graph
-import Q1Paper.PaperII.Algorithms.FIND.Lift
-import Q1Paper.PaperII.Algorithms.OPT.BinarySearch
-import Q1Paper.PaperII.Appendix.Main
-
 """
 
 
@@ -77,6 +61,11 @@ def collect() -> dict[str, list[str]]:
 def render() -> str:
     per_file = collect()
     lines = [HEADER]
+    # The import list is derived from the sources, not hand-maintained: when a module moves or
+    # splits, the audit follows it instead of silently auditing a stale environment.
+    for rel in sorted(per_file):
+        lines.append("import Q1Paper.PaperII." + rel.removesuffix(".lean").replace("/", ".") + "\n")
+    lines.append("\n")
     for name in sorted(per_file):
         lines.append(f"-- {name}\n")
         for d in per_file[name]:

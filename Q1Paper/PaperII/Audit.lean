@@ -8,21 +8,31 @@ Generated from the `PaperII/` sources (declaration names only) by
 depend only on `propext`, `Classical.choice` and `Quot.sound`.
 -/
 
-import Q1Paper.PaperII.Bridges.PaperI.Encoding
-import Q1Paper.PaperII.Reduction.Sandwich.Forward
-import Q1Paper.PaperII.MinimumOrder.Monotonicity.Complex
-import Q1Paper.PaperII.SpectralLowerBound.Main
-import Q1Paper.PaperII.Reduction.Sandwich.Converse
-import Q1Paper.PaperII.MinimumOrder.Saturation.Complex
-import Q1Paper.PaperII.MinimumOrder.Characterization.Complex
-import Q1Paper.PaperII.Tightness.GraphConstruction.Main
-import Q1Paper.PaperII.Tightness.GraphExtraction.Main
-import Q1Paper.PaperII.RealDesigns.Realification
-import Q1Paper.PaperII.Tightness.Characterization
-import Q1Paper.PaperII.RealDesigns.Graph
 import Q1Paper.PaperII.Algorithms.FIND.Lift
 import Q1Paper.PaperII.Algorithms.OPT.BinarySearch
 import Q1Paper.PaperII.Appendix.Main
+import Q1Paper.PaperII.Bridges.PaperI.API
+import Q1Paper.PaperII.Bridges.PaperI.Encoding
+import Q1Paper.PaperII.MinimumOrder.Characterization.Complex
+import Q1Paper.PaperII.MinimumOrder.Monotonicity.Complex
+import Q1Paper.PaperII.MinimumOrder.Saturation.Complex
+import Q1Paper.PaperII.Read.All
+import Q1Paper.PaperII.Read.S01_Standing
+import Q1Paper.PaperII.Read.S02_Sandwich
+import Q1Paper.PaperII.Read.S03_MinOrder
+import Q1Paper.PaperII.Read.S04_LowerBound
+import Q1Paper.PaperII.Read.S05_Tightness
+import Q1Paper.PaperII.Read.S06_RealDesigns
+import Q1Paper.PaperII.Read.S07_Algorithms
+import Q1Paper.PaperII.RealDesigns.Graph
+import Q1Paper.PaperII.RealDesigns.Realification
+import Q1Paper.PaperII.Reduction.Definitions
+import Q1Paper.PaperII.Reduction.Sandwich.Converse
+import Q1Paper.PaperII.Reduction.Sandwich.Forward
+import Q1Paper.PaperII.SpectralLowerBound.Main
+import Q1Paper.PaperII.Tightness.Characterization
+import Q1Paper.PaperII.Tightness.GraphConstruction.Main
+import Q1Paper.PaperII.Tightness.GraphExtraction.Main
 
 -- Algorithms/FIND/Lift.lean
 #print axioms Q1Paper.PaperII.exists_generalizedInverse
@@ -50,6 +60,8 @@ import Q1Paper.PaperII.Appendix.Main
 #print axioms Q1Paper.PaperII.appendixKernel
 #print axioms Q1Paper.PaperII.appendix_pencil_kernel
 
+-- Bridges/PaperI/API.lean
+
 -- Bridges/PaperI/Encoding.lean
 #print axioms Q1Paper.PaperII.Mcol
 #print axioms Q1Paper.PaperII.Φ
@@ -58,12 +70,6 @@ import Q1Paper.PaperII.Appendix.Main
 #print axioms Q1Paper.PaperII.Φ_apply
 #print axioms Q1Paper.PaperII.Φ_vecMul
 #print axioms Q1Paper.PaperII.map_rowSpace_Mcol
-#print axioms Q1Paper.PaperII.t
-#print axioms Q1Paper.PaperII.t_eq_finrank_sub
-#print axioms Q1Paper.PaperII.t_le_iff
-#print axioms Q1Paper.PaperII.DecOrder
-#print axioms Q1Paper.PaperII.IsFeasible
-#print axioms Q1Paper.PaperII.isFeasible_pairRowSpace_iff
 
 -- MinimumOrder/Characterization/Complex.lean
 #print axioms Q1Paper.PaperII.tMinSet
@@ -195,6 +201,14 @@ import Q1Paper.PaperII.Appendix.Main
 #print axioms Q1Paper.PaperII.WR_le_TR
 #print axioms Q1Paper.PaperII.tMin_le_tMinC
 #print axioms Q1Paper.PaperII.le_tMinC_of_lowerBound
+
+-- Reduction/Definitions.lean
+#print axioms Q1Paper.PaperII.t
+#print axioms Q1Paper.PaperII.t_eq_finrank_sub
+#print axioms Q1Paper.PaperII.t_le_iff
+#print axioms Q1Paper.PaperII.DecOrder
+#print axioms Q1Paper.PaperII.IsFeasible
+#print axioms Q1Paper.PaperII.isFeasible_pairRowSpace_iff
 
 -- Reduction/Sandwich/Converse.lean
 #print axioms Q1Paper.PaperII.WRc

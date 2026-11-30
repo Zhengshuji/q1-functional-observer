@@ -25,7 +25,7 @@ Reuses: `Q1Paper.claim4_sandwich` (`PaperI/S02_Subspace/Claims38.lean`),
 The converse (`feasible_to_decC`) and saturation are in `PaperII/Converse.lean`.
 -/
 
-import Q1Paper.PaperII.Bridges.PaperI.Encoding
+import Q1Paper.PaperII.Reduction.Definitions
 
 open Module Matrix
 

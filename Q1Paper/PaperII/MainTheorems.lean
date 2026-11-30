@@ -12,7 +12,9 @@ are the field-generic counterpart of the paper's real-design specification
 real-compression lemma `real_compress` in `RealDesigns/Realification.lean`.
 -/
 
+import Q1Paper.PaperII.Bridges.PaperI.API
 import Q1Paper.PaperII.Bridges.PaperI.Encoding
+import Q1Paper.PaperII.Reduction.Definitions
 import Q1Paper.PaperII.Reduction.Sandwich.Forward
 import Q1Paper.PaperII.MinimumOrder.Monotonicity.Complex
 import Q1Paper.PaperII.SpectralLowerBound.Main

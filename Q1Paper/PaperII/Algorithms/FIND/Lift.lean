@@ -4,7 +4,7 @@ Q1Paper/PaperII/Algorithms/FIND/Lift.lean
 The rational generalized inverse and the exact chart lift used in FIND.
 -/
 
-import Q1Paper.PaperI.API
+import Q1Paper.PaperII.Bridges.PaperI.API
 
 namespace Q1Paper.PaperII
 

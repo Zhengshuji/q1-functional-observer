@@ -29,7 +29,7 @@ import Q1Paper.PaperII.MinimumOrder.Saturation.Complex
 import Q1Paper.PaperII.MinimumOrder.Characterization.Complex
 import Q1Paper.PaperII.Tightness.Characterization
 import Q1Paper.PaperII.MinimumOrder.Monotonicity.Complex
-import Q1Paper.PaperI.API
+import Q1Paper.PaperII.Bridges.PaperI.API
 
 set_option maxHeartbeats 1000000
 

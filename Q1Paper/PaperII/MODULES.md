@@ -22,7 +22,8 @@ The entry points and their separate jobs:
 | `Algorithms/FIND/Lift.lean` | 3 | 0 | `exists_generalizedInverse`, `lift_chart_coordinates`, `affine_lift_sharedDenominator` | The rational generalized inverse and the exact chart lift used in FIND. |
 | `Algorithms/OPT/BinarySearch.lean` | 11 | 2 | `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le` |  |
 | `Appendix/Main.lean` | 1 | 2 | `appendixPencil0`, `appendixKernel`, `appendix_pencil_kernel` |  |
-| `Bridges/PaperI/Encoding.lean` | 8 | 5 | `Mcol`, `Φ`, `Mcol_left` | Paper II's interface layer: the quotient dimension `t = dim (W/W₀)` and the two |
+| `Bridges/PaperI/API.lean` | 0 | 0 |  |  |
+| `Bridges/PaperI/Encoding.lean` | 5 | 2 | `Mcol`, `Φ`, `Mcol_left` |  |
 | `MinimumOrder/Characterization/Complex.lean` | 8 | 3 | `tMinSet`, `tMin`, `tMin_le_iff_dec` | Paper II, Proposition `prop:minorder` (minimum order): `q_min = r₀ + t_min`, with |
 | `MinimumOrder/Monotonicity/Complex.lean` | 4 | 0 | `pairRowSpace_fromRows`, `pairRowSpace_pad`, `decC_mono_add` | Paper II, Claim `lem:monotone`, the monotone half: a feasible real design can be |
 | `MinimumOrder/Saturation/Complex.lean` | 4 | 0 | `DEC_to_feasible_c`, `t_le_t_of_le`, `dec_saturates` | Paper II, Claim `lem:monotone`, the saturation half: `DEC r` and `DEC m` are |
@@ -36,6 +37,7 @@ The entry points and their separate jobs:
 | `Read/S07_Algorithms.lean` | 0 | 0 |  |  |
 | `RealDesigns/Graph.lean` | 43 | 11 | `phi_eq_zero`, `map_mulVec_phi`, `Gfun` | Paper II, Proposition `prop:tight`: the complexification of a real graph extension. |
 | `RealDesigns/Realification.lean` | 20 | 5 | `pairRows`, `Φ_pairRows`, `pairRowSpace_eq_map_pairRows` | Real-design bridges: the real-compression lemma `real_compress` (upgrade of the |
+| `Reduction/Definitions.lean` | 3 | 3 | `t`, `t_eq_finrank_sub`, `t_le_iff` |  |
 | `Reduction/Sandwich/Converse.lean` | 3 | 1 | `WRc`, `WRc_eq_map`, `map_symm_map` | Paper II's sandwich, converse direction, for the complex-design predicate |
 | `Reduction/Sandwich/Forward.lean` | 5 | 7 | `Ac`, `L0c`, `Rc` | Paper II's sandwich in the pair encoding: the forward direction, from a feasible |
 | `SpectralLowerBound/Main.lean` | 5 | 0 | `finrank_sup_pi_le`, `finrank_pi1_mono`, `lowerBound_core` | Paper II, Proposition `prop:lowerbound`, the spectral lower bound: |
