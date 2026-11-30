@@ -33,7 +33,7 @@ import json
 import sys
 from fractions import Fraction as Fr
 
-import audit_independent as ai
+import verification.common.exact_linear_algebra as ai
 
 
 def _parse(M):

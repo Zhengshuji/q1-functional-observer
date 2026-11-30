@@ -187,8 +187,8 @@ import json
 import sys
 from fractions import Fraction as Fr
 
-import audit_independent as ai
-import decide_r0 as dec0
+import verification.common.exact_linear_algebra as ai
+import verification.algorithms.paper_i.decide_r0 as dec0
 
 FR0 = Fr(0)
 FR1 = Fr(1)

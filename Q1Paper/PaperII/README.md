@@ -77,6 +77,6 @@ Not formalised, with reasons:
   pivot set), the sampling-point algorithm and its bit cost — the paper states all three as
   citations to the companion paper (`Remark rem:find-bit`), not as results of this paper;
 * the appendix instance's full certificate — exact rational arithmetic over 64 minors, done by
-  `scripts/verify_paperII_example.py`; `Appendix/Main.lean` re-checks in Lean the `λ = 0` slice.
+  `verification/tests/paper_ii/published_example.py`; `Appendix/Main.lean` re-checks in Lean the `λ = 0` slice.
 
 The paper-level map, including which item is proved where, is `docs/PAPER_II_PROOF_MAP.md`.

@@ -86,21 +86,18 @@ jobs:
           python-version: "3.12"
       - name: Install sympy
         run: pip install sympy
+      # `verification` is a package now: run the modules from the repository root, with no
+      # PYTHONPATH and no working-directory special case (that was the hidden precondition
+      # which made c318/c319 fail outside CI).
       - name: Exact checks on the paper's identities
-        working-directory: verification
-        env:
-          PYTHONPATH: "."
         run: |
-          python ci/c317_cauchy_binet_random.py
-          python ci/c318_r0_linear_system.py
-          python ci/c319_encoding_and_rowspace.py
-          python ci/c773_paperV_fibre.py
-          python ci/c804_paperV_noclose.py
-          python ../scripts/verify_paperII_example.py
+          python -m verification.tests.paper_i.cauchy_binet
+          python -m verification.tests.paper_i.r0_linear_system
+          python -m verification.tests.paper_i.encoding_rowspace
+          python -m verification.tests.paper_v.fibre_examples
+          python -m verification.tests.paper_v.nonclosedness
+          python -m verification.tests.paper_ii.published_example
       - name: Algorithm test suites
-        working-directory: verification
-        env:
-          PYTHONPATH: "."
         run: |
-          python test_decide.py
-          python test_fpt.py
+          python -m verification.tests.paper_i.test_decide
+          python -m verification.tests.paper_i.test_fpt

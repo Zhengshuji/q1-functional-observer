@@ -35,11 +35,8 @@ from fractions import Fraction
 
 import sympy as sp
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_ROOT = os.path.dirname(os.path.dirname(_HERE))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import spectral_gcd as SG  # noqa: E402
+import verification.common.polynomial_gcd as SG  # noqa: E402
 
 LAM = sp.symbols("lam")
 

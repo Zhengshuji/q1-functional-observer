@@ -148,7 +148,7 @@ NOT_FORMALISED = [
      "the chart data and feasibility certificate come from Paper I; the exact sampling backend "
      "and its bit-complexity analysis are cited from the literature, not formalised"),
     ("app:example", "the appendix instance (q_min = 4)",
-     "the full certificate is the Python layer (scripts/verify_paperII_example.py); "
+     "the full certificate is the Python layer (verification/tests/paper_ii/published_example.py); "
      "PaperII/Appendix.lean re-checks in Lean that the pencil at lambda = 0 is singular "
      "(appendix_pencil_kernel)"),
 ]

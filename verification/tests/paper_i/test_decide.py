@@ -33,9 +33,9 @@ import itertools
 import sys
 from fractions import Fraction as Fr
 
-import audit_independent as ai
-import decide as D
-import decide_r0 as dec0
+import verification.common.exact_linear_algebra as ai
+import verification.algorithms.paper_i.decide as D
+import verification.algorithms.paper_i.decide_r0 as dec0
 
 
 # ---------------------------------------------------------------- helpers

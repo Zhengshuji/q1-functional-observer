@@ -37,7 +37,7 @@ import itertools
 import sys
 from fractions import Fraction as Fr
 
-import audit_independent as ai
+import verification.common.exact_linear_algebra as ai
 
 
 # ---------------------------------------------------------------- subspace algebra
@@ -287,7 +287,7 @@ def chart_blocks(ctx, J, Y):
 
 def psi_eval(ctx, J, Y, omega):
     """Evaluate Psi_{t,omega} at a chart point: items (i) and (ii) of Algorithm 2."""
-    import cb_gram as cb
+    import verification.checkers.paper_i.cb_gram as cb
 
     H, G = chart_blocks(ctx, J, Y)
     if not H or not H[0] or omega > len(H):
@@ -315,7 +315,7 @@ def reconstruct_L(ctx, H, G):
     determine L on col(M); the rows are pinned to L0 where the paper requires it.  The system is
     solved exactly, so a None answer means the pinning is incompatible with [H G].
     """
-    from decide_r0 import solve_exact
+    from verification.algorithms.paper_i.decide_r0 import solve_exact
 
     k, n, r0 = ctx.k, ctx.n, ctx.r0
     q = len(H)
@@ -364,7 +364,7 @@ def decide_fpt(A, C, L0, q, grid=(-1, 0, 1), verbose=False):
     ctx = FptData(A, C, L0, q)
     ctx.check()
     if ctx.r == 0:
-        import decide_r0 as d0
+        import verification.algorithms.paper_i.decide_r0 as d0
         d = d0.decide_r0(A, C, L0)
         return ("feasible" if d.feasible else "infeasible"), []
     if not ctx.w0_in_v:

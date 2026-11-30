@@ -32,7 +32,7 @@ import itertools
 import sys
 from fractions import Fraction as Fr
 
-import audit_independent as ai
+import verification.common.exact_linear_algebra as ai
 
 # a bivariate polynomial is a dict {(a, b): coeff} with a, b >= 0; missing keys are 0
 ZERO = {}
@@ -170,7 +170,7 @@ def compare(H, G, omega, label):
 
 def gram_certificate(G):
     """Solve G x = e_0 exactly; return x, or None when there is no solution."""
-    from decide_r0 import solve_exact
+    from verification.algorithms.paper_i.decide_r0 import solve_exact
 
     n = len(G)
     e0 = [Fr(1)] + [Fr(0)] * (n - 1)

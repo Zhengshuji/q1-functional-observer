@@ -114,10 +114,10 @@ factor/irreducibility argument.  The detailed interface list is in
 
 ## What is certified exactly
 
-`verification/fibre.py` decides the three examples of §V in exact rational arithmetic:
+`verification/checkers/paper_v/fibre.py` decides the three examples of §V in exact rational arithmetic:
 the feasible fibre (gcd 1), the bad point (gcd `λ + 3`, parameter independent), and the
 thin-region instance.  It asserts the ranks and the nonemptiness of the fibre *before*
-deciding, so a wrong model fails loudly.  `verification/ci/c773_paperV_fibre.py` runs it in
+deciding, so a wrong model fails loudly.  `verification/tests/paper_v/fibre_examples.py` runs it in
 CI.
 
 ## How to read the paper alongside the artifact
@@ -127,8 +127,8 @@ CI.
 2. Section III (the criterion): Lemma 5 is `Specialize.lean`; the rest of the criterion is the
    paper's argument.
 3. §IV (the bad set) —the paper's Theorem 13 is the structural heart; the coefficient test
-   behind Corollary 12 is `verification/fibre.py`'s `inner_deg`.
-4. §V (examples) —run `python verification/fibre.py`.
+   behind Corollary 12 is `verification/checkers/paper_v/fibre.py`'s `inner_deg`.
+4. §V (examples) —run `python -m verification.checkers.paper_v.fibre`.
 
 
 ## Coverage at a glance (79 kernel-checked declarations)

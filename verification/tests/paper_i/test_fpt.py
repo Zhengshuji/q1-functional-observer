@@ -25,9 +25,9 @@ from __future__ import annotations
 
 from fractions import Fraction as Fr
 
-import audit_independent as ai
-import decide
-import fpt
+import verification.common.exact_linear_algebra as ai
+import verification.algorithms.paper_i.decide as decide
+import verification.algorithms.paper_i.fpt as fpt
 
 A_SHIFT = [[Fr(0), Fr(1), Fr(0)], [Fr(0), Fr(0), Fr(1)], [Fr(0), Fr(0), Fr(0)]]
 A_ZERO = [[Fr(0), Fr(0), Fr(0)], [Fr(0), Fr(0), Fr(0)], [Fr(0), Fr(0), Fr(0)]]

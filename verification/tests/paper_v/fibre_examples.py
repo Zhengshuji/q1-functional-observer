@@ -22,9 +22,8 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
 
-import fibre  # noqa: E402  (the shared checker of Paper V)
+import verification.checkers.paper_v.fibre as fibre  # noqa: E402  (the shared checker of Paper V)
 
 
 def main() -> int:

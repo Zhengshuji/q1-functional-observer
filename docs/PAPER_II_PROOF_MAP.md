@@ -81,7 +81,7 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 
 | paper item | status / reason |
 |---|---|
-| the appendix instance (`q_min = 4`) | the full certificate is the Python layer (`scripts/verify_paperII_example.py`: (5a), vanishing pencil determinant, gcd of the 7×7 minors); `PaperII/Appendix/Main.lean` re-checks in Lean the λ = 0 slice — the pencil `[−LA; CA; C]` is singular with the explicit integer kernel vector `appendix_pencil_kernel` |
+| the appendix instance (`q_min = 4`) | the full certificate is the Python layer (`verification/tests/paper_ii/published_example.py`: (5a), vanishing pencil determinant, gcd of the 7×7 minors); `PaperII/Appendix/Main.lean` re-checks in Lean the λ = 0 slice — the pencil `[−LA; CA; C]` is singular with the explicit integer kernel vector `appendix_pencil_kernel` |
 | Theorem 4, the `O(log(ℓ+2))` call count | **partial**: the bisection `bisectGo` with `bisectGo_spec` (length `≤ (hi−lo)/2^k`) and `bisectGo_collapses` (a single point after `log2(hi−lo)+1` halvings), on top of `half_width`, `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le`, `log2_mono_le` (`PaperII/Algorithms/OPT/BinarySearch.lean`); the executable `DEC`, the threshold parameter `Q`, and the `+∞` branch are not formalised |
 
 ## Resolved (previously listed as not formalised)

@@ -14,11 +14,8 @@ import os
 import sys
 from fractions import Fraction as Fr
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_ROOT = os.path.dirname(os.path.dirname(_HERE))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import audit_independent as AI
+import verification.common.exact_linear_algebra as AI
 
 
 # ---------- 多项式（list[Fraction]，低次在前） ----------

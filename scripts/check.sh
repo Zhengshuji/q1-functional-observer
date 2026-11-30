@@ -47,4 +47,14 @@ python3 scripts/check_consistency.py
 python3 scripts/check_pdf_fresh.py
 python3 scripts/check_audit_coverage.py
 
+# 4. exact verification: the same modules the `verify` CI job runs, from the repo root
+python3 -m verification.tests.paper_i.cauchy_binet
+python3 -m verification.tests.paper_i.r0_linear_system
+python3 -m verification.tests.paper_i.encoding_rowspace
+python3 -m verification.tests.paper_v.fibre_examples
+python3 -m verification.tests.paper_v.nonclosedness
+python3 -m verification.tests.paper_ii.published_example
+python3 -m verification.tests.paper_i.test_decide
+python3 -m verification.tests.paper_i.test_fpt
+
 echo "all checks passed"
