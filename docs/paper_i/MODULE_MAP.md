@@ -37,6 +37,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Algorithms/FixedOrder/Claim14.lean` | 21 | 5 | — | kernel of a stacked (difference) map, and the resulting generating set. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/Claim14Bases.lean` | 25 | 5 | Claim 14 | with the explicit bound `bitLenRat <= tauM M tau`. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/FixedOrder.lean` | 1 | 1 | — | H_A = G B for some unconstrained G. |
+| `Q1Paper/PaperI/Algorithms/FixedOrder/PivotChart/PhiPointDetermined.lean` | 2 | 0 | — | `X` carries a left inverse (`hXL`). |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/PivotChart/PivotChartData.lean` | 2 | 0 | — | of the paper assumes is invisible to a consumer. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/PivotChart/PivotFactorization.lean` | 3 | 0 | — | recover `B` from the data. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean` | 10 | 0 | — | which dominates `β log β log log β (sD)^{O(N)}` (using `log β ≤ β`, `log log β ≤ β`). |
