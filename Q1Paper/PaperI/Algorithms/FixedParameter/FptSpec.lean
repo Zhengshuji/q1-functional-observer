@@ -93,8 +93,10 @@ separate fields, and neither implies the other.**
 `Cost vars polys deg β` is the bit cost of deciding a chart with `vars`
 variables, `polys` polynomial constraints of degree `deg` and coefficient bit
 length `β`.  The field `cost_bound` is *only* a polynomial upper bound on that
-cost, at **fixed degree** (`deg ≤ 2`: see the CAVEAT above -- the paper's `Psi` has degree
-`O(omega)`, so this hypothesis is stronger than the paper needs).
+cost, uniform over the parameters under the degree hypothesis `deg ≤ 2 * vars + 2`
+(see the CAVEAT above: an earlier version used the strictly stronger `deg ≤ 2`, and
+the paper's `Psi` has degree `O(omega)`, so `deg ≤ 2` would have been stronger than
+the paper needs).
 
 Keeping `deg ≤ 2` is essential: with the degree free, `Cost β β β β` may be
 `β * (β+1)^β`, which no fixed polynomial in `β+1` dominates — that is exactly
@@ -137,8 +139,8 @@ def constRenegarBackend : RenegarBackend where
 theorem fptBackendInhabited : Nonempty RenegarBackend :=
   ⟨constRenegarBackend⟩
 
-/-- The per-chart cost at the constant backend, at any parameters with `deg ≤ 2`:
-`Cost = 1` is bounded by the required polynomial.  (The `deg ≤ 2` argument is
+/-- The per-chart cost at the constant backend, at any parameters with `deg ≤ 2 * vars + 2`:
+`Cost = 1` is bounded by the required polynomial.  (The degree hypothesis is
 unused, as it must be for a constant cost.) -/
 theorem constRenegarBackend_cost_le (vars polys deg β : ℕ) (_hd : deg ≤ 2 * vars + 2) :
     constRenegarBackend.Cost vars polys deg β ≤

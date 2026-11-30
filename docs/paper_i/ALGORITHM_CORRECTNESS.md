@@ -27,14 +27,19 @@ conditional.
 
 ## What is actually missing
 
-Two separate gaps, often reported as one:
+Three separate gaps, often reported as one:
 
 1. **Assembly of the algorithm.**  C gives an equivalence between the conditions and the existence
    of a chart point; it does *not* give the procedure that enumerates the charts, calls the backend on
    each, and returns a verdict.  That assembly — including termination and the `ω = 0` branch — is
    paper-level.  `Q1Paper/PaperI/Algorithms/{FixedOrder,FixedParameter}` formalise the counting and the
    chart data, not an executable decision procedure.
-2. **Backend correctness (D).**  Theorems 1 and 2 consume a cost model, so "Algorithm 1 is verified"
+2. **The witness structure is not the algorithm's variable envelope.**  `PhiPoint` carries `B`
+   (`ω×k`) and `X_L` (`ω×q`) as fields, so its two-way equivalence does not establish the paper's
+   `O(q²)` variable count: eliminating `B` through the rank-consistency system (Claim 8) and keeping
+   only `X, G, x` as real variables is **not** formalised.  This is the gap that separates "the
+   compressed-level equivalence is proved" from "Algorithm 1's ETR system is proved".
+3. **Backend correctness (D).**  Theorems 1 and 2 consume a cost model, so "Algorithm 1 is verified"
    would require proving Renegar's procedure correct, which the artifact does not do.
 
 Conversely, the *core* is stronger than "not verified" suggests: the certificate equivalence is

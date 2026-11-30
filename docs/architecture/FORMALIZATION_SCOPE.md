@@ -34,7 +34,7 @@
 | Theorem 5 的编码规模与多项式时间构造 | Paper-only | 与上一条分开：`CLAIMS.md` 无对应声明 |
 | Claim 19／21 位代价记账 | Partial | `[Lean]`，但 bridge 列为 `model only`：代价模型的算术已证，到实际运行的精细化未做 |
 | 两个 Corollary（算术代价、位模型时间） | Paper-only | `CLAIMS.md` 中标 `[Paper]`，无对应声明 |
-| 压缩层 chart 等价 `PhiPoint` $\leftrightarrow$ `complexDEC` | Formal（完备方向带 $\omega\ge1$） | 仓库根 `README.md`、`docs/paper_i/GUIDE.md`；`ComplexSoundness.decComplex_of_phiPoint`、`ComplexCompleteness.phiPoint_of_complexDEC` |
+| 压缩层 chart 等价 `PhiPoint` $\leftrightarrow$ `complexDEC` | Formal（完备方向带 $\omega\ge1$） | `ComplexSoundness.decComplex_of_phiPoint`、`ComplexCompleteness.phiPoint_of_complexDEC`。**边界**：`PhiPoint` 把 $B$（$\omega\times k$）与 $X_L$（$\omega\times q$）也作为见证字段，因此这条等价**不**证明论文声称的 $O(q^2)$ 变量压缩；$B$ 的自由变量消去与 $\mathcal M b=c$ 接入 Claim 8 尚未形式化，是算法端到端验证的首要缺口 |
 | 算法 1／2 的正确性（$r>0$ 的 chart 系统 $\leftrightarrow$ 原可行性） | Paper-only | 仓库根 `README.md` "What it does not establish" (i) |
 | Renegar 后端本身的正确性 | Paper-only | `docs/paper_i/ALGORITHM_CORRECTNESS.md` 命题 D：只有代价字段，没有正确性字段 |
 | $\omega=0$ 分支、Claim 11 子集索引族的求和聚合 | Paper-only | 仓库根 `README.md`、`docs/paper_i/GUIDE.md` 明确记为未覆盖／只论证未编译 |
