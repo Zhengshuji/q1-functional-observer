@@ -20,6 +20,7 @@ import Q1Paper.PaperII.GraphExtract
 import Q1Paper.PaperII.Realification
 import Q1Paper.PaperII.Tightness
 import Q1Paper.PaperII.RealGraph
+import Q1Paper.PaperII.FindLift
 import Q1Paper.PaperII.Complexity
 import Q1Paper.PaperII.Appendix
 
@@ -49,6 +50,11 @@ import Q1Paper.PaperII.Appendix
 #print axioms Q1Paper.PaperII.WRc_eq_map
 #print axioms Q1Paper.PaperII.map_symm_map
 #print axioms Q1Paper.PaperII.feasible_to_DEC
+
+-- FindLift.lean
+#print axioms Q1Paper.PaperII.exists_generalizedInverse
+#print axioms Q1Paper.PaperII.lift_chart_coordinates
+#print axioms Q1Paper.PaperII.affine_lift_sharedDenominator
 
 -- GraphExtension.lean
 #print axioms Q1Paper.PaperII.graphMap

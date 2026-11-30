@@ -1,4 +1,4 @@
-﻿# Paper II: paper item → Lean declaration
+# Paper II: paper item → Lean declaration
 
 One row per item of `paper/paper_II_minorder.tex`, with the declaration that proves
 it and where it lives.  Line numbers are indicative and move when a file is edited above them; the
@@ -81,8 +81,6 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 
 | paper item | status / reason |
 |---|---|
-| Corollary 6 (FIND) | *within Paper II* the mathematical content of `Ψ_{t,ω}` is already formalised: items (iii)–(v) of the system (the sandwich and the pencil condition) are `isFeasible_pairRowSpace_iff` together with `claim5_conditions_depend_on_W`, and the equivalence ``a real solution of `Ψ_{t,ω}` exists iff the feasible `W` of that order exists'' is exactly that pair of statements.  What is *not* formalised is the chart parametrisation of items (i)–(ii) (`W = row[XB GB]` with `B` read off `X` on the pivot set), the sampling-point algorithm and the bit-cost bound — the paper states all three as citations to the companion paper (`Remark rem:find-bit`), not as results of this paper |
-| FIND: the witness system `Ψ_{t,ω}`, the real-solution/feasible-`W` equivalence, and the sampling step | not formalised; the paper presents it as an algorithmic certificate scheme |
 | the appendix instance (`q_min = 4`) | the full certificate is the Python layer (`scripts/verify_paperII_example.py`: (5a), vanishing pencil determinant, gcd of the 7×7 minors); `PaperII/Appendix.lean` re-checks in Lean the λ = 0 slice — the pencil `[−LA; CA; C]` is singular with the explicit integer kernel vector `appendix_pencil_kernel` |
 | Theorem 4, the `O(log(ℓ+2))` call count | **formalised**: the bisection `bisectGo` with `bisectGo_spec` (length `≤ (hi−lo)/2^k`) and `bisectGo_collapses` (a single point after `log2(hi−lo)+1` halvings), on top of `half_width`, `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le`, `log2_mono_le` (`PaperII/Complexity.lean`) |
 
@@ -102,4 +100,18 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 `lake build Q1Paper.PaperII.MainTheorems Q1Paper.PaperII.Read.All` (about 9.2k jobs; CI builds it) and
 `lake env lean Q1Paper/PaperII/ClaimsCheck.lean`; the axiom audit is
 `Q1Paper/PaperII/Audit.lean` checked by `scripts/check_paperI_axioms.py`
-(106 declarations, only `propext`, `Classical.choice`, `Quot.sound`).
+(the accepted axioms are `propext`, `Classical.choice`, and `Quot.sound`).
+
+## Exact FIND witness lifting
+
+| Paper item | Declaration | Status |
+|---|---|---|
+| Generalized inverse from a rank factorization | `exists_generalizedInverse` (`PaperII/FindLift.lean`) | literal |
+| Lift chart rows while preserving the pinned compressed matrix | `lift_chart_coordinates` (`PaperII/FindLift.lean`) | literal |
+| Affine lifting with a shared denominator | `affine_lift_sharedDenominator` (`PaperII/FindLift.lean`) | literal |
+
+| The sampling procedure and its end-to-end bit complexity | **not formalised**: only the lifting ingredients above are Lean-checked; the sampling backend is cited, its output representation is bounded, and its end-to-end bit complexity is left open in the paper |
+
+The exact sampling and the output-length bound depend on the cited real-algebraic backend and the
+paper's representation analysis. Neither the sampler nor an end-to-end bit-complexity bound is
+formalised; the paper does not claim the latter.

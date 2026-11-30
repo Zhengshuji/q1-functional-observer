@@ -9,6 +9,7 @@ the linear-map/submodule version; *ingredient* = one step of a proof.
 
 | paper item | statement | Lean declaration | grade |
 |---|---|---|---|
+| **FIND witness lift** (`lem:find-lift`) | generalized inverse, exact lifting of pinned chart rows and shared-denominator identity | `Q1Paper.PaperII.exists_generalizedInverse`, `Q1Paper.PaperII.lift_chart_coordinates`, `Q1Paper.PaperII.affine_lift_sharedDenominator` | ingredient |
 | **Claim 4 (forward)** (`claim:sandwich`) | a design of r rows gives W0 <= W <= T with t <= r | `Q1Paper.claim4_sandwich`, `Q1Paper.PaperII.decC_to_feasible` | literal |
 | **Claim 4 (converse, complex designs)** (`claim:sandwich`) | every feasible W of the sandwich at t = dim(W/W0) is realised by a design | `Q1Paper.PaperII.feasible_to_DEC` | literal |
 | **Claim 4 (converse, real designs)** (`claim:sandwich`) | the same for DEC_c: real_compress followed by the compressed criterion | `Q1Paper.PaperII.real_compress`, `Q1Paper.PaperII.feasible_to_decC` | literal |
@@ -44,6 +45,6 @@ the linear-map/submodule version; *ingredient* = one step of a proof.
 | paper item | what is missing |
 |---|---|
 | **the search algorithm itself** (`thm:interface`) | the arithmetic of the call count is formalised; the bisection procedure is paper-level |
-| **the chart parametrisation in Psi_{t,omega} and the sampling step** (`cor:find`) | items (iii)-(v) of Psi (sandwich + pencil) are formalised as isFeasible_pairRowSpace_iff / claim5_conditions_depend_on_W; the chart parametrisation W = row[XB GB] and the sampling-point algorithm are citations to the companion paper |
+| **exact sampling and end-to-end bit complexity** (`cor:find`) | the chart data and feasibility certificate come from Paper I; the exact sampling backend and the end-to-end bit-cost analysis are paper-level, and the paper leaves bit complexity open |
 | **the appendix instance (q_min = 4)** (`app:example`) | the full certificate is the Python layer (scripts/verify_paperII_example.py); PaperII/Appendix.lean re-checks in Lean that the pencil at lambda = 0 is singular (appendix_pencil_kernel) |
 

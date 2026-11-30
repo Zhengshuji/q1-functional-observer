@@ -104,3 +104,8 @@ import Q1Paper.PaperII.Appendix
 #check @Q1Paper.PaperII.tMin_eq_bisectGo
 #check @Q1Paper.PaperII.tMinC_eq_bisectGo
 #check @Q1Paper.PaperII.appendix_pencil_kernel
+
+-- FIND witness lifting
+#check @Q1Paper.PaperII.exists_generalizedInverse
+#check @Q1Paper.PaperII.lift_chart_coordinates
+#check @Q1Paper.PaperII.affine_lift_sharedDenominator

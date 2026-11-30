@@ -1,4 +1,4 @@
-﻿"""verify_paperII_example.py -- exact rational certificate for the appendix instance.
+"""verify_paperII_example.py -- exact rational certificate for the appendix instance.
 
 Paper II, Appendix (`app:example`): the instance of Fernando's Section VII with n = 8, p = 2,
 the published claim of infeasibility at order 4, and the four-row witness `L = [L0; R]`.
@@ -81,6 +81,17 @@ def main() -> int:
     ell_val = rank(A * Nmat)
     print(f"ell = rank(A N)      = {ell_val}")
     assert ell_val == 4, ell_val
+
+    # spectral lower-bound ranks: U0 = L0 N, V0 = L0 A N, and rank[U0; V0]
+    U0 = L0 * Nmat
+    V0 = L0 * A * Nmat
+    rank_U0 = rank(U0)
+    rank_U0V0 = rank(sp.Matrix.vstack(U0, V0))
+    print(f"rank U0             = {rank_U0}")
+    print(f"rank[U0; V0]        = {rank_U0V0}")
+    assert rank_U0 == 2, rank_U0
+    assert rank_U0V0 == 3, rank_U0V0
+    assert rank_U0V0 - s0 + 1 == 2, (rank_U0V0, s0)
 
     # ---- (5a) ----
     LA = L * A

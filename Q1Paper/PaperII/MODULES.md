@@ -22,6 +22,7 @@ The entry points and their separate jobs:
 | `Appendix.lean` | 1 | 2 | `appendixPencil0`, `appendixKernel`, `appendix_pencil_kernel` |  |
 | `Complexity.lean` | 11 | 2 | `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le` |  |
 | `Converse.lean` | 3 | 1 | `WRc`, `WRc_eq_map`, `map_symm_map` | Paper II's sandwich, converse direction, for the complex-design predicate |
+| `FindLift.lean` | 3 | 0 | `exists_generalizedInverse`, `lift_chart_coordinates`, `affine_lift_sharedDenominator` | The rational generalized inverse and the exact chart lift used in FIND. |
 | `GraphExtension.lean` | 8 | 3 | `graphMap`, `graphExt`, `mem_graphExt` | Paper II, Proposition `prop:tight`, the `(G, b)` construction: the graph-like subspace |
 | `GraphExtract.lean` | 6 | 2 | `projW`, `projW_range`, `projU` | Paper II, Proposition `prop:tight`, the converse direction — the setup. |
 | `Interface.lean` | 8 | 5 | `Mcol`, `Φ`, `Mcol_left` | Paper II's interface layer: the quotient dimension `t = dim (W/W₀)` and the two |

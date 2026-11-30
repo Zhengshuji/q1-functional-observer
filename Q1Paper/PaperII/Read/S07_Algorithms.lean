@@ -26,6 +26,11 @@ bound `t_min <= 2 ell` and the spectral lower bound (`S04`).
    the minimum order with the point returned by bisection on the decision predicate over
    `[0, 2 ell]`, so `t_min` is computed with `log2 (2 ell) + 1` calls.
 
+5. **FIND lifting.**  `exists_generalizedInverse`, `lift_chart_coordinates` and
+   `affine_lift_sharedDenominator` formalise the rational generalized inverse, the exact chart
+   lift and the shared-denominator step; the sampling backend and the end-to-end bit complexity
+   are not formalised.
+
 ## The result
 
 - `Q1Paper.PaperII.half_width`, `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`,
@@ -33,6 +38,8 @@ bound `t_min <= 2 ell` and the spectral lower bound (`S04`).
 - `Q1Paper.PaperII.bisectGo`, `bisectGo_spec`, `bisectGo_collapses`
 - `Q1Paper.PaperII.bisectGo_invariant`, `bisectGo_finds`
 - `Q1Paper.PaperII.tMin_eq_bisectGo`, `tMinC_eq_bisectGo`
+- `Q1Paper.PaperII.exists_generalizedInverse`, `lift_chart_coordinates`,
+  `affine_lift_sharedDenominator`
 -/
 
 #check @Q1Paper.PaperII.half_width
@@ -47,3 +54,6 @@ bound `t_min <= 2 ell` and the spectral lower bound (`S04`).
 #check @Q1Paper.PaperII.bisectGo_finds
 #check @Q1Paper.PaperII.tMin_eq_bisectGo
 #check @Q1Paper.PaperII.tMinC_eq_bisectGo
+#check @Q1Paper.PaperII.exists_generalizedInverse
+#check @Q1Paper.PaperII.lift_chart_coordinates
+#check @Q1Paper.PaperII.affine_lift_sharedDenominator

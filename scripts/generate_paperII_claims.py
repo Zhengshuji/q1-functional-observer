@@ -33,6 +33,10 @@ CHECK = os.path.join(DIR, "ClaimsCheck.lean")
 #          "abstract core"  linear-map / submodule version, translation paper-level
 #          "ingredient"     one step of the proof, not the statement
 PAPER_ITEMS = [
+    ("lem:find-lift", "FIND witness lift",
+     "generalized inverse, exact lifting of pinned chart rows and shared-denominator identity",
+     ["Q1Paper.PaperII.exists_generalizedInverse", "Q1Paper.PaperII.lift_chart_coordinates",
+      "Q1Paper.PaperII.affine_lift_sharedDenominator"], "ingredient"),
     ("claim:sandwich", "Claim 4 (forward)",
      "a design of r rows gives W0 <= W <= T with t <= r",
      ["Q1Paper.claim4_sandwich", "Q1Paper.PaperII.decC_to_feasible"], "literal"),
@@ -140,10 +144,9 @@ PAPER_ITEMS = [
 NOT_FORMALISED = [
     ("thm:interface", "the search algorithm itself",
      "the arithmetic of the call count is formalised; the bisection procedure is paper-level"),
-    ("cor:find", "the chart parametrisation in Psi_{t,omega} and the sampling step",
-     "items (iii)-(v) of Psi (sandwich + pencil) are formalised as isFeasible_pairRowSpace_iff / "
-     "claim5_conditions_depend_on_W; the chart parametrisation W = row[XB GB] and the "
-     "sampling-point algorithm are citations to the companion paper"),
+    ("cor:find", "exact sampling and end-to-end bit complexity",
+     "the chart data and feasibility certificate come from Paper I; the exact sampling backend "
+     "and the end-to-end bit-cost analysis are paper-level, and the paper leaves bit complexity open"),
     ("app:example", "the appendix instance (q_min = 4)",
      "the full certificate is the Python layer (scripts/verify_paperII_example.py); "
      "PaperII/Appendix.lean re-checks in Lean that the pencil at lambda = 0 is singular "

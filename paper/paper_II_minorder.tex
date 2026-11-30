@@ -1,4 +1,4 @@
-﻿\documentclass[journal]{IEEEtran}
+\documentclass[journal]{IEEEtran}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{amsthm}
 \usepackage{booktabs,array}
@@ -14,6 +14,7 @@
 \newtheorem{prop}[thm]{Proposition}
 \newtheorem{cor}[thm]{Corollary}
 \newtheorem{claim}{Claim}
+\newtheorem{findlem}{Lemma}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 \renewcommand{\qedsymbol}{QED}
@@ -38,8 +39,10 @@ the lower bound $q_{\min}\ge r_0+\max\bigl(0,\operatorname{rank}[U_0;V_0]-s_0+1\
 a different necessary condition than the published algebraic bound $q_0$ and is strictly stronger on the
 instance below, where $q_0=3$ and $q_{\min}=4$. Third, given a decision procedure, the minimum order is
 found in $O(\log(\ell+2))$ calls and a minimum-order observer is recovered by lifting a basis of
-$W/W_0$; the lifting is exact, while the algebraic solve is bounded in the arithmetic model, its bit
-complexity being open.
+$W/W_0$. For rational input, the minimum order is computed within the parameterized
+bit-complexity bound of the companion decision algorithm; the construction runs in the arithmetic
+model and its output has a bounded real-algebraic representation, while its end-to-end bit
+complexity is left open.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -100,8 +103,9 @@ The published bound $q_0$ of \cite{fer26a,fer26b} comes from the algebraic condi
 from the spectral condition, so the two rest on different necessary conditions and the larger applies.
 \item \emph{Computation and construction} (Section~\ref{sec:compute}). Given a decision procedure for
 a prescribed order, the minimum order is found in $O(\log(\ell+2))$ calls, and a minimum-order observer is
-recovered by lifting a basis of $W/W_0$ to free rows. The lifting is exact; the algebraic solve is
-bounded in the arithmetic model, and its bit complexity is left open.
+recovered by lifting a basis of $W/W_0$ to free rows. Exact sampling in the companion paper's
+charts yields a construction in the arithmetic model with a bounded output representation; its
+end-to-end bit complexity is left open.
 \item \emph{A published value corrected} (Appendix~\ref{app:example}). On the instance of
 \cite[Sec.~VII]{fer26b} the reported minimum order is $5$; the lower bound above gives
 $q_{\min}\ge4$ and an explicit four-row observer matrix satisfies both conditions, so
@@ -182,16 +186,22 @@ q_{\min}=\min\{q:\mathrm{DEC}(q)\},
 where $\mathrm{DEC}(q)$ abbreviates $\mathrm{DEC}(A,C,L_0,q)$.
 
 \emph{Construction.} $\mathrm{FIND}$ asks for a witness $R$ at the minimum feasible
-order, $q=q_{\min}$.
+order, $q=q_{\min}$. For an infeasible instance $\mathrm{OPT}$ returns $+\infty$
+and $\mathrm{FIND}$ returns $\bot$. Otherwise $\mathrm{FIND}$ returns $(q_{\min},R)$, with $R$
+represented by exact real algebraic numbers.
 
 The threshold problem is
 \begin{equation}\label{eq:mindec}
 \mathrm{MINDEC}(Q)=\bigvee_{q=r_0}^{\min(Q,n)}\mathrm{DEC}(q),
 \end{equation}
-a finite disjunction of decision instances. This paper studies $\mathrm{OPT}$ and
-$\mathrm{FIND}$; $\mathrm{DEC}$ itself, its finite certificate and its complexity bounds are treated in
-the companion paper, whose decision procedure we use as an interface. What is added here is the
-structure of the feasible orders: they are monotone in $q$ and saturate at $r_0+m$, which reduces
+a finite disjunction of decision instances. We write $\mathrm{OPT}(Q)$ for the least feasible order
+at most $Q$, and $\mathrm{OPT}(Q)=+\infty$ if there is none; the unrestricted problem $\mathrm{OPT}$
+is the case $Q=n_0-p$. Algorithm~\ref{alg:opt} computes $\mathrm{OPT}(Q)$; its threshold contract is
+explicit so that a small $Q$ is not confused with infeasibility of the instance. This paper studies
+$\mathrm{OPT}$ and $\mathrm{FIND}$; $\mathrm{DEC}$ itself, its finite certificate and its complexity
+bounds are treated in the companion paper, whose decision procedure we use as an interface. What is
+added here is the structure of the feasible orders: they are monotone in $q$ and saturate at
+$r_0+m$, which reduces
 \eqref{eq:mindec} to a single instance and confines $\mathrm{OPT}$ to at most $2\ell+1$ values of
 $t=q-r_0$.
 
@@ -232,15 +242,16 @@ $\pi_1,\pi_2,\pi_\lambda$ & projections of $\mathbb R^{2k}$ \\
 Two published bounds confine the orders that have to be examined. Let $q_0$ be the algebraic
 lower bound of \cite{fer26a,fer26b}: the smallest order at which \eqref{eq:5a} can be satisfied,
 computed from the functional observability indices by a greedy rank recursion, hence in polynomial
-time. Every feasible order satisfies
+time. Every feasible order satisfies $q\ge q_0$, and the least feasible order satisfies
+$q_{\min}\le n_0-p$:
 \begin{equation}\label{eq:range}
-q_0\le q\le n_0-p,\qquad n_0=\operatorname{rank}\bigl[C;CA;\dots;CA^{n-1}\bigr],
+q_0\le q_{\min}\le n_0-p,\qquad n_0=\operatorname{rank}\bigl[C;CA;\dots;CA^{n-1}\bigr],
 \end{equation}
 see \cite{fer26a,fer26b}; for an observable pair $n_0=n$. The upper end is not merely a bound in the
 row-slot model: by Lemma~\ref{lem:monotone} the predicate is monotone in $q$, so every order at or
 above $n_0-p$ is feasible as soon as that one is, and no information is lost by stopping there. In
 terms of the quotient dimension the range \eqref{eq:range} reads
-$q_0-r_0\le t\le n_0-p-r_0$, and the reduction of Section~\ref{sec:standing} adds the independent
+$q_0-r_0\le t_{\min}\le n_0-p-r_0$, and the reduction of Section~\ref{sec:standing} adds the independent
 bound $t\le2\ell$ from Proposition~\ref{prop:minorder}.
 
 \subsection{Standing results from the companion paper}\label{sec:standing}
@@ -463,10 +474,8 @@ the search.
 
 \section{Computing and constructing}\label{sec:compute}
 
-Both problems are reduced to the decision problem through an explicit interface, so that no complexity
-argument of the companion paper has to be repeated here. The interface is stated once, in the section
-body, and both subsections rest on it: the first searches the order, the second lifts a witness at the
-order found.
+The decision interface suffices to find the minimum order. Constructing an observer at that order
+also requires a witness from the companion paper's chart system.
 
 \begin{thm}[Interface]\label{thm:interface}
 Suppose that $\mathrm{DEC}(q)$ can be decided in time $T(q)$ for every order $q$ in the window
@@ -481,13 +490,14 @@ $n\times2k$.
 (i) By Proposition~\ref{prop:minorder} the feasible orders are monotone in $q$ and $t_{\min}\le2\ell$,
 so a binary search over the window \eqref{eq:range} locates the least feasible order in
 $O(\log(\ell+2))$ calls. (ii) By Claim~\ref{claim:sandwich} a basis $w_1,\dots,w_t$ of $W/W_0$ lifts to rows $r_i$ with
-$r_i[N\ AN]=w_i$, and padding with zero rows realizes $W$ with exactly $t$ rows.
+$r_i[N\ AN]=w_i$. These $t$ lifted rows realize $W$.
 \end{proof}
 
 Given the decision procedure of the companion paper, whose cost is
 $f(\ell)\operatorname{poly}(\mathcal L)$ bit operations, the interface gives $\mathrm{OPT}$ in
-$f(\ell)\operatorname{poly}(\mathcal L)$ bit operations and a construction bounded in the arithmetic
-model; the statements of the two procedures follow.
+$f(\ell)\operatorname{poly}(\mathcal L)$ bit operations.
+Conversely, one call to $\mathrm{OPT}$ and a comparison with $q$ decide $\mathrm{DEC}(q)$ by
+monotonicity, with $+\infty$ giving a negative answer. Both reductions preserve $\ell$.
 
 \subsection{Minimum order by binary search}\label{sec:bsearch}
 
@@ -499,7 +509,10 @@ bit operations.
 \begin{proof}
 By Proposition~\ref{prop:minorder} $q_{\min}=r_0+t_{\min}$, and by \eqref{eq:range} and the same
 proposition $t_{\min}$ lies in $[\max(0,q_0-r_0),\,\min(Q-r_0,\,n_0-p-r_0,\,2\ell)]$; that is the
-initial interval of Algorithm~\ref{alg:opt}, so the search is confined before it starts. By
+initial interval of Algorithm~\ref{alg:opt}, so the search is confined before it starts. For the
+unrestricted problem one takes $Q=n_0-p$, which is allowed by \eqref{eq:range}; a smaller $Q$ gives
+the threshold problem $\mathrm{OPT}(Q)$ and the algorithm returns $+\infty$ exactly when no order at
+most $Q$ is feasible. By
 Lemma~\ref{lem:monotone} the predicate ``$\mathrm{DEC}(r_0+t)$ holds'' is monotone in $t$, so the
 algorithm maintains the invariant that the least feasible $t$ lies in $[\mathit{lo},\mathit{hi}]$,
 halves the interval at each step, and returns $t_{\min}$ after $O(\log(\ell+2))$ calls to the decision
@@ -554,104 +567,116 @@ needed for the results above.
 
 \subsection{Constructing a minimum-order observer}\label{sec:construct}
 
-Procedure~\ref{proc:find} states the construction; step~1 is the only step that is not elementary,
-and it is a citation rather than a description.
+Use the same Grassmann charts as the fixed-parameter algorithm in \cite{companion1}.
+Write $M=[N\ AN]$, $S=\operatorname{row}(AN)$ and
+$\mathcal V=\operatorname{row}M\cap(S\times S)$. For $W_0\subseteq\mathcal V$ let $E_0$
+be a rational basis matrix for $W_0$ and extend it by the rows of $E_Q$ to a basis of
+$\mathcal V$. Put $m'=\dim\mathcal V-\dim W_0$. For a pivot set $J\subseteq[m']$ of size $t$,
+let $C_J(Y)$ have the identity on $J$ and $Y\in\mathbb R^{t\times(m'-t)}$ on the remaining
+columns. Then
+\[
+Z_{\rm ch}(Y)=[E_0;C_J(Y)E_Q],\qquad W=\operatorname{row}Z_{\rm ch}(Y).
+\]
+Its last $t$ rows project to a basis of $W/W_0$ for every $Y$.
 
-\paragraph*{Procedure FIND (arithmetic model)}\label{proc:find}
-\begin{enumerate}
-\item Solve the system $\Psi_{t,\omega}$ of the companion paper by the sampling-point algorithm of
-\cite[Ch.~13]{bpr06}, for the least $t$ accepted by $\mathrm{DEC}$ and for some $\omega$ that
-succeeds. This returns $Y$ and $x$ as exact real algebraic numbers, with the arithmetic bound of
-\cite[Ch.~13]{bpr06}. We neither describe that algorithm nor bound its bit cost
-(Remark~\ref{rem:find-bit}).
-\item Form $W=\operatorname{row}[XB\ \ GB]$ from the solution of $\Psi_{t,\omega}$, choose a basis
-$w_1,\dots,w_t$ of $W/W_0$, and solve the
-linear systems $u_iM=w_i$ for $i=1,\dots,t$, whose coefficient matrix $M$ is rational while the
-right-hand side is algebraic; this costs $\operatorname{poly}(\mathcal L)$ arithmetic operations in the
-arithmetic model, as the bit-size estimates of the companion paper show.
-\item Return $R=[u_1;\dots;u_t;0]$ padded with $Q-r_0-t$ zero rows.
-\end{enumerate}
+\paragraph*{The chart system}\label{sec:psi}
+Use the companion paper's rational change of basis for $S$ on both column blocks of
+$Z_{\rm ch}(Y)$, dropping the columns that are zero after the change of basis.
+Call the resulting two blocks $H(Y),G(Y)$ and use the companion paper's coefficient-window
+matrix $Z(Y)$ for $\lambda H(Y)-G(Y)$. For $1\le\omega\le\ell$ the system is
+\begin{equation}\label{eq:find-chart}
+\begin{aligned}
+e_\omega(H(Y)H(Y)^{\mathsf T})&>0,\\
+e_{\omega+1}([H(Y);G(Y)][H(Y);G(Y)]^{\mathsf T})&=0,\\
+Z(Y)^{\mathsf T}Z(Y)x&=e_0.
+\end{aligned}
+\end{equation}
+The first two constraints give $\operatorname{rank}H=\operatorname{rank}[H;G]=\omega$.
+The last is the finite spectral certificate. Thus the real solutions of
+\eqref{eq:find-chart} encode the feasible subspaces in this chart with first-projection
+rank $\omega$. Each such $W$ has $\dim(W/W_0)=t$ by the chart construction.
+The integers $K,s,d$ counting variables, scalar constraints and maximum degree satisfy
+\[
+K=t(m'-t)+2\omega\le\ell^2+2\ell,\qquad s,d=O(\ell+1).
+\]
+Clearing denominators by positive integers gives coefficient bit length
+$\beta=\operatorname{poly}(\mathcal L)$ by the coefficient estimates of \cite{companion1}.
 
-\paragraph*{The witness system $\Psi_{t,\omega}$}\label{sec:psi}
-Step~1 of the procedure takes as given a subspace $W$ realizing an accepted order. This paragraph
-records the algebraic system that produces such a $W$, so that the construction can be read without the
-companion paper. Nothing is re-proved: the system is stated in the notation of this paper, and the
-companion paper contains the derivation and the bound on its size.
+\begin{findlem}[Sampling and witness lifting]\label{lem:find-lift}
+A chart branch \eqref{eq:find-chart} can be tested in
+$s^{K+1}d^{O(K)}$ arithmetic operations in the coefficient ring, and when feasible a realizing
+$t$-row block $R$ is computed in the same arithmetic model. The output has a shared real
+univariate representation of degree $d^{O(K)}$ and coefficient bit length
+$\beta d^{O(K)}$. This lemma does not bound the bit length of all intermediate integers of the
+sampling procedure, nor its end-to-end bit cost.
+\end{findlem}
 
-Fix an order $q=r_0+t$ and a rank $\omega\le\min(q,k)$, and let $J\subseteq[k]$ with $|J|=\omega$.
-The unknown chart matrices are
-\begin{equation*}
-X,G\in\mathbb R^{q\times\omega},\qquad x\in\mathbb R^{2\omega},
-\end{equation*}
-and $B\in\mathbb R^{\omega\times k}$ is the matrix determined by $X$ and $J$ through $XB=X$ on the
-columns in $J$ and $B_{:,J}=I_\omega$; this is possible exactly when the columns of $X_J$ are
-independent, which the system enforces below. Then $W=\operatorname{row}[XB\ \ GB]$, and
-$\Psi_{t,\omega}$ is the disjunction of the following systems over $J$, with $h^0=L_0N$,
-$g^0=L_0AN$ and $D$ a rational matrix with $\ker D=\operatorname{row}[N\ AN]$:
+\begin{proof}
+Use the exact semi-algebraic sampling interface of \cite[Sec.~2.1]{sz10}, based on
+\cite[Sec.~3]{bpr96}. It handles a quantifier-free formula on $s$ integer polynomials,
+including equalities and strict inequalities on singular or zero-dimensional sets.
+It performs $s^{K+1}d^{O(K)}$ arithmetic operations in the coefficient ring and returns samples
+satisfying the formula, with an empty list certifying infeasibility. The polynomials in a sample's
+real univariate representation have degree $d^{O(K)}$ and coefficient bit length
+$\beta d^{O(K)}$ (take $d\ge2$, $\beta\ge1$); the representation uses a common denominator and a
+real root specified by its Thom encoding. These are output-length bounds, not a bound on all
+intermediate integers of the sampling procedure. The chart parameters above put the arithmetic
+count and the output length within the claimed bound.
 
-\begin{enumerate}\itemsep2pt
-\item $e_\omega(X^{\mathsf T}X)>0$, the elementary symmetric polynomial of degree $\omega$ in the
-eigenvalues of $X^{\mathsf T}X$ being positive: this is $\operatorname{rank}X=\omega$, hence
-$\dim W=\omega$.
-\item the rank-consistency equations $\mathcal M(X,G)\,b=c(X,G)$ of the companion paper, which say
-that $B$ is defined by $X$ alone and is consistent with the second block $G$;
-\item $X_iB=h_i^0$ and $G_iB=g_i^0$ for $i\le r_0$, the prescribed rows;
-\item $D\,[(X_iB)^{\mathsf T};(G_iB)^{\mathsf T}]=0$ for $i>r_0$, which places the remaining row pairs
-in $\mathcal T$;
-\item $Z^{\mathsf T}Zx=e_0$, where $Z$ is the matrix of coefficient windows of the $\omega\times\omega$
-maximal minors of $\lambda X-G$ and $e_0$ is the first elementary symmetric polynomial: this is the
-finite form of \eqref{eq:pencil}.
-\end{enumerate}
+Over $\mathbb Q$, factor $M=UV$ at rank $d_0$, with $U$ of full column rank and $V$ of
+full row rank. Choose $U_L U=I$ and $VV_R=I$ and set $M^\sharp=V_RU_L$.
+Then $MM^\sharp M=M$, so $wM^\sharp M=w$ for every $w\in\operatorname{row}M$.
+Rational elimination on the pivot submatrix computes $M^\sharp$ with polynomial bit
+cost and coefficient bit lengths. For a sampled $Y^*$ set
+\[
+R=C_J(Y^*)E_QM^\sharp .
+\]
+This uses the original $2k$-column chart, before the change of basis used in the
+spectral test. Since the rows of $E_Q$ lie in $\operatorname{row}M$,
+$RM=C_J(Y^*)E_Q$. Hence $\operatorname{row}[L_0M;RM]=W$ and the conditions on $W$
+imply feasibility by Claim~\ref{claim:W}.
 
-Items (i)--(ii) make $W$ a well-defined $\omega$-dimensional subspace of the chart, (iii)--(iv) place it
-in the sandwich $W_0\subseteq W\subseteq\mathcal T$ with $\dim(W/W_0)=t$, and (v) is the spectral
-condition by the companion paper's certificate. The system is thus the compressed form of
-\eqref{eq:5a}--\eqref{eq:5b} at order $q=r_0+t$, and its real solutions are exactly the feasible $W$
-of that order with $\dim\pi_1(W)=\omega$.
-
-Two points are worth isolating, because the construction above uses them.
-First, a real solution exists if and only if $\mathrm{DEC}(r_0+t)$ holds with $\omega$ as the rank of
-the compressed block; that is the equivalence proved in the companion paper. Second, the solution set
-is a real algebraic set defined by $O(\ell^2)$ polynomials in $\ell^2+2\ell$ variables of degree
-$O(\ell)$, so a real sample point exists whose coordinates are algebraic numbers of degree
-$D^{O(N)}=\exp\bigl(O(\ell^2\log(\ell+2))\bigr)$ --- the bound quoted in
-Corollary~\ref{cor:find}. Reducing the coordinates to the row space $W$ is the step performed in the
-arithmetic model.
-
-\begin{cor}[$\mathrm{FIND}$, arithmetic model]\label{cor:find}
-If the instance is feasible, a witness $R$ can be computed in
-$\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ arithmetic operations, as
-exact real algebraic numbers whose number and degree are $f(\ell)$.
-\end{cor}
-
-\begin{proof}[Proof of Corollary~\ref{cor:find}]
-Step~1 is the sampling-point bound of \cite[Ch.~13]{bpr06}: a nonempty real algebraic set defined by
-$s$ polynomials in $N$ variables of degree at most $D$ and coefficient bit length $\beta$ has a sample
-point whose coordinates are algebraic numbers of degree $D^{O(N)}$ with isolating intervals of bit
-length $\beta D^{O(N)}$; with the parameter counts of the companion paper this is
-$f(\ell)\operatorname{poly}(\mathcal L)$ arithmetic
-operations and $f(\ell)\operatorname{poly}(\mathcal L)$ output bits. Steps~2 and~3 are
-Claim~\ref{claim:sandwich}: a basis of $W/W_0$ lifts to free rows by solving $uM=w$, and padding with
-zero rows realizes $W$ with exactly $t$ free rows. Since $W$ satisfies the two conditions
-(Claim~\ref{claim:W}), the resulting $L=[L_0;R]$ does too, and its order is $r_0+t$.
+Write the sampled coordinates as $Y^*_j=g_j(\theta)/g_0(\theta)$, where $\theta$ is
+the encoded root. Each entry of $R$ is an affine rational combination of these
+coordinates. Clear the coefficients with a common positive integer $b$ of polynomial
+bit length. Each entry then has numerator $a_0g_0+\sum_j a_jg_j$ and common
+denominator $b g_0$, with integer coefficients $a_j$ of polynomial bit length.
+These polynomial additions and scalar multiplications preserve the degree bound,
+the defining root and its Thom encoding. There are $tn\le2\ell n$ output entries, so the
+arithmetic operation count and the total representation length satisfy the claimed bound. The bit
+cost of these arithmetic operations is not estimated here.
 \end{proof}
 
-\begin{remark}[What is not claimed]\label{rem:find-bit}
-Corollary~\ref{cor:find} is an arithmetic bound on the construction together with a bound on the
-output length. A bound in the bit model for producing the witness is not asserted: the ordinary
-analysis of \cite{bpr06} gives arithmetic operations only, and their Chapter~8 states explicitly
-that bit-length estimates do not follow from the arithmetic analysis. We therefore state
-$\mathrm{FIND}$ in the arithmetic model and leave its bit complexity open
-(Section~\ref{sec:limits}).
-\end{remark}
+\paragraph*{Procedure FIND}\label{proc:find}
+Run $\mathrm{OPT}$ to obtain $t_{\min}=q_{\min}-r_0$, returning $\bot$ if the
+instance is infeasible. For $t_{\min}=0$ return $(q_{\min},R)$ with $R$ the empty
+$0\times n$ matrix. Otherwise enumerate the charts with $t=t_{\min}$ and
+$1\le\omega\le\ell$, and return $(q_{\min},R)$ from the first feasible branch of
+Lemma~\ref{lem:find-lift}. Chart coverage guarantees that a feasible branch exists.
+In particular, a zero first-projection rank would force $W=0$ and hence $t=0$.
 
-Deciding the minimum order is bounded in the bit model; the construction is bounded only in the
-arithmetic model, and its bit complexity is open. Both statements are conditional on the predicate
-$\mathrm{DEC}$ of Section~\ref{sec:problems}: the bound of Corollary~\ref{cor:opt} is the bound of the
-companion paper's decision procedure multiplied by the $O(\log(\ell+2))$ calls of
-Theorem~\ref{thm:interface}, and the arithmetic bound of Corollary~\ref{cor:find} inherits the
-sampling-point cost of \cite{bpr06}. No bound on $\mathrm{OPT}$ is claimed independently of that
-predicate.
+\begin{cor}[$\mathrm{FIND}$ in the arithmetic model]\label{cor:find}
+For rational input, the procedure returns a minimum-order design in exact real
+algebraic form, or $\bot$ when none exists. Its arithmetic operation count and its total output
+bit length are bounded by
+\[
+\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).
+\]
+Its end-to-end bit complexity is left open.
+\end{cor}
+
+\begin{proof}
+Corollary~\ref{cor:opt} accounts for the order search. The number of chart and rank
+branches is at most $\ell 2^{m'}\le\ell4^\ell$. The companion algorithm's chart
+construction and the per-branch bound of Lemma~\ref{lem:find-lift} give the stated
+arithmetic and output-length bound. The sampled chart has quotient dimension $t_{\min}$, so the
+$t_{\min}$ lifted rows realize the minimum order.
+\end{proof}
+
+One call to $\mathrm{FIND}$ also decides $\mathrm{DEC}(q)$ by comparing the returned
+minimum order with $q$, or answering negatively on $\bot$. Thus decision and optimization have
+matching parameterized bit-complexity upper bounds; construction matches them in the arithmetic
+model and in output length, but not in end-to-end bit complexity.
 
 \section{Discussion and conclusion}\label{sec:conclusions}
 
@@ -663,32 +688,12 @@ $q_{\min}=r_0+t_{\min}$ with $t_{\min}\le2\ell$ when a feasible design exists
 condition gives the lower bound \eqref{eq:qmin-lb}, which rests on a different necessary condition than
 the algebraic bound $q_0$ of \cite{fer26a,fer26b} and is strictly stronger on the instance of
 Appendix~\ref{app:example}. Given a decision procedure for a prescribed order, minimum order and a
-minimum-order observer are obtained in $O(\log(\ell+2))$ calls and one lifting step
-(Theorem~\ref{thm:interface}), and on a published instance the resulting value is $4$, not the $5$ that
+minimum-order observer are obtained by $O(\log(\ell+2))$ decision calls followed by
+exact chart sampling and lifting (Theorem~\ref{thm:interface} and Corollary~\ref{cor:find}), and on a published instance the resulting value is $4$, not the $5$ that
 was reported. The feasibility characterization itself is taken from
 \cite{fer10,dar25,fer26a,fer26b}.
 
 \subsection{Limitations and what is not claimed}\label{sec:limits}
-
-Table~\ref{tab:models} separates the three models in which the construction is described; the last
-row is the one that is open.
-
-\begin{table}[!t]
-\centering
-\caption{What is claimed, in which model, for the construction of a minimum-order observer.}
-\label{tab:models}
-\footnotesize
-\begin{tabular}{@{}p{0.42\columnwidth}p{0.48\columnwidth}@{}}
-\toprule
-Task & Claim \\
-\midrule
-deciding the minimum order & bit complexity, $f(\ell)\operatorname{poly}(\mathcal L)$ \\
-finding the algebraic parameters of $W$ & arithmetic complexity, same $f(\ell)$ factor \\
-recovering the free rows from $W$ & exact rational lifting, $\operatorname{poly}(\mathcal L)$ \\
-the whole construction in the bit model & open: no bit-model sampling-point bound \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 Three qualifications bound what is claimed.
 
@@ -697,10 +702,11 @@ Three qualifications bound what is claimed.
 instance of Appendix~\ref{app:example}, where it gives $4$ and $q_{\min}=4$, but the difference
 $q_{\min}-\bigl(r_0+\max(0,\operatorname{rank}[U_0;V_0]-s_0+1)\bigr)$ can be positive in general. What
 the bound does provide is a test for the orders below it, which then need not be examined.
-\item \textbf{The construction is bounded in the arithmetic model.} Corollary~\ref{cor:find} bounds
-arithmetic operations and output length, not bit operations: the sampling-point analysis of
-\cite{bpr06} that it invokes is arithmetic, and a bit-model sampling-point theorem would be needed
-(Remark~\ref{rem:find-bit}).
+\item \textbf{Witness extraction uses an exact sampling algorithm.} Corollary~\ref{cor:find}
+gives a parameterized arithmetic and output-length bound; the end-to-end bit complexity of
+construction remains open. A reduction that transfers an arbitrary
+improvement of the original decision oracle to construction would require an additional
+witness-extraction argument.
 \item \textbf{The complexity statements are inherited.} Everything quantitative about
 $\mathrm{OPT}$ is inherited from the decision procedure of the companion paper through
 Theorem~\ref{thm:interface}; this paper does not reprove it, and no closed-form expression for
@@ -756,6 +762,8 @@ not the statement. Statements not listed are paper-level throughout.}
 \toprule
 Statement & Lean evidence & Formal name \\
 \midrule
+Exact matrix lift and common denominator (Lemma~\ref{lem:find-lift}) & ingredient &
+\texttt{lift\_chart\_coordinates}, \texttt{affine\_lift\_sharedDenominator} \\
 Sandwich and realizability (Claim~\ref{claim:sandwich}(i)) & literal &
 \texttt{rowSpan\_fromRows\_left}, \texttt{mem\_rowSpan\_iff\_exists\_vecMul} \\
 $\pi_1(W)=\pi_2(W)$ from \eqref{eq:5a} and \eqref{eq:5b} at $\lambda=0$
@@ -863,16 +871,15 @@ termination, its correctness and the resulting call count), and Corollary~\ref{c
 complex and the real form are formalized; Table~\ref{tab:evidence} lists them statement by
 statement, with the grade of the formalization and the declaration names. The grades separate what
 is formalized as stated (\emph{literal}) from what is formalized at the level of linear maps and
-submodules (\emph{abstract core}), the translation to matrices being paper-level; the single
-\emph{ingredient} is one step of the proof of Lemma~\ref{lem:monotone}. Two points about the
+submodules (\emph{abstract core}), the translation to matrices being paper-level.
+Entries marked \emph{ingredient} check individual steps of a proof. Two points about the
 coverage. First, the lower half $\omega+1\le\dim W$ of Claim~\ref{claim:struct} is formalized over an
 algebraically closed field, so the graph argument that the spectral condition rules out
 $\dim W=\dim\pi_1(W)$ for a feasible $W$ is covered. Second, what stays outside the formalization is
-what the paper itself states as a citation: the chart parametrisation of $\Psi_{t,\omega}$ together
-with the sampling-point algorithm and its bit cost (Remark~\ref{rem:find-bit}), and the
-arithmetic-cost accounting of Corollaries~\ref{cor:opt} and~\ref{cor:find}. The mathematical content
-of the system $\Psi_{t,\omega}$ itself --- that its conditions on $W$ are equivalent to the
-feasibility of $W$ --- is formalized, as is the call count of the interface theorem. Every
+the exact sampling algorithm and the bit-cost accounting. The linear-algebraic lifting in
+Lemma~\ref{lem:find-lift} is checked by \texttt{exists\_generalizedInverse},
+\texttt{lift\_chart\_coordinates}, and \texttt{affine\_lift\_sharedDenominator}.
+The decision certificate and the call count of the interface theorem are formalized. Every
 declaration is checked by the kernel against only (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}), and the computable bisection is axiom-free. The Popov--Belevitch--Hautus
 criterion that turns $\dim W=\dim\pi_1(W)$ into a kernel condition remains paper-level, since the
@@ -989,9 +996,9 @@ $W$:
 \operatorname{rank}[\,W_0;\,r_1M;\,r_2M\,]=4 .
 \end{gathered}
 \end{equation*}
-Step~2 of Procedure~\ref{proc:find} is therefore realized by $u_i=r_i$, and step~3 pads with
-$Q-r_0-t=6-2-2=2$ zero rows. Only step~1 of the procedure is not exercised here, because a witness
-$W$ was found directly rather than by solving the algebraic system.
+The displayed rows $r_i$ give one lift of the quotient basis at the minimum order.
+Two zero rows pad the design to order $Q=6$. The example uses an explicit $W$ and
+therefore exercises the lifting step of Procedure~\ref{proc:find}.
 
 The two exact rank computations of $U_0$ and $[U_0;V_0]$ are the whole of the argument at order
 $3$; they are reproduced by the script archived with the artifact, together with the rank and
@@ -1004,9 +1011,12 @@ minor computations used above.
 \bibitem{hj13} R. A. Horn, C. R. Johnson. \emph{Matrix Analysis}. 2nd ed.
 Cambridge University Press, 2013.
 \bibitem{dar25} M. Darouach, J. A. Fernando. On functional observability and functional observer design. \emph{Automatica}, vol. 173, Art. no. 112115, 2025, doi: 10.1016/j.automatica.2025.112115.
-\bibitem{bpr06} S. Basu, R. Pollack, M.-F. Roy. \emph{Algorithms in Real
-  Algebraic Geometry}, 2nd ed. Berlin, Germany: Springer, 2006,
-  Algorithms and Computation in Mathematics, vol. 10.
+\bibitem{bpr96} S. Basu, R. Pollack, M.-F. Roy.
+On the combinatorial and algebraic complexity of quantifier elimination.
+\emph{J. ACM}, 43(6):1002--1045, 1996. doi: 10.1145/235809.235813.
+\bibitem{sz10} M. Safey El Din and L. Zhi.
+Computing rational points in convex semialgebraic sets and sum of squares decompositions.
+\emph{SIAM J. Optim.}, 20(6):2876--2889, 2010. doi: 10.1137/090772459.
 \bibitem{lan02} S. Lang. \emph{Algebra}. Revised 3rd ed.
 Graduate Texts in Mathematics 211, Springer, 2002.
 \bibitem{companion1} Deciding functional observer feasibility: compression, certificates, and
