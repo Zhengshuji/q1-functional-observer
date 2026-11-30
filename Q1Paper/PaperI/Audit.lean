@@ -9,7 +9,7 @@ that the Paper I map records as formalized, the axioms its proof depends on.
 The allowed ones are `propext`, `Classical.choice` and `Quot.sound`; the check
 that nothing else occurs is done by `scripts/checks/lean/check_axiom_audit.py`.
 
-This file is not imported by `PaperI.lean`: it is a build-time report.
+This file is not imported by `Q1Paper/PaperI.lean`: it is a build-time report.
 -/
 
 

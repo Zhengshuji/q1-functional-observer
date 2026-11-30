@@ -2,8 +2,9 @@
 
 ## 1. 四个顶层目录
 
-`Q1Paper/` 根下只有这四个目录，没有 `.lean` 文件（`scripts/checks/repository/check_file_policy.py`
-的第 1 条规则；仓库根另有 `Q1Paper.lean` 与 `PaperI.lean` 两个聚合入口）。
+`Q1Paper/` 根下只有这四个目录和三个聚合入口（`PaperI.lean`、`PaperII.lean`、`PaperV.lean`），
+没有承载数学内容的 `.lean` 文件（`scripts/checks/repository/check_file_policy.py` 的第 1 条规则；
+仓库根另有聚合入口 `Q1Paper.lean`）。
 
 | 目录 | 模块数 | 职责 | 允许 import |
 |---|---|---|---|
@@ -20,12 +21,13 @@
 | 入口 | 内容 |
 |---|---|
 | `Q1Paper.PaperI.MainTheorems` / `PaperII.MainTheorems` / `PaperV.MainTheorems` | 每篇的正式链，各自 110 / 15 / 26 条 import |
-| `Q1Paper.lean`（仓库根，31 条 import） | Core + Paper I 的聚合入口；`PaperI.lean`（仓库根）只 import `Q1Paper.PaperI.MainTheorems` |
+| `Q1Paper.lean`（仓库根） | 总入口：只 import `Q1Paper.PaperI`、`Q1Paper.PaperII`、`Q1Paper.PaperV` |
+| `Q1Paper/PaperI.lean`、`PaperII.lean`、`PaperV.lean` | 每篇的聚合入口，只 import 该篇的 `MainTheorems`；`lake build Q1Paper.PaperI` 等即以此命名 |
 | `Q1Paper.PaperV.Research.All` | 研究代码的唯一入口，26 条 import |
 | `Q1Paper.PaperV.Models.PrescribedRows.FixedRow` | 固定行模型的独立目标，不在任何 `MainTheorems` 的闭包里 |
 
 `Audit.lean` 是构建期报告，不被任何入口 import：`Q1Paper/PaperI/Audit.lean` 的注释明说它不被
-`PaperI.lean` import，"it is a build-time report"。
+`Q1Paper/PaperI.lean` import，"it is a build-time report"。
 
 ## 3. 允许的 import 方向
 

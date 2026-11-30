@@ -11,11 +11,15 @@ export PATH="$HOME/.elan/bin:$PATH"
 TMP="${TMPDIR:-/tmp}"
 PY=python3
 
+# ---- the three per-paper entry points ----------------------------------------------
+lake build Q1Paper.PaperI
+lake build Q1Paper.PaperII
+lake build Q1Paper.PaperV
+
 # ---- Paper I -----------------------------------------------------------------------
 lake build Q1Paper.PaperI.MainTheorems
 lake build Q1Paper.PaperI.Algorithms.FixedOrder.ChartCount
 lake env lean Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean
-lake env lean PaperI.lean
 lake build Q1Paper.PaperI.Read.All
 lake env lean Q1Paper/PaperI/Audit.lean > "$TMP/paperI_audit.log"
 $PY scripts/checks/lean/check_axiom_audit.py "$TMP/paperI_audit.log" Q1Paper/PaperI/Audit.lean

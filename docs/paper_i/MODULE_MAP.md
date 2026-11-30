@@ -17,6 +17,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/Core/RowSpaces/RowSpaceAlgebraic.lean` | 5 | 1 | — | * `rank_fromRows_eq_rank_iff` : `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`. |
 | `Q1Paper/Core/Subspaces/SubspaceProjection.lean` | 8 | 2 | — | zero gives `dim (pi2 W) = dim (pi1 W)`. |
 | `Q1Paper/Core/Subspaces/SubspaceQuotient.lean` | 6 | 2 | — | `M` 是压缩行对矩阵；一行 `u` 经过 `M` 给出压缩行对 `u M`。本文件证明： |
+| `Q1Paper/PaperI.lean` | 0 | 0 | — | Convenience entry for Paper I: importing this module loads Paper I's formal chain and nothing else. |
 | `Q1Paper/PaperI/API.lean` | 0 | 0 | — | Paper I's surface for Paper II — and only that surface. |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/BareissAssemble.lean` | 25 | 7 | — | is a conditional statement about an abstract `T`.  This file closes that mechanical gap. |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/BareissBase.lean` | 20 | 4 | — | layer (design-report companion). |
@@ -140,6 +141,8 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Reduction/Subspace/RankFactorization.lean` | 7 | 4 | — | with `X * B = H`, `XL * X = 1`, `B * BR = 1`. |
 | `Q1Paper/PaperI/Reduction/Subspace/RowEqualityStep.lean` | 4 | 1 | — | inclusion gives equality. |
 | `Q1Paper/PaperI/Reduction/Subspace/SolveCriterion.lean` | 6 | 5 | — | (`Q1Paper/Core/RowSpaces/RowSpaceAlgebraic.lean`), i.e. `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`. |
+| `Q1Paper/PaperII.lean` | 0 | 0 | — | the sandwich, minimum order, the spectral lower bound, tightness, real designs, OPT/FIND, appendix). |
+| `Q1Paper/PaperV.lean` | 0 | 0 | — | build them with `Q1Paper.PaperV.Research.All` and with the module itself. |
 | `Q1Paper/PaperV/Algebra/Polynomial/FamilyGcd.lean` | 3 | 0 | — | §III, the finite-family form of the criterion's algebraic core. |
 | `Q1Paper/PaperV/Algebra/Polynomial/GcdRoot.lean` | 5 | 0 | — | §III, the algebraic core of the criterion: **no common root ⟺ the gcd is a unit**. |
 | `Q1Paper/PaperV/Algebra/Polynomial/UnitIdeal.lean` | 3 | 0 | — | §III, the Bezout step behind Theorem 4 and Theorem 7. |

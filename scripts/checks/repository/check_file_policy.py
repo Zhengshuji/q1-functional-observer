@@ -19,6 +19,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 
+# The three per-paper aggregate entries are the only .lean files allowed at the Q1Paper root.
+ROOT_ENTRIES = {"Q1Paper/PaperI.lean", "Q1Paper/PaperII.lean", "Q1Paper/PaperV.lean"}
+
 
 def tracked_files(root: pathlib.Path) -> list[str]:
     out = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True)
@@ -30,7 +33,8 @@ def check(root: pathlib.Path, files: list[str] | None = None) -> list[str]:
     issues: list[str] = []
     for rel in files:
         path = root / rel
-        if rel.startswith("Q1Paper/") and rel.endswith(".lean") and rel.count("/") == 1:
+        if (rel.startswith("Q1Paper/") and rel.endswith(".lean") and rel.count("/") == 1
+                and rel not in ROOT_ENTRIES):
             issues.append(f"{rel}: a .lean file at the Q1Paper root; put it under Core/ or a paper")
         if rel.startswith("scripts/") and rel != "scripts/check.sh":
             if not rel.startswith(("scripts/ci/", "scripts/checks/", "scripts/generate/")):

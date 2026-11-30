@@ -1,31 +1,16 @@
-import Q1Paper.Core.LinearAlgebra.Basic
-import Q1Paper.Core.LinearAlgebra.RankIdentity
-import Q1Paper.PaperI.Reduction.Compression.CompressionIdentity
-import Q1Paper.Core.LinearAlgebra.RankAdditivity
-import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
-import Q1Paper.Core.Subspaces.SubspaceQuotient
-import Q1Paper.PaperI.Reduction.Subspace.Monotone
-import Q1Paper.PaperI.Reduction.Subspace.MonotoneBlocks
-import Q1Paper.Core.Subspaces.SubspaceProjection
-import Q1Paper.PaperI.Model.ConstantRankPencil
-import Q1Paper.PaperI.Reduction.Subspace.RowEqualityStep
-import Q1Paper.PaperI.Certificate.Bezout.HyperplaneAvoid
-import Q1Paper.PaperI.Certificate.Bezout.BezoutDeg
-import Q1Paper.PaperI.Certificate.Bezout.BezoutReal
-import Q1Paper.PaperI.Certificate.Bezout.BezoutFamily
-import Q1Paper.PaperI.Reduction.Subspace.LeftInverseAdjugate
-import Q1Paper.PaperI.Reduction.Subspace.LeftInverse
-import Q1Paper.PaperI.Reduction.Subspace.LeftInverseCoefficient
-import Q1Paper.PaperI.Certificate.Minors.DegreeBounds
-import Q1Paper.Core.LinearAlgebra.RankIdentityMatrix
-import Q1Paper.PaperI.Certificate.Gram.GramRankAugmented
-import Q1Paper.PaperI.Algorithms.FixedParameter.KappaObs
-import Q1Paper.PaperI.Reduction.Compression.Compression
-import Q1Paper.PaperI.Reduction.Attainability.FreeRows
-import Q1Paper.PaperI.Reduction.Subspace.RankConsistency
-import Q1Paper.PaperI.Certificate.Bezout.SpectralCertificate
-import Q1Paper.PaperI.Algorithms.FixedOrder.FixedOrder
-import Q1Paper.PaperI.Algorithms.FixedParameter.FPT
-import Q1Paper.PaperI.Reduction.Subspace.BoundLower
-import Q1Paper.PaperI.Certificate.Window.Window
-import Q1Paper.PaperI.MainTheorems
+import Q1Paper.PaperI
+import Q1Paper.PaperII
+import Q1Paper.PaperV
+
+/-!
+Q1Paper.lean
+
+The repository's single Lean entry point: the three papers' formal chains, and nothing else.
+
+`lake build Q1Paper` builds every module of the library (including `PaperV/Research/`, which is
+compiled but not audited).  The per-paper entries are `Q1Paper.PaperI`, `Q1Paper.PaperII` and
+`Q1Paper.PaperV`; Paper V's research code is `Q1Paper.PaperV.Research.All`.
+
+This file is an aggregate, not a licence to depend across papers: the import rules are enforced by
+`scripts/checks/lean/check_import_graph.py`.
+-/
