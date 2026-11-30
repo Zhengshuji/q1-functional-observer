@@ -933,11 +933,15 @@ $r\dim(T\cap U)$. The two fixed-row conditions are exactly the requirements that
 rows themselves satisfy $(5a)$ and lie in the admissible affine space.
 \end{proof}
 
-\emph{Fixed spectral factor.} Let $P_0(\alpha)=\alpha H_0-H_{A,0}$ be the fixed-row compressed
-pencil and write the free-row reduced pencil as $\lambda X-B_0-YM$ with $Y\in\mathbb C^{r\times a}$.
+\emph{Fixed spectral factor.} Take a full-row-rank factorisation $H=XV$ with
+$V\in\mathbb C^{d'\times k}$ and a right inverse $V^{+}$, and define the fixed-row reduced pencil
+$$
+P_0^{\mathrm{red}}(\alpha)=(\alpha H_0-H_{A,0})V^{+}\in\mathbb C^{r_0\times d'}.
+$$
+Write the free-row reduced pencil as $\lambda X-B_0-YM$ with $Y\in\mathbb C^{r\times a}$.
 Define
 $$
-\mathcal B_0=\{(\alpha,[v]):\ P_0(\alpha)v=0\}\subseteq\mathbb A^1\times\mathbb P^{d'-1}.
+\mathcal B_0=\{(\alpha,[v]):\ P_0^{\mathrm{red}}(\alpha)v=0\}\subseteq\mathbb A^1\times\mathbb P^{d'-1}.
 $$
 
 \begin{thm}[Fixed spectral factor]\label{thm:factor-fixed}
@@ -963,10 +967,10 @@ and the closure $Z$ of its projection to $\mathbb C^{ra}$ is proper. If $Y\notin
 root, then $Mv=0$; the free-row equations reduce to $(\alpha X-B_0)v=0$, so $\alpha$ belongs to
 $$
 A_0^{\ker}=\left\{\alpha:\ \operatorname{rank}
-\begin{bmatrix}P_0(\alpha)\\ \alpha X-B_0\\ M\end{bmatrix}<d'\right\}.
+\begin{bmatrix}P_0^{\mathrm{red}}(\alpha)\\ \alpha X-B_0\\ M\end{bmatrix}<d'\right\}.
 $$
 The set $A_0^{\ker}$ is Zariski closed in $\mathbb A^1$. If $A_0^{\ker}=\mathbb A^1$, then for every
-$\alpha$ there is a nonzero $v$ with $P_0(\alpha)v=0$, $(\alpha X-B_0)v=0$ and $Mv=0$; for every $Y$
+$\alpha$ there is a nonzero $v$ with $P_0^{\mathrm{red}}(\alpha)v=0$, $(\alpha X-B_0)v=0$ and $Mv=0$; for every $Y$
 this $v$ is a common root at $\alpha$, so the fibre is uniformly bad. Otherwise $A_0^{\ker}$ is finite.
 
 Let $f_1,\dots,f_s$ be the $d'$-minors over $R=\mathbb C[Y]$, and let $g$ be their monic gcd over

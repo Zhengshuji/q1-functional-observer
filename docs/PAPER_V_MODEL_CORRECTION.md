@@ -144,10 +144,14 @@ $\mathcal B_0$，而不是把全部 $q$ 行都参数化。
 
 ### Theorem 13′（固定谱因子，prescribed rows）
 
-在 Theorem 2′ 的设定下，令 `P0(α)=αH0-HA0`（固定行压缩 pencil），
-`X,B0,M` 为自由行压缩 pencil 的系数（`λX-B0-YM`，`Y∈C^{r×a}`），并定义
+在 Theorem 2′ 的设定下，取满行秩分解 `H=XV`（`V∈C^{d'×k}`）与右逆 `V^+`，定义**固定行
+压缩 pencil**
 $$
-\mathcal B_0=\{(\alpha,[v]):\ P0(\alpha)v=0\}\subseteq\mathbb A^1\times\mathbb P^{d'-1}.
+P_0^{\mathrm{red}}(\alpha)=(\alpha H_0-H_{A,0})V^+\in\mathbb C^{r_0\times d'}.
+$$
+令 `X,B0,M` 为自由行压缩 pencil 的系数（`λX-B0-YM`，`Y∈C^{r×a}`），并定义
+$$
+\mathcal B_0=\{(\alpha,[v]):\ P_0^{\mathrm{red}}(\alpha)v=0\}\subseteq\mathbb A^1\times\mathbb P^{d'-1}.
 $$
 若 `F_{U,L0}≠∅`、`r≥1`、`dim B0<r`，且纤维中每个点都 pointwise bad，则纤维 uniformly bad，
 即存在与 `Y` 无关的 `λ0` 使所有点的 pencil 秩下降；等价地 `g∈C[λ]`。
@@ -165,18 +169,18 @@ $$
 $$
 令 `Z` 为 `I°` 到 `C^{ra}` 的投影的 Zariski 闭包，则 `Z⊊C^{ra}`。
 
-若 `Y∉Z` 有公共根，则根必满足 `Mv=0`，于是自由行方程化为 `(αX-B0)v=0`，固定行为 `P0(α)v=0`。**关键是 `v` 还须满足 `Mv=0`**，因此正确的谱集是
+若 `Y∉Z` 有公共根，则根必满足 `Mv=0`，于是自由行方程化为 `(αX-B0)v=0`，固定行为 `P0^red(α)v=0`。**关键是 `v` 还须满足 `Mv=0`**，因此正确的谱集是
 $$
 A_0^{\ker}
 =\left\{\alpha:\ \operatorname{rank}
-\begin{bmatrix}P0(\alpha)\\ \alpha X-B0\\ M\end{bmatrix}<d'\right\}.
+\begin{bmatrix}P_0^{\mathrm{red}}(\alpha)\\ \alpha X-B0\\ M\end{bmatrix}<d'\right\}.
 $$
 它等价于存在非零 `v` 同时满足三个方程。
 
-**为什么不能用旧的 `A_0`。** 若只用 `rank[P0(α);αX-B0]<d'`，会漏掉 `Mv=0`，下面的反例说明它确实过大：取 `d'=2,r0=1,r=2,a=1`，
-`P0(λ)=[λ,-1]`，`X=[[-1,0],[-1,0]]`，`B0=[[0,-1],[0,-1]]`，`M=[1,0]`。则 `B0` 是仿射线，`dim B0=1<2`；且 `rank[P0(λ);λX-B0]=1<2` 对所有 `λ` 成立（旧 `A_0=A^1`）。但取 `Y=[[1],[0]]`，`P(Y,λ)` 的前两行 `[λ,-1]`、`[-λ-1,1]` 的行列式为 `-1`，故 `rank P(Y,λ)=2` 对所有 `λ` 成立。旧 `A_0=A^1` 的“uniform bad”结论因此是假的。
+**为什么不能用旧的 `A_0`。** 若只用 `rank[P0^red(α);αX-B0]<d'`，会漏掉 `Mv=0`，下面的反例说明它确实过大：取 `d'=2,r0=1,r=2,a=1`，
+`P0(λ)=[λ,-1]`，`X=[[-1,0],[-1,0]]`，`B0=[[0,-1],[0,-1]]`，`M=[1,0]`（这里 `H=XV` 取 `V=I`，故 `P0^red=P0`）。则 `B0` 是仿射线，`dim B0=1<2`；且 `rank[P0(λ);λX-B0]=1<2` 对所有 `λ` 成立（旧 `A_0=A^1`）。但取 `Y=[[1],[0]]`，`P(Y,λ)` 的前两行 `[λ,-1]`、`[-λ-1,1]` 的行列式为 `-1`，故 `rank P(Y,λ)=2` 对所有 `λ` 成立。旧 `A_0=A^1` 的“uniform bad”结论因此是假的。
 
-`A_0^{\ker}` 是 `A^1` 的 Zariski 闭子集，故或有限，或等于 `A^1`。若 `A_0^{\ker}=A^1`，则对每个 `α` 存在非零 `v` 同时满足 `P0(α)v=0`、`(αX-B0)v=0`、`Mv=0`；于是对任意 `Y`，`(\alpha X-B0-YM)v=0` 且 `P0(α)v=0`，uniform bad 显然。以下设 `A_0^{\ker}` 有限。
+`A_0^{\ker}` 是 `A^1` 的 Zariski 闭子集，故或有限，或等于 `A^1`。若 `A_0^{\ker}=A^1`，则对每个 `α` 存在非零 `v` 同时满足 `P0^red(α)v=0`、`(αX-B0)v=0`、`Mv=0`；于是对任意 `Y`，`(\alpha X-B0-YM)v=0` 且 `P0^red(α)v=0`，uniform bad 显然。以下设 `A_0^{\ker}` 有限。
 
 **有限谱因子。** 令 `R=C[Y]`、`K=Frac(R)`，`f_1,…,f_s` 为全部 `d'` 阶子式。若所有 `f_j≡0`，则所有参数下所有谱值都秩下降，结论直接成立。否则在 `K[λ]` 中取 monic gcd
 $$
