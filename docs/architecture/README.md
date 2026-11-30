@@ -1,6 +1,6 @@
 # docs/architecture
 
-Six documents that describe the project as a whole.  They are part of the published tree: unlike
+Documents that describe the project as a whole.  They are part of the published tree: unlike
 `docs/development/`, they describe the current state, not a plan.
 
 | document | question it answers |
@@ -9,6 +9,7 @@ Six documents that describe the project as a whole.  They are part of the publis
 | [PAPER_DEPENDENCIES.md](PAPER_DEPENDENCIES.md) | which paper uses which result of another — separately as *mathematics* and as *Lean imports* (they are not the same graph) |
 | [MATHEMATICAL_NOTATION.md](MATHEMATICAL_NOTATION.md) | the global symbols (input data, reduction objects, problem names), and where each appears |
 | [FORMALIZATION_SCOPE.md](FORMALIZATION_SCOPE.md) | for each main result, which of `Formal / Partial / Conditional / Paper-only / Research / Computational` it is, and the evidence |
+| [ALGORITHM_IMPLEMENTATION_STATUS.md](ALGORITHM_IMPLEMENTATION_STATUS.md) | the papers' algorithms against the actually runnable programs: what is complete, what is three-valued, what has no program at all |
 | [LEAN_ARCHITECTURE.md](LEAN_ARCHITECTURE.md) | what each directory is for, which import directions are allowed, and the four-file split of `MainTheorems` / `Claims` / `ClaimsCheck` / `Audit` |
 | [VERIFICATION_POLICY.md](VERIFICATION_POLICY.md) | what each kind of computational evidence can and cannot show |
 

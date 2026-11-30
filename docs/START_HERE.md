@@ -29,7 +29,9 @@ Papers III and IV are not in this repository.
 2. `docs/architecture/RESEARCH_MAP.md` — what each paper solves, and the relation between them.
 3. `docs/architecture/FORMALIZATION_SCOPE.md` — which result is `Formal`, `Partial`, `Conditional`,
    `Paper-only`, `Research` or `Computational`.
-4. The paper you care about (`paper/*.tex`, or the PDF beside it).
+4. `docs/architecture/ALGORITHM_IMPLEMENTATION_STATUS.md` — which algorithm has a runnable program,
+   and which only has a paper proof or a Lean skeleton.
+5. The paper you care about (`paper/*.tex`, or the PDF beside it).
 5. `docs/paper_i/GUIDE.md` — the mathematics of Paper I for a reader who does not know Lean.
 6. `Q1Paper/PaperI/CLAIMS.md` — one row per paper item, with the declaration that proves it and its
    status.  It is generated, and CI checks it (`ClaimsCheck.lean` is one `#check` per row).

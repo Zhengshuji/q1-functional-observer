@@ -33,3 +33,7 @@ scripts/local/
 # Development log: records how the work was done, not what it establishes (CONVENTIONS SS1).
 # Kept in the working copy only; git history up to d19e8f3 still has it.
 docs/PAPER_II_LEAN_PLAN.md
+
+# latexmk bookkeeping (build products, not sources)
+*.fdb_latexmk
+*.fls

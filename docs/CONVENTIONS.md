@@ -116,6 +116,7 @@ Each document has one job and says so where it is listed:
 | `docs/architecture/PAPER_DEPENDENCIES.md` | mathematical dependencies versus Lean imports |
 | `docs/architecture/MATHEMATICAL_NOTATION.md` | the global symbols, and where they appear |
 | `docs/architecture/FORMALIZATION_SCOPE.md` | which result is in which state |
+| `docs/architecture/ALGORITHM_IMPLEMENTATION_STATUS.md` | the papers' algorithms against the runnable programs |
 | `docs/architecture/LEAN_ARCHITECTURE.md` | the directory contract and the import rules |
 | `docs/architecture/VERIFICATION_POLICY.md` | what each kind of evidence can and cannot show |
 | `docs/paper_i/GUIDE.md` | Paper I's mathematics, for a reader who does not know Lean |

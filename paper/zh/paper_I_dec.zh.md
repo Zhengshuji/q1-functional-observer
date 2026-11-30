@@ -2,7 +2,7 @@
 
 *Deciding functional observer feasibility: compression, certificates, and parameterized algorithms*
 
-> 本文是 Paper I 的汇报版中文整理，**以本 md 为准**（tex 已停止维护，仅作存档）：结论与编号沿用原稿，证明只保留思路，Lean 声明见各条；新增或修正的内容会标在文中。
+> 本文是 Paper I 的中文汇报版，**以英文 `paper/paper_I_dec.tex` 与对应 PDF 为准**：结论、编号、假设与限定均跟随英文稿，证明只保留思路，Lean 声明见各条；英文稿更新时本文在同一 commit 同步，或在本节标注 stale。新增或修正的内容会标在文中。
 
 ## 一、概述
 

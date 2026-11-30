@@ -34,6 +34,7 @@ EXCLUDE_DOCS: tuple[str, ...] = ()
 PATH_RE = re.compile(r"^Q1Paper/\S+\.lean$")
 MODULE_TOKEN_RE = re.compile(r"([A-Za-z0-9_./-]+)\.lean\b")
 LEAN_PATH_RE = re.compile(r"(Q1Paper/[A-Za-z0-9_./-]+\.lean)")
+PY_PATH_RE = re.compile(r"((?:scripts|verification)/[A-Za-z0-9_./-]+\.py)")
 DOC_REF_RE = re.compile(r"`([A-Za-z][\w'.]*)`")
 TEX_TT_RE = re.compile(r"\\texttt\{((?:[^{}]|\{[^{}]*\})*)\}")
 TEX_REF_RE = re.compile(r"\\(?:eq)?ref\{([^}]*)\}")
@@ -98,8 +99,8 @@ def main() -> int:
         text = doc.read_text(encoding="utf-8")
 
         # a full repository path must exist
-        for path in sorted(set(LEAN_PATH_RE.findall(text))):
-            if path not in module_paths:
+        for path in sorted(set(LEAN_PATH_RE.findall(text)) | set(PY_PATH_RE.findall(text))):
+            if path not in module_paths and not (ROOT / path).exists():
                 issues.append(f"{rel}: names the path {path}, which does not exist")
 
         # a bare `X.lean` mention must name some module
@@ -135,7 +136,11 @@ def main() -> int:
         for raw in sorted(set(TEX_TT_RE.findall(text))):
             name = (raw.replace(r"\_", "_").replace(r"\allowbreak{}", "")
                        .replace("$", "").replace(r"\mathbb{C}", "\u2102").strip())
-            if "_" not in name or "/" in name or name.endswith((".py", ".lean")):
+            if name.endswith(".py") and name.startswith(("scripts/", "verification/")):
+                if not (ROOT / name).exists():
+                    issues.append(f"{rel}: names the script {name}, which does not exist")
+                continue
+            if "_" not in name or "/" in name or name.endswith(".lean"):
                 continue
             if name not in by_short and name not in decls:
                 issues.append(f"{rel}: names {name}, which is not a declared name")

@@ -515,9 +515,9 @@ $$
 
 ### 6.6 形式化落点（Lean）
 
-**已落地的部分。** 随正文更新新增了 `Q1Paper/PaperII/FindLift.lean`，提供三个要素级声明：`exists_generalizedInverse`（秩分解给出广义逆，含秩为零）、`lift_chart_coordinates`（提升后的矩阵等式）、`affine_lift_sharedDenominator`（清分母与仿射提升交换），并已进入 `ClaimsCheck` 与 `Audit`。
+**已落地的部分。** 随正文更新新增了 `Q1Paper/PaperII/Algorithms/FIND/Lift.lean`，提供三个要素级声明：`exists_generalizedInverse`（秩分解给出广义逆，含秩为零）、`lift_chart_coordinates`（提升后的矩阵等式）、`affine_lift_sharedDenominator`（清分母与仿射提升交换），并已进入 `ClaimsCheck` 与 `Audit`。
 
-**尚未落地的部分。** 仓库里已有 `Q1Subspace.pi1/pi2/piLam`、`graphMap/graphExt` 与 `graphExt_pi1`、`graphExt_pi2_le`、`graphExt_piLam`、`graphExt_feasible`（`Q1Paper/PaperII/GraphExtension.lean`），6.2 的引理 C 正好是这条链的推广：把一维 $\mathcal B=\operatorname{span}\{b\}$ 换成任意子空间。建议新增一个模块，接口按下列顺序：
+**尚未落地的部分。** 仓库里已有 `Q1Subspace.pi1/pi2/piLam`、`graphMap/graphExt` 与 `graphExt_pi1`、`graphExt_pi2_le`、`graphExt_piLam`、`graphExt_feasible`（`Q1Paper/PaperII/Tightness/GraphConstruction/Main.lean`），6.2 的引理 C 正好是这条链的推广：把一维 $\mathcal B=\operatorname{span}\{b\}$ 换成任意子空间。建议新增一个模块，接口按下列顺序：
 
 | 顺序 | 接口 | 内容 | 依赖 |
 |---|---|---|---|
@@ -532,7 +532,7 @@ $$
 
 第 7 条接上 PBH 与 Kalman 判据需要可控性理论（`Module.End`、`LinearMap.range` 的迭代、`Matrix` 的秩），这是本仓库目前没有的部分，按"只形式化关键核心"的原则可以暂缓；第 8 条只是维数记账，最省力。
 
-**状态。** 上表接口尚未编译（本地暂缺 Lean 工具链，待 CI 或具备环境时落地）。也不该把 6.2–6.3 全部 Lean 化：按"只形式化关键核心"的原则，只有"关系表示 + 维数记账"这一层值得先做；引理 1 的提升部分已由 `FindLift.lean` 覆盖。
+**状态。** 上表接口尚未编译（本地暂缺 Lean 工具链，待 CI 或具备环境时落地）。也不该把 6.2–6.3 全部 Lean 化：按"只形式化关键核心"的原则，只有"关系表示 + 维数记账"这一层值得先做；引理 1 的提升部分已由 `Algorithms/FIND/Lift.lean` 覆盖。
 
 **与正文的关系。** 6.1 与 6.4 的结论已并入正文（4.2 改用图册坐标，引理 1 与推论 6 给位界）；6.2 的关系表示与 6.3 的 excess 分层仍是论文外的推导，不改变命题 1–3、定理 4、推论 5–6 的陈述。
 

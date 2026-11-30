@@ -828,7 +828,7 @@ $U^\ast$ is compatible, and $U^\ast$ is \emph{feasible}: with rows $e_1,e_2,e_1+
 G'=\begin{pmatrix}0&0&0&0\\0&0&0&0\\2&1&0&0\end{pmatrix},
 \]
 the gcd of the $18$ $2$-minors of $\lambda H-HZ''-G'$ is a nonzero constant (exact rational
-computation, \texttt{verification/ci/c804\_paperV\_noclose.py}). Thus $\mathcal B$ is not closed in
+computation, \texttt{verification/tests/paper\_v/nonclosedness.py}). Thus $\mathcal B$ is not closed in
 $\mathrm{Gr}(d',k)$: $\overline{\mathcal B}\supsetneq\mathcal B$, and the feasible set is not open.
 \end{example}
 
@@ -1108,7 +1108,7 @@ rational scripts: the fibre's membership system is solved completely, the minors
 symbolically over $\mathbb Q$ and the gcd is taken in $\mathbb Q[\lambda]$, all on the compressed data
 $(H,Z'',T)$. The realisation of the first example as an original $(A,C,L_0,L)$, and the check of
 (\ref{eq:fivea})--(\ref{eq:fiveb}) there, are recorded in the research repository rather than in
-`verification/fibre.py`. The classification experiments that suggested Theorem~\ref{thm:factor} and the
+\texttt{verification/checkers/paper\_v/fibre.py}. The classification experiments that suggested Theorem~\ref{thm:factor} and the
 counterexample of Example~\ref{ex:thin} are recorded as such; they are not used as evidence for
 any statement in this paper.
 
