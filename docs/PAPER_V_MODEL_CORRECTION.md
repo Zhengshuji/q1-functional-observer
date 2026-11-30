@@ -210,9 +210,9 @@ $$
 
 ## 9. GPT 终审
 
-2026-11-30：按初审意见补上 `I^\circ` 的 `Mv≠0` 限制、`a=0` 分支、`g=1` 的 Bézout 矛盾、全零子式分支与清分母后的 monic 特殊化。ChatGPT 终审回复：
+2026-11-30：按初审意见补上 `I^\circ` 的 `Mv≠0` 限制、`a=0` 分支、`g=1` 的 Bézout 矛盾、全零子式分支与清分母后的 monic 特殊化；又按终审把固定行 pencil 改为 `P_0^{\\mathrm{red}}=(\\alpha H_0-H_{A,0})V^+`，并同步论文摘要。ChatGPT 终审回复：
 
-> 可以进入 Lean。Theorem 13′ 未发现数学漏洞。
+> 论文修正通过，可以进入 Lean。
 
 论文 `paper/paper_V_fibre.tex` 已加入 `§ Model correction`（Theorem 2′/13′、反例、`A_0^{\ker}`）。
 下一步按修正后的固定行模型继续 Lean。
