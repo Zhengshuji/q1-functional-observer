@@ -38,6 +38,7 @@ lake build Q1Paper.PaperV.Research.All
 lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRow
 lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRowFibre
 lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRowFibreDim
+lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRowA0ker
 lake env lean Q1Paper/PaperV/ClaimsCheck.lean
 lake build Q1Paper.PaperV.Read.All
 lake env lean Q1Paper/PaperV/Audit.lean > "$TMP/paperV_audit.log"

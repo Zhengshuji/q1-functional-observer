@@ -177,6 +177,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Dimension.lean` | 5 | 0 | — | subspace `S` has dimension `q * dim S`**. |
 | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Fibre/Fibre.lean` | 6 | 0 | — | §II, Theorem 2 (**the fibre is a coset of `T ⊓ U`**). |
 | `Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean` | 4 | 0 | — | `A0^ker = A^1 ⇒ uniform badness`. |
+| `Q1Paper/PaperV/Models/PrescribedRows/FixedRowA0ker.lean` | 4 | 0 | — | * `mem_A0ker_iff_not_injective` — iff the map is not injective. |
 | `Q1Paper/PaperV/Models/PrescribedRows/FixedRowFibre.lean` | 5 | 0 | — | §V-E, Theorem 28 (**the fixed-row fibre**). |
 | `Q1Paper/PaperV/Models/PrescribedRows/FixedRowFibreDim.lean` | 4 | 0 | — | §V-E, Theorem 28 (**the dimension of the fixed-row fibre**: `r · dim(T ⊓ U)`). |
 | `Q1Paper/PaperV/Read/All.lean` | 0 | 0 | — | Reading entry point of Paper V: §II (the fibre) and §III (the specialisation lemma). |
