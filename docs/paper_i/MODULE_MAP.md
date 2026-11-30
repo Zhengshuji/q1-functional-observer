@@ -38,7 +38,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Algorithms/FixedOrder/Claim14Bases.lean` | 25 | 5 | Claim 14 | with the explicit bound `bitLenRat <= tauM M tau`. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/FixedOrder.lean` | 1 | 1 | — | H_A = G B for some unconstrained G. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/PivotChart/PivotChartData.lean` | 2 | 0 | — | of the paper assumes is invisible to a consumer. |
-| `Q1Paper/PaperI/Algorithms/FixedOrder/PivotChart/PivotFactorization.lean` | 2 | 0 | — | conclusion, so a consumer cannot see the normalisation the chart uses. |
+| `Q1Paper/PaperI/Algorithms/FixedOrder/PivotChart/PivotFactorization.lean` | 3 | 0 | — | recover `B` from the data. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean` | 10 | 0 | — | which dominates `β log β log log β (sD)^{O(N)}` (using `log β ≤ β`, `log log β ≤ β`). |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarParams.lean` | 20 | 5 | Theorem 1 | never occur, so "the Renegar cost of the chart" is not a function of the chart. |
 | `Q1Paper/PaperI/Algorithms/FixedOrder/Thm1Bite.lean` | 10 | 5 | — | so the stated bound no longer reflects the coefficient bit length at all. |
