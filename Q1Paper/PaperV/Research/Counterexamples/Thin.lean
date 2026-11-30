@@ -28,8 +28,8 @@ The exact statement requested in the task,
 
 ## Task B: the `Z'' = e₀ e₂ᵀ` thin-stratum example
 
-Work in `V = Fin 4 → ℂ`, with standard basis vectors `e₀, e₁, e₂, e₃` (`stdE 0`, ...,
-`stdE 3`).  For `s t u : ℂ` put
+Work in `V = Fin 4 → ℂ`, with standard basis vectors `e₀, e₁, e₂, e₃` (`stdE4 0`, ...,
+`stdE4 3`).  For `s t u : ℂ` put
 
 * `v(s,t,u) = s • e₀ + (1 + t) • e₁ + e₂ + u • e₃`,
 * `U(s,t,u) = span {e₀, v(s,t,u)}`,
@@ -118,27 +118,27 @@ theorem literal_pointwise_form_false :
 /-! ### Task B: the explicit `Z'' = e₀ e₂ᵀ` counterexample -/
 
 /-- The standard basis vector `eᵢ` of `V = Fin 4 → ℂ`. -/
-noncomputable def stdE (i : Fin 4) : Fin 4 → ℂ := Pi.single i 1
+noncomputable def stdE4 (i : Fin 4) : Fin 4 → ℂ := Pi.single i 1
 
 /-- `v(s,t,u) = s • e₀ + (1 + t) • e₁ + e₂ + u • e₃`. -/
 noncomputable def stdV (s t u : ℂ) : Fin 4 → ℂ :=
-  s • stdE 0 + (1 + t) • stdE 1 + stdE 2 + u • stdE 3
+  s • stdE4 0 + (1 + t) • stdE4 1 + stdE4 2 + u • stdE4 3
 
 /-- `U(s,t,u) = span {e₀, v(s,t,u)}`. -/
 noncomputable def thinU (s t u : ℂ) : Submodule ℂ (Fin 4 → ℂ) :=
-  Submodule.span ℂ {stdE 0, stdV s t u}
+  Submodule.span ℂ {stdE4 0, stdV s t u}
 
 /-- `T = span {e₀, e₁}`. -/
 noncomputable def thinT : Submodule ℂ (Fin 4 → ℂ) :=
-  Submodule.span ℂ {stdE 0, stdE 1}
+  Submodule.span ℂ {stdE4 0, stdE4 1}
 
 /-- The sum `U(s,t,u) + T` is the span of `{e₀, e₁, v(s,t,u)}`; this is the subspace appearing
 in the compatibility condition `U Z'' ⊆ U + T` (with `Z'' = e₀ e₂ᵀ`, so `U Z'' = span {e₂}`). -/
 theorem sup_thinU_thinT_eq_span (s t u : ℂ) :
     thinU s t u ⊔ thinT =
-      Submodule.span ℂ ({stdE 0, stdE 1, stdV s t u} : Set (Fin 4 → ℂ)) := by
-  have hset : ({stdE 0, stdV s t u} ∪ {stdE 0, stdE 1} : Set (Fin 4 → ℂ)) =
-      {stdE 0, stdE 1, stdV s t u} := by
+      Submodule.span ℂ ({stdE4 0, stdE4 1, stdV s t u} : Set (Fin 4 → ℂ)) := by
+  have hset : ({stdE4 0, stdV s t u} ∪ {stdE4 0, stdE4 1} : Set (Fin 4 → ℂ)) =
+      {stdE4 0, stdE4 1, stdV s t u} := by
     ext x
     simp only [Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff]
     tauto
@@ -150,22 +150,22 @@ of `e₂` and `e₃`: from `e₂ = α • e₀ + β • e₁ + γ • v` one get
 and `γ u = 0` (coefficient of `e₃`).  Conversely `u = 0` gives
 `e₂ = (-s) • e₀ + (-(1+t)) • e₁ + 1 • v(s,t,0)`. -/
 theorem thinE2_mem_sup_iff (s t u : ℂ) :
-    stdE 2 ∈ thinU s t u ⊔ thinT ↔ u = 0 := by
+    stdE4 2 ∈ thinU s t u ⊔ thinT ↔ u = 0 := by
   rw [sup_thinU_thinT_eq_span, Submodule.mem_span_triple]
   constructor
   · rintro ⟨a, b, c, h⟩
     have h2 : c = 1 := by
       have := congrFun h 2
-      simpa [stdE, stdV] using this
+      simpa [stdE4, stdV] using this
     have h3 : c * u = 0 := by
       have := congrFun h 3
-      simpa [stdE, stdV] using this
+      simpa [stdE4, stdV] using this
     rw [h2] at h3
     simpa using h3
   · intro hu
     refine ⟨-s, -(1 + t), 1, ?_⟩
     funext i
-    fin_cases i <;> simp [stdE, stdV, hu]
+    fin_cases i <;> simp [stdE4, stdV, hu]
 
 end Q1Paper.PaperV
 

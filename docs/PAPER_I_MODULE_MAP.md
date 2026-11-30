@@ -174,8 +174,8 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/Read/All.lean` | 0 | 0 | — | Reading entry point of Paper V: §II (the fibre) and §III (the specialisation lemma). |
 | `Q1Paper/PaperV/Read/S01_Fibre.lean` | 0 | 0 | — | rename breaks the build instead of silently rotting the map. |
 | `Q1Paper/PaperV/Read/S02_Criterion.lean` | 0 | 0 | — | §III  The criterion: the specialisation lemma. |
-| `Q1Paper/PaperV/Research/All.lean` | 0 | 0 | — | The build entry for Paper V's **research** modules — the Theorem 13 chart route. |
-| `Q1Paper/PaperV/Research/Counterexamples/All.lean` | 0 | 0 | — | file and `Research/All.lean` separately. |
+| `Q1Paper/PaperV/Research/All.lean` | 0 | 0 | — | counterexample certificates. |
+| `Q1Paper/PaperV/Research/Counterexamples/DiagonalComponents.lean` | 28 | 0 | — | Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case). |
 | `Q1Paper/PaperV/Research/Counterexamples/Rho.lean` | 46 | 0 | — | `bad at some λ  ⟹  ∃ λ ∈ spec(Z), ρ(λ) < d'`. |
 | `Q1Paper/PaperV/Research/Counterexamples/Thin.lean` | 10 | 0 | — | touched or imported beyond `Mathlib`. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Charts/AwayChart.lean` | 14 | 0 | — | elements of `Away hw`, and their evaluation at a point with `hw ≠ 0`. |
@@ -197,7 +197,6 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/Dependence.lean` | 3 | 0 | — | since `q > d'` and `a ≤ d'`, `N < qa`, so the `qa` image coordinates are algebraically dependent. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/EliminationProduct.lean` | 2 | 0 | — | polynomials have a nonzero product, and the product vanishes wherever one factor vanishes. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Elimination/ImageCoordRing.lean` | 4 | 0 | — | * `trdeg_imageCoordRing_le`. |
-| `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/DiagonalComponents.lean` | 27 | 0 | — | Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case). |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/IncidenceFiberDim.lean` | 3 | 0 | — | combination `Y * w` vanishes has dimension `q * (a - 1)`. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/MvDetDegree.lean` | 1 | 0 | — | determinant has total degree at most `#N * D`. |
 | `Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/QuotientRank.lean` | 12 | 0 | — | finite-dimensional linear algebra over `ℂ`. |

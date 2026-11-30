@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Q1Paper/PaperV/Research/Theorem13/ExpandedModel/Incidence/DiagonalComponents.lean
+# Q1Paper/PaperV/Research/Counterexamples/DiagonalComponents.lean
 
 Lean certificate for assertion **805** of the Q1 project (Paper V, simple-spectrum diagonal case).
 This is **not** the full THIN-FEAS theorem; it isolates the linear-algebra core that 805 asserts.

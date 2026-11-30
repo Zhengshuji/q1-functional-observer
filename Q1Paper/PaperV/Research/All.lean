@@ -1,3 +1,6 @@
+import Q1Paper.PaperV.Research.Counterexamples.DiagonalComponents
+import Q1Paper.PaperV.Research.Counterexamples.Rho
+import Q1Paper.PaperV.Research.Counterexamples.Thin
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Charts.AwayChart
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Charts.AwayEval
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Charts.ChartCover
@@ -17,7 +20,6 @@ import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Elimination.ChartEliminat
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Elimination.Dependence
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Elimination.EliminationProduct
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Elimination.ImageCoordRing
-import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Incidence.DiagonalComponents
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Incidence.IncidenceFiberDim
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Incidence.MvDetDegree
 import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Incidence.QuotientRank
@@ -25,23 +27,20 @@ import Q1Paper.PaperV.Research.Theorem13.ExpandedModel.Incidence.QuotientRank
 /-!
 Q1Paper/PaperV/Research/All.lean
 
-The build entry for Paper V's **research** modules — the Theorem 13 chart route.
-
-The two counterexamples are built separately, by
-`Q1Paper/PaperV/Research/Counterexamples/All.lean`: `Thin.lean` and
-`Incidence/DiagonalComponents.lean` both declare `stdE` in `Q1Paper.PaperV`, so importing
-them into one environment fails (`environment already contains 'Q1Paper.PaperV.stdE.eq_1'`).
-Each compiles on its own; the duplicate is a known defect, not something this file hides.
+The build entry for every **research** module of Paper V: the Theorem 13 chart route and the three
+counterexample certificates.
 
 This file is deliberately separate from `Q1Paper/PaperV/MainTheorems.lean`:
 
-* `MainTheorems` imports the **formal chain** only, and `Audit.lean` audits exactly that
-  chain (79 declarations).  A module reached only from here is not covered by that audit,
-  and must not be described as if it were.
-* Research here means *not yet part of the paper's theorem chain*: the files exist, they
-  compile, and they contain real lemmas, but they are not (yet) cited by a paper theorem
-  whose statement the audit covers.
+* `MainTheorems` imports the **formal chain** only, and `Audit.lean` audits exactly that chain
+  (79 declarations).  A module reached only from here is not covered by that audit, and must not be
+  described as if it were.
+* Research here means *not yet part of the paper's theorem chain*: the files exist, they compile,
+  and they contain real lemmas, but they are not (yet) cited by a paper theorem whose statement the
+  audit covers.
 
-Before this file existed, CI and `scripts/check.sh` each listed the module names by hand,
-which is why a rename could break one of them without the other noticing.
+The two counterexamples used to clash with `Incidence/DiagonalComponents.lean` on the name `stdE`
+(both in `Q1Paper.PaperV`), which is why there used to be two aggregate files.  `Thin.lean` now
+calls its basis `stdE4`, `DiagonalComponents.lean` sits with the other certificates, and one entry
+suffices.
 -/
