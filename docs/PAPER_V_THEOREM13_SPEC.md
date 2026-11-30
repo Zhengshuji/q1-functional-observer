@@ -1,3 +1,4 @@
+> **关键模型更正（2026-11-30）：** Paper V 的 `q` 是总行数，包含固定 `L_0` 的 `r0` 行；Theorem 2/13 的 `q a` 维纤维是“全部 q 行自由”的扩大模型。它不能直接用于原始固定 `L_0` 问题；反例与修正纤维见 [PAPER_V_MODEL_CORRECTION.md](PAPER_V_MODEL_CORRECTION.md)。在模型修正前，本文档中的 Theorem 13 Lean 目标只覆盖扩大模型，不得声称为原始问题证明。
 # Theorem 13 proof specification (paper-level; Lean bridge status)
 
 > This file records the exact mathematical interfaces needed to finish Theorem 13 in Lean.
