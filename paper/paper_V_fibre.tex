@@ -906,12 +906,15 @@ Thm.~\ref{thm:no} (infeasibility) & conditional & $q>d'$ + common direction \\
 Prop.~\ref{prop:drop}, \ref{prop:dependence} & proved & sufficient conditions \\
 Thm.~\ref{thm:regime} (regime) & conditional & $d'+\tau-k\ge s$, $d'\ge\dim U_0$, $q>d'$; sampling within a stratum \\
 Thm.~\ref{thm:t1} ($\tau=1$) & conditional & $a\ge1$; invariant subspaces finite \\
+Thm.~\ref{thm:fibre-fixed} (fixed-row fibre) & proved & prescribed $L_0$; dimension $r\,a=(q-r_0)a$; needs $G_0\in T^{r_0}$ and $H_0Z''+G_0\in U^{r_0}$ \\
+Thm.~\ref{thm:factor-fixed} (fixed-row factor) & proved & $d'\ge1$, $r\ge1$, $\dim\mathcal B_0<r$; the counterexample in \S\ref{sec:model-correction} violates the last hypothesis \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The three theorems that are not machine-checked in the artifact (13, 12/14 and 15 in the numbering
-above) are exactly the ones whose proofs use the geometry of the Grassmannian rather than linear
+The theorems that are not machine-checked in the artifact (13, 12/14 and 15 in the numbering
+above, together with the fixed-row 28 and 29 stated in \S\ref{sec:model-correction}) are exactly the
+ones whose proofs use the geometry of the Grassmannian rather than linear
 algebra; the split, including the steps that remain paper-side, is recorded in the artifact's
 documentation. Theorem~\ref{thm:criterion} is the boundary case: its sufficiency direction, its
 specialisation lemma, its root step, the Gauss step from the gcd over $\mathbb C(\mathbf y)[\lambda]$ to a
@@ -991,8 +994,10 @@ of $Y$ at which every point drops rank, equivalently $g\in\mathbb C[\lambda]$.
 If $a=0$ then $T\cap U=0$, so the fixed-row fibre is a single point $Y_0$ by Theorem~\ref{thm:fibre-fixed}; pointwise badness at $Y_0$ gives $\lambda_0$ with $\operatorname{rank}(\lambda_0X-B_0-Y_0M_{\mathrm{dir}})<d'$, which already is uniform badness because the fibre has only that point, and we are done.  Assume therefore $a\ge1$.
 Let
 $$
-\mathcal I^\circ=\{(Y,\alpha,[v]):\ (\alpha,[v])\in\mathcal B_0,\ M_{\mathrm{dir}}v\ne0,\
-(\alpha X-B_0-Y\,M_{\mathrm{dir}})v=0\}.
+\begin{aligned}
+\mathcal I^\circ=\{&(Y,\alpha,[v]):\ (\alpha,[v])\in\mathcal B_0,\ M_{\mathrm{dir}}v\ne0,\\
+&(\alpha X-B_0-Y\,M_{\mathrm{dir}})v=0\}.
+\end{aligned}
 $$
 For fixed $(\alpha,[v])\in\mathcal B_0$ with $M_{\mathrm{dir}}v\ne0$, each free row gives one independent
 non-trivial linear condition on its $a$ coordinates, so the fibre over $(\alpha,[v])$ has dimension
