@@ -38,7 +38,7 @@ product with the system matrix reduces the free rows to a subspace of a compress
 which the two conditions become a row-space inclusion and the constant rank of a pencil. On this
 reduction we build a finite algebraic certificate for the spectral condition, compressed by
 Cauchy--Binet to a Gram matrix whose size is governed by $\ell=\operatorname{rank}(AN)$ rather than by
-the number of maximal minors, so no maximal minor is enumerated. Two bounds follow: $\mathcal L^{O(q^2)}$
+the number of maximal minors of the original pencil, so those are never enumerated. Two bounds follow: $\mathcal L^{O(q^2)}$
 bit operations for every fixed order $q$, and
 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ bit operations, fixed-parameter
 in $\ell$, which does not involve the number $r$ of free rows, unlike the coordinate count
@@ -86,8 +86,8 @@ $\ell=\operatorname{rank}(AN)$, which does not involve $r$, while the polynomial
 the whole input length; we do not claim that $\ell$ is the only parameter that could control the cost,
 only that the exponential factor is independent of $r$ (Section~\ref{sec:fpt}).
 The spectral condition becomes a finite algebraic certificate, compressed by Cauchy--Binet to a matrix
-of size controlled by $\ell$, so that no maximal minor is enumerated and the fixed-order algorithm
-needs no chart enumeration; the fixed-parameter algorithm does enumerate charts, but at most
+of size controlled by $\ell$, so that the maximal minors of the original pencil are never
+enumerated and the fixed-order algorithm needs no chart enumeration; the fixed-parameter algorithm does enumerate charts, but at most
 $4^{\ell}$ of them (Section~\ref{sec:certificate}). At fixed order, $\mathrm{DEC}(q)$ is decided in
 $\mathcal L^{O(q^2)}$ bit operations (Section~\ref{sec:fixedq}); in the parameter $\ell$, $\mathrm{DEC}$
 is decided in $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$ bit operations,
@@ -109,7 +109,7 @@ $CA$. The integer $p$ in the order range \eqref{eq:range} is this rank.
 
 Consider the linear time-invariant system
 \begin{equation*}
-\dot{x}=Ax+Bu,\quad y=Cx,\quad z=L_0x,
+\dot{x}=Ax,\quad y=Cx,\quad z=L_0x,
 \end{equation*}
 where $A\in\mathbb Q^{n\times n}$, $C\in\mathbb Q^{p\times n}$ and
 $L_0\in\mathbb Q^{r_0\times n}$.
@@ -1095,11 +1095,14 @@ We therefore assume $p\le n$ in what follows. Renegar's Part II bit bound
 \end{equation}
 for integer-coefficient input, where $N_{\rm var},s,D,\beta$ are the number of real variables, the number of
 polynomials, the maximum degree and the maximum coefficient bit length. Only $(sD)^{O(N_{\rm var})}$ is
-exponential; the dependence on $\beta$ is polynomial in $\log\beta$. We apply \eqref{eq:rengar} in the
+exponential; the factor $\beta\log\beta\log\log\beta$ is $\widetilde O(\beta)$, i.e.\ near-linear in
+$\beta$, and $\beta=\operatorname{poly}(\mathcal L)$ by Claim~\ref{lem:coeff}, so the coefficient-size
+contribution is polynomial in the input length. We apply \eqref{eq:rengar} in the
 following normalization, used throughout: every system is cleared of denominators (the solution set
 and the degree are unchanged and $\beta$ is inflated by the common denominator only); equations and
-inequalities count once each in $s$; a strict $g>0$ is replaced by $g\ge\varepsilon$ with one fresh
-variable $\varepsilon>0$, adding at most $s$ variables and leaving $s,D$ fixed; and the bound covers
+inequalities count once each in $s$; a strict $g>0$ is normalised as $f>0\iff\exists u:\ fu^2=1$,
+which adds one variable and one equation per strict inequality --- the systems below contain at most
+two, so $N_{\rm var}$ grows by at most two while $s$ and $D$ are unchanged; and the bound covers
 the decision only, the construction being accounted for by Claims~\ref{lem:rationalbasis}
 and~\ref{lem:coeff}.
 
@@ -1804,17 +1807,22 @@ over $q=r_0,\dots,\min(Q,n)$, which is a reduction of the same kind; hence $\mat
 \begin{cor}\label{cor:time}
 For every $r\ge0$, the decision time in the bit model satisfies
 \begin{equation*}
-T\le\min\bigl\{\mathcal L^{O(q^2)},\
-\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)\bigr\}.
+T\le
+\begin{cases}
+\operatorname{poly}(\mathcal L), & r=0,\\[2pt]
+\min\bigl\{\mathcal L^{O(q^2)},\
+\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)\bigr\}, & r\ge1.
+\end{cases}
 \end{equation*}
 \end{cor}
 
 \begin{proof}
-By \eqref{eq:fpt-l} and the bound of Theorem~\ref{thm:fixedq}, and since both algorithms decide the
-same language, the smaller bound applies.
-The exponent in the second bound does not shrink when $r=0$, since $\ell$ does not involve $r$; what
-happens for $r=0$ is that Section~\ref{sec:zero} supplies a third algorithm, of cost
-$\operatorname{poly}(\mathcal L)$, so the minimum in the statement is polynomial there.
+For $r=0$, Proposition~\ref{prop:zero} decides the problem in $\operatorname{poly}(\mathcal L)$ bit
+operations (Section~\ref{sec:zero}).  For $r\ge1$, Algorithm~\ref{alg:fixed-q} and
+Algorithm~\ref{alg:fpt} decide the same language, so the smaller of the bound \eqref{eq:fpt-l} and
+that of Theorem~\ref{thm:fixedq} applies.  The exponent of the second bound does not shrink at $r=0$
+($\ell$ does not involve $r$), which is why the two cases are stated separately: the polynomial
+bound at $r=0$ comes from Proposition~\ref{prop:zero}, not from the displayed minimum.
 \end{proof}
 
 

@@ -8,7 +8,7 @@
 
 **问题。** 给定线性系统 $\dot x=Ax$、$y=Cx$、指定的观测器行 $L_0$ 与阶 $q$，问是否存在自由分块 $R$，使 $L=[L_0;R]$ 同时满足两条秩条件：(1) 代数条件（行包含），(2) 谱条件（束 $\lambda L-LA$ 常秩）。这就是判定问题 $\mathrm{DEC}$；它的优化版（最小阶）与构造版在姊妹篇中处理。已有工作 [1–4] 给出了完整刻画，但没有给出任何运行时间界或位复杂度界：它们用 Grassmann 坐标卡逐个检验条件，每张卡有 $(n-p-q)(q-r)$ 个参数，而卡数随 $n$ 增长，所以既不能推出固定阶下的多项式时间，也给不出一个能控制代价的量。
 
-**做法（一条链）。** 两条条件只通过 $L$ 与 $LA$ 在公共核 $K_0=\ker[C;CA]$ 上的限制起作用，得到压缩块 $H=LN$、$H_A=LAN$；两条条件于是变成"行包含 + 束 $\lambda H-H_A$ 常秩"。自由行进一步只通过子空间 $W=\operatorname{row}[H\ H_A]$ 起作用，未知量从 $r\times n$ 的 $R$ 变成一个满足 $W_0\subseteq W\subseteq\mathcal T$ 的 $W$。谱条件（逐点秩条件）再用极大子式的最大公因式表示，化归为一次线性系统相容性，最终化归为一个 $2\omega\times2\omega$ 的 Gram 矩阵条件；该 Gram 矩阵经 Cauchy–Binet 压缩后只由 $\ell=\operatorname{rank}(AN)$ 控制，与极大子式的个数无关，因此任何极大子式都不需要被枚举。
+**做法（一条链）。** 两条条件只通过 $L$ 与 $LA$ 在公共核 $K_0=\ker[C;CA]$ 上的限制起作用，得到压缩块 $H=LN$、$H_A=LAN$；两条条件于是变成"行包含 + 束 $\lambda H-H_A$ 常秩"。自由行进一步只通过子空间 $W=\operatorname{row}[H\ H_A]$ 起作用，未知量从 $r\times n$ 的 $R$ 变成一个满足 $W_0\subseteq W\subseteq\mathcal T$ 的 $W$。谱条件（逐点秩条件）再用极大子式的最大公因式表示，化归为一次线性系统相容性，最终化归为一个 $2\omega\times2\omega$ 的 Gram 矩阵条件；该 Gram 矩阵经 Cauchy–Binet 压缩后只由 $\ell=\operatorname{rank}(AN)$ 控制，与**原铅笔**极大子式的个数无关，因此那些极大子式不需要被枚举。
 
 **主要结论。**
 
@@ -447,7 +447,7 @@ $$
 \tag{25}
 $$
 
-其中 $N_{\rm var},s_{\rm pol},D_{\max},\beta$ 分别是实变量数、多项式数、最大次数与最大系数位长（原文记作 $s$、$D$）；只有 $(s_{\rm pol}D_{\max})^{O(N_{\rm var})}$ 一项是指数的，对 $\beta$ 的依赖是 $\log\beta$ 的多项式。该界全文按下述方式规范化应用：先清除分母（解集与次数不变，$\beta$ 只被公分母放大）；方程与不等式在 $s_{\rm pol}$ 中各计一次；严格式 $g>0$ 换成 $g\ge\varepsilon$ 并引入一个新变量 $\varepsilon>0$，至多增加 $s_{\rm pol}$ 个变量而保持 $s_{\rm pol},D_{\max}$ 不变；界只覆盖判定，构造由断言 13 与断言 15 计入。
+其中 $N_{\rm var},s_{\rm pol},D_{\max},\beta$ 分别是实变量数、多项式数、最大次数与最大系数位长（原文记作 $s$、$D$）；只有 $(s_{\rm pol}D_{\max})^{O(N_{\rm var})}$ 一项是指数的，而因子 $\beta\log\beta\log\log\beta$ 是 $\widetilde O(\beta)$，即关于 $\beta$ 近线性；由断言 15 有 $\beta=\operatorname{poly}(\mathcal L)$，故系数规模对输入长度的贡献是多项式的。该界全文按下述方式规范化应用：先清除分母（解集与次数不变，$\beta$ 只被公分母放大）；方程与不等式在 $s_{\rm pol}$ 中各计一次；严格式 $g>0$ 统一规范为 $f>0\iff\exists u:\ fu^2=1$，每条严格不等式增加一个变量与一个方程——下文各系统至多有两条，故 $N_{\rm var}$ 至多增加 2 而 $s_{\rm pol}$ 与 $D_{\max}$ 不变；界只覆盖判定，构造由断言 13 与断言 15 计入。
 
 由断言 4，可行的观测器对应一个子空间 $W$，满足 $W_0\subseteq W\subseteq\mathcal T$ 且 $\dim(W/W_0)\le r$；由断言 5，两个条件只依赖 $W$ 本身。断言 6 把可行的 $W$ 限制在 $\omega+1\le\dim W\le2\omega$ 内，第 3.3 节把 $\omega$ 界为 $\ell=\dim S=\operatorname{rank}(AN)$，注记 2 把所有对象放入 $\mathbb R^\ell$。算法 2 因此只对维数至多 $2\ell$ 的 Grassmann 流形的一个坐标卡与 $2\omega$ 个证书变量作量化，其中唯一的非多项式因子是 $\ell$，而由式 (10) 它不涉及 $r$。
 
@@ -672,11 +672,15 @@ $$
 对每个 $r\ge0$，位模型中的判定时间满足
 
 $$
-T\le\min\bigl\{\mathcal L^{O(q^2)},\
-\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)\bigr\}.
+T\le
+\begin{cases}
+\operatorname{poly}(\mathcal L), & r=0,\\[2pt]
+\min\bigl\{\mathcal L^{O(q^2)},\
+\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)\bigr\}, & r\ge1.
+\end{cases}
 $$
 
-> **思路**：由式 (26) 与定理 1 的界，两个算法判定同一语言，故较小的界适用；第二个界中的指数在 $r=0$ 时并不缩小，因为 $\ell$ 不涉及 $r$，但第 4.3 节此时提供第三个算法，其代价为 $\operatorname{poly}(\mathcal L)$，故最小值在 $r=0$ 时是多项式的。
+> **思路**：$r=0$ 由命题 4 在 $\operatorname{poly}(\mathcal L)$ 位运算内判定（第 4.3 节）；$r\ge1$ 时算法 1 与算法 2 判定同一语言，故取式 (26) 的界与定理 1 的界中较小者。第二个界的指数在 $r=0$ 时并不缩小（$\ell$ 不涉及 $r$），这正是要把两种情形分开陈述的原因：$r=0$ 的多项式界来自命题 4，而不是来自那个最小值。
 > **Lean**：论文层面，无对应声明。
 
 ## 五、结论与证据
