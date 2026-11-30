@@ -12,6 +12,7 @@ Documents that describe the project as a whole.  They are part of the published 
 | [ALGORITHM_IMPLEMENTATION_STATUS.md](ALGORITHM_IMPLEMENTATION_STATUS.md) | the papers' algorithms against the actually runnable programs: what is complete, what is three-valued, what has no program at all |
 | [LEAN_ARCHITECTURE.md](LEAN_ARCHITECTURE.md) | what each directory is for, which import directions are allowed, and the four-file split of `MainTheorems` / `Claims` / `ClaimsCheck` / `Audit` |
 | [VERIFICATION_POLICY.md](VERIFICATION_POLICY.md) | what each kind of computational evidence can and cannot show |
+| [PAPER_SERIES_RULES.md](PAPER_SERIES_RULES.md) | the three papers' division of labour, and the five rules a revision must obey |
 
 Two of them are enforced rather than trusted:
 

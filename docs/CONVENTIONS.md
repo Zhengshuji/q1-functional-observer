@@ -123,6 +123,7 @@ Each document has one job and says so where it is listed:
 | `docs/architecture/ALGORITHM_IMPLEMENTATION_STATUS.md` | the papers' algorithms against the runnable programs |
 | `docs/architecture/LEAN_ARCHITECTURE.md` | the directory contract and the import rules |
 | `docs/architecture/VERIFICATION_POLICY.md` | what each kind of evidence can and cannot show |
+| `docs/architecture/PAPER_SERIES_RULES.md` | the three papers' division of labour and the five revision rules |
 | `docs/paper_i/GUIDE.md` | Paper I's mathematics, for a reader who does not know Lean |
 | `docs/paper_i/PROOF_MAP.md` | paper item → declaration → file:line (generated) |
 | `docs/paper_i/MODULE_MAP.md` | module → purpose, size, paper items (generated) |
