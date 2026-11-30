@@ -10,7 +10,6 @@ docstring so a reader can see the author's stated purpose.
 
 | module | decls | audited | paper items | stated purpose |
 |---|---|---|---|---|
-| `Q1Paper/Basic.lean` | 6 | 0 | — | Abstract linear-algebra core for the paper. |
 | `Q1Paper/BezoutDeg.lean` | 4 | 0 | — | Towards the degree-bounded Bezout lemma of the paper. |
 | `Q1Paper/BezoutFamily.lean` | 4 | 0 | — | * `isCoprime_of_no_common_root` and `exists_bezout_deg_lt` (BezoutDeg). |
 | `Q1Paper/BezoutReal.lean` | 19 | 0 | Claim 9 | The real-coefficient Bézout lemma of Paper I (Claim 9, labels `lem:bezout`, `sec:bezout`). |
@@ -18,6 +17,13 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/Compression.lean` | 4 | 0 | — | kernel-inclusion criterion on the invisible subspace K0. |
 | `Q1Paper/CompressionIdentity.lean` | 4 | 0 | — | is a basis matrix of `ker J`. |
 | `Q1Paper/ConstantRankPencil.lean` | 8 | 0 | — | pencil here is `z • H - H_A` with `H_A` an independent matrix. |
+| `Q1Paper/Core/LinearAlgebra/Basic.lean` | 6 | 0 | — | Abstract linear-algebra core for the paper. |
+| `Q1Paper/Core/LinearAlgebra/RankAdditivity.lean` | 2 | 0 | — | `rank [H_A; H] = rank H  ⟺  row H_A ⊆ row H`. |
+| `Q1Paper/Core/LinearAlgebra/RankIdentity.lean` | 4 | 0 | — | the identity through which every compression step of the paper passes. |
+| `Q1Paper/Core/LinearAlgebra/RankIdentityMatrix.lean` | 4 | 0 | Claim 1 | identity `finrank_range_prod`. |
+| `Q1Paper/Core/RowSpaces/RowSpaceAlgebraic.lean` | 5 | 0 | — | * `rank_fromRows_eq_rank_iff` : `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`. |
+| `Q1Paper/Core/Subspaces/SubspaceProjection.lean` | 8 | 0 | — | zero gives `dim (pi2 W) = dim (pi1 W)`. |
+| `Q1Paper/Core/Subspaces/SubspaceQuotient.lean` | 6 | 0 | — | `M` 是压缩行对矩阵；一行 `u` 经过 `M` 给出压缩行对 `u M`。本文件证明： |
 | `Q1Paper/DegreeBounds.lean` | 6 | 0 | — | Degree estimates for determinants and adjugates over `K[X]` (G3b). |
 | `Q1Paper/FPT.lean` | 4 | 0 | — | (an injective pencil) and the zero-free-row parameter count. |
 | `Q1Paper/FixedOrder.lean` | 1 | 0 | — | H_A = G B for some unconstrained G. |
@@ -57,7 +63,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/S02_Subspace/Claim8_SumSquares.lean` | 23 | 0 | — | `elemSymm M j = ∑_{\|S\| = j} det (Γ_{S,S})`,   `Γ_{S,S} = M_S * M_Sᵀ`. |
 | `Q1Paper/PaperI/S02_Subspace/Claims38.lean` | 26 | 0 | Claim 3, Claim 4 (forward), Claim 5, Claim 6, Claim 7, Claim 8 (rank form) | `lem:struct`, `lem:monotone`, `lem:rankcons`). |
 | `Q1Paper/PaperI/S02_Subspace/RankFactorization.lean` | 7 | 0 | — | with `X * B = H`, `XL * X = 1`, `B * BR = 1`. |
-| `Q1Paper/PaperI/S02_Subspace/SolveCriterion.lean` | 6 | 0 | — | (`Q1Paper/RowSpaceAlgebraic.lean`), i.e. `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`. |
+| `Q1Paper/PaperI/S02_Subspace/SolveCriterion.lean` | 6 | 0 | — | (`Q1Paper/Core/RowSpaces/RowSpaceAlgebraic.lean`), i.e. `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`. |
 | `Q1Paper/PaperI/S03_Certificate/BasisExtraction.lean` | 2 | 0 | — | maximality forces it to span the same space, so its cardinality is `ω`. |
 | `Q1Paper/PaperI/S03_Certificate/BezoutBounded.lean` | 14 | 0 | Claim 16 (iii)=>(iv) | of that system into a rational one. |
 | `Q1Paper/PaperI/S03_Certificate/CauchyBinet.lean` | 11 | 0 | — | Port of the square Cauchy-Binet identity. |
@@ -189,15 +195,9 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperV/UniformBadness.lean` | 2 | 0 | — | §IV, the direction "a fixed spectral factor fails the fibre everywhere". |
 | `Q1Paper/PaperV/UnionZeros.lean` | 3 | 0 | — | §IV, the algebraic core of Theorem 13's last step. |
 | `Q1Paper/PaperV/UnitIdeal.lean` | 3 | 0 | — | §III, the Bezout step behind Theorem 4 and Theorem 7. |
-| `Q1Paper/RankAdditivity.lean` | 2 | 0 | — | `rank [H_A; H] = rank H  ⟺  row H_A ⊆ row H`. |
 | `Q1Paper/RankConsistency.lean` | 3 | 0 | — | the paper (and checked by c311); this file isolates the subspace form. |
-| `Q1Paper/RankIdentity.lean` | 4 | 0 | — | the identity through which every compression step of the paper passes. |
-| `Q1Paper/RankIdentityMatrix.lean` | 4 | 0 | Claim 1 | identity `finrank_range_prod`. |
 | `Q1Paper/RowEqualityStep.lean` | 4 | 0 | — | inclusion gives equality. |
-| `Q1Paper/RowSpaceAlgebraic.lean` | 5 | 0 | — | * `rank_fromRows_eq_rank_iff` : `rank [A; B] = rank B ↔ rowSpace A ≤ rowSpace B`. |
 | `Q1Paper/SpectralCertificate.lean` | 2 | 0 | — | underlying the bounded-degree certificate. |
-| `Q1Paper/SubspaceProjection.lean` | 8 | 0 | — | zero gives `dim (pi2 W) = dim (pi1 W)`. |
-| `Q1Paper/SubspaceQuotient.lean` | 6 | 0 | — | `M` 是压缩行对矩阵；一行 `u` 经过 `M` 给出压缩行对 `u M`。本文件证明： |
 | `Q1Paper/Window.lean` | 14 | 0 | Claim 10 | Paper I, Claim 10 (`lem:window`, "degree-windowed relations"). |
 
 <!-- END GENERATED -->

@@ -2,7 +2,7 @@
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
-Q1Paper/RankIdentity.lean
+Q1Paper/Core/LinearAlgebra/RankIdentity.lean
 
 The compression identity of the paper, abstract form:
 

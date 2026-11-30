@@ -1,7 +1,7 @@
 
-import Q1Paper.SubspaceQuotient
-import Q1Paper.SubspaceProjection
-import Q1Paper.RowSpaceAlgebraic
+import Q1Paper.Core.Subspaces.SubspaceQuotient
+import Q1Paper.Core.Subspaces.SubspaceProjection
+import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
 import Q1Paper.Monotone
 import Q1Paper.MonotoneBlocks
 import Q1Paper.BoundLower

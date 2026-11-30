@@ -165,11 +165,10 @@ The four entry points and their separate jobs:
 
 ## `Q1Paper/` — Root modules (`namespace Q1Paper.*`)
 
-30 files, 142 theorems, 37 definitions/structures.
+23 files, 116 theorems, 28 definitions/structures.
 
 | file | thm | def | first declarations | header summary |
 |---|---:|---:|---|---|
-| `Basic.lean` | 4 | 2 | `pairMap`, `pairMap_apply`, `ker_pairMap`, `finrank_range_pairMap`, … |  |
 | `BezoutDeg.lean` | 4 | 0 | `exists_ne_zero_linearCombination`, `exists_ne_zero_with_finite_roots`, `isCoprime_of_no_common_root`, `exists_bezout_deg_lt` |  |
 | `BezoutFamily.lean` | 3 | 1 | `evalComb`, `evalComb_ne_zero`, `natDegree_sum_C_mul_le`, `exists_bezout_family` |  |
 | `BezoutReal.lean` | 15 | 4 | `complexify`, `complexify_injective`, `complexify_ne_zero`, `eval_complexify_ofReal`, … |  |
@@ -189,14 +188,8 @@ The four entry points and their separate jobs:
 | `LeftInverseCoefficient.lean` | 6 | 2 | `pencil`, `spoly`, `pencil_apply`, `spoly_mul_pencil`, … |  |
 | `Monotone.lean` | 2 | 0 | `rowSpan_fromRows_zero`, `rank_fromRows_zero` |  |
 | `MonotoneBlocks.lean` | 16 | 0 | `fromRows_mul_eq`, `fromRows_smul`, `fromRows_sub`, `fromRows_zero_mul`, … |  |
-| `RankAdditivity.lean` | 2 | 0 | `finrank_sup_eq_iff_le`, `finrank_sup_eq_iff_not_le` |  |
 | `RankConsistency.lean` | 3 | 0 | `exists_solution_iff_mem_range`, `exists_solution_iff_span_le_range`, `exists_solution_iff_range_eq_sup_span` |  |
-| `RankIdentity.lean` | 2 | 2 | `restrictToKer`, `range_restrictToKer`, `kerRestrictEquiv`, `finrank_range_prod` |  |
-| `RankIdentityMatrix.lean` | 3 | 1 | `sumArrowEquivProd`, `rank_fromRows_add_map`, `mulVecLin_range_eq_ker`, `rank_vstack_add_rank_mul` |  |
 | `RowEqualityStep.lean` | 4 | 0 | `mulVecLin_neg`, `matrixRank_neg`, `rank_of_spectralCondition`, `rowSpace_eq` |  |
-| `RowSpaceAlgebraic.lean` | 4 | 1 | `rowSpace`, `rowSpace_eq_span_col_transpose`, `rank_eq_finrank_rowSpace`, `rowSpace_fromRows`, … |  |
 | `SpectralCertificate.lean` | 2 | 0 | `bezout_of_gcd_eq_one`, `sum_sq_eq_zero_iff` |  |
-| `SubspaceProjection.lean` | 6 | 2 | `pi1`, `pi2`, `mem_pi1`, `mem_pi2`, … |  |
-| `SubspaceQuotient.lean` | 5 | 1 | `rowSpan`, `rowSpan_le_range`, `range_le_rowSpan`, `range_eq_rowSpan`, … |  |
 | `Window.lean` | 11 | 3 | `windowMatrix`, `windowMatrix_apply`, `windowMatrix_row`, `natDegree_X_pow_mul_le`, … |  |
 

@@ -1,7 +1,7 @@
 
 import Mathlib
 import Q1Paper.Monotone
-import Q1Paper.RowSpaceAlgebraic
+import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
 import Q1Paper.ConstantRankPencil
 /-!
 Q1Paper/MonotoneBlocks.lean

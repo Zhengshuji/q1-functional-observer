@@ -1,6 +1,6 @@
 
 import Mathlib
-import Q1Paper.SubspaceQuotient
+import Q1Paper.Core.Subspaces.SubspaceQuotient
 /-!
 Q1Paper/Monotone.lean
 

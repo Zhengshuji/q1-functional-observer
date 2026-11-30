@@ -1,6 +1,6 @@
 
-import Q1Paper.RowSpaceAlgebraic
-import Q1Paper.SubspaceQuotient
+import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
+import Q1Paper.Core.Subspaces.SubspaceQuotient
 /-!
 Q1Paper/PaperI/S02_Subspace/Claim14.lean
 

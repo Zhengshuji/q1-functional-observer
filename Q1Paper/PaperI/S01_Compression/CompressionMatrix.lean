@@ -1,7 +1,7 @@
 
-import Q1Paper.RankIdentityMatrix
-import Q1Paper.RowSpaceAlgebraic
-import Q1Paper.SubspaceQuotient
+import Q1Paper.Core.LinearAlgebra.RankIdentityMatrix
+import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
+import Q1Paper.Core.Subspaces.SubspaceQuotient
 import Q1Paper.PaperI.S00_Interface.Interface
 
 /-!

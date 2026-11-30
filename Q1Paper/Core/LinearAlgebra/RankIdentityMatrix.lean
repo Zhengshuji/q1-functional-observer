@@ -1,10 +1,9 @@
 
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Matrix.Rank
-import Q1Paper.RankIdentity
-
+import Q1Paper.Core.LinearAlgebra.RankIdentity
 /-!
-Q1Paper/RankIdentityMatrix.lean
+Q1Paper/Core/LinearAlgebra/RankIdentityMatrix.lean
 
 Item 1 of the expert reply: the matrix-level rank identity
 

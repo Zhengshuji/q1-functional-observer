@@ -1,7 +1,7 @@
 import Mathlib
 import Q1Paper.ConstantRankPencil
-import Q1Paper.RowSpaceAlgebraic
-import Q1Paper.SubspaceProjection
+import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
+import Q1Paper.Core.Subspaces.SubspaceProjection
 /-!
 # Step 3, matrix form: `row H_A = row H`
 

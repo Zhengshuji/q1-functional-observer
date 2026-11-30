@@ -1,15 +1,15 @@
 
-import Q1Paper.Basic
-import Q1Paper.RankIdentity
-import Q1Paper.RankIdentityMatrix
+import Q1Paper.Core.LinearAlgebra.Basic
+import Q1Paper.Core.LinearAlgebra.RankIdentity
+import Q1Paper.Core.LinearAlgebra.RankIdentityMatrix
 import Q1Paper.Compression
 import Q1Paper.CompressionIdentity
-import Q1Paper.RankAdditivity
-import Q1Paper.RowSpaceAlgebraic
-import Q1Paper.SubspaceQuotient
+import Q1Paper.Core.LinearAlgebra.RankAdditivity
+import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
+import Q1Paper.Core.Subspaces.SubspaceQuotient
 import Q1Paper.KappaObs
 import Q1Paper.FreeRows
-import Q1Paper.SubspaceProjection
+import Q1Paper.Core.Subspaces.SubspaceProjection
 import Q1Paper.ConstantRankPencil
 import Q1Paper.RowEqualityStep
 import Q1Paper.BoundLower

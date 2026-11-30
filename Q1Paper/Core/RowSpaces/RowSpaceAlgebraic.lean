@@ -1,5 +1,5 @@
 import Mathlib
-import Q1Paper.RankAdditivity
+import Q1Paper.Core.LinearAlgebra.RankAdditivity
 /-!
 # Row spaces, and the matrix form of the algebraic condition
 

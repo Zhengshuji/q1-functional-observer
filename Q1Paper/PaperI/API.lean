@@ -9,8 +9,8 @@ import Q1Paper.PaperI.S07_ExistsReal.Theorem5
 import Q1Paper.PaperI.S08_ChartEquivalence.Complexify
 import Q1Paper.PaperI.S08_ChartEquivalence.DecComplex
 import Q1Paper.MonotoneBlocks
-import Q1Paper.RowSpaceAlgebraic
-import Q1Paper.SubspaceProjection
+import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
+import Q1Paper.Core.Subspaces.SubspaceProjection
 import Q1Paper.BoundLower
 
 /-!

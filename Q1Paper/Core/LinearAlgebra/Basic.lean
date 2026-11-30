@@ -3,7 +3,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Prod
 
 /-!
-Q1Paper/Basic.lean
+Q1Paper/Core/LinearAlgebra/Basic.lean
 
 Abstract linear-algebra core for the paper.
 The file is intentionally independent of the old MyProof project.

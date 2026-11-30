@@ -1,5 +1,5 @@
 
-import Q1Paper.Basic
+import Q1Paper.Core.LinearAlgebra.Basic
 import Q1Paper.KappaObs
 
 /-!

@@ -1,7 +1,7 @@
 
 import Mathlib.LinearAlgebra.Matrix.Rank
-import Q1Paper.RowSpaceAlgebraic
-import Q1Paper.SubspaceQuotient
+import Q1Paper.Core.RowSpaces.RowSpaceAlgebraic
+import Q1Paper.Core.Subspaces.SubspaceQuotient
 /-!
 Q1Paper/PaperI/S03_Certificate/GramSystem.lean
 
