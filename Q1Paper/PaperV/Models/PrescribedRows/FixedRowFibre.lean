@@ -84,8 +84,7 @@ theorem fixedRowFibre_nonempty_iff_sup {r0 r : ℕ} (T U : Submodule K E) (b0 : 
 the free block such that a pair lies in the fibre exactly when its prescribed block is `g₀` and its
 free block differs from `gf` by a tuple from `(T ⊓ U)^r`. -/
 theorem fixedRowFibre_eq_coset {r0 r : ℕ} (T U : Submodule K E) (b0 : Fin r0 → E)
-    (b : Fin r → E) (g0 : Fin r0 → E) (hT0 : ∀ i, g0 i ∈ T)
-    (hU0 : ∀ i, b0 i + g0 i ∈ U) (hfree : ∀ i, b i ∈ U ⊔ T) :
+    (b : Fin r → E) (g0 : Fin r0 → E) (hfree : ∀ i, b i ∈ U ⊔ T) :
     ∃ gf : Fin r → E, (∀ i, gf i ∈ fibre T U (b i)) ∧
       ∀ G : (Fin r0 → E) × (Fin r → E),
         G ∈ fixedRowFibre T U b0 b g0 ↔
