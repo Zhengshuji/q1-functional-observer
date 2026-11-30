@@ -23,12 +23,13 @@ namespace Q1Paper
 /-- Paper-level parameters of one chart of the fixed-order algorithm. -/
 structure PhiChart where
   q : ℕ
+  omega : ℕ
   k : ℕ
   n : ℕ
   L : ℕ
 
-/-- Number of real variables: `2 q ω + 2 ω`, with `ω ≤ k`. -/
-def phiN (p : PhiChart) : ℕ := 2 * p.q * p.k + 2 * p.k
+/-- Number of real variables: `2 q ω + 2 ω`, with `ω ≤ q` and `ω ≤ k`. -/
+def phiN (p : PhiChart) : ℕ := 2 * p.q * p.omega + 2 * p.omega
 
 /-- Number of constraints (up to a constant): `O(k^2)`. -/
 def phiS (p : PhiChart) : ℕ := p.k ^ 2 + 1
@@ -103,9 +104,10 @@ private theorem sD_bound (L : ℕ) (hL : 2 ≤ L) :
 
 /-- The paper's actual `Φ` parameters satisfy the three analytic bounds. -/
 theorem phiCost_actual (p : PhiChart) (hq : 1 ≤ p.q) (hL : 2 ≤ p.L) (hqL : p.q ≤ p.L)
-    (hk : p.k ≤ p.q) (hn : p.n ≤ p.L) :
+    (hωq : p.omega ≤ p.q) (hωk : p.omega ≤ p.k)
+    (hkn : p.k ≤ p.n) (hn : p.n ≤ p.L) :
     phiCost p ≤ 241 ^ 3 * (p.L + 1) ^ (33 * (p.q + 1) ^ 2) := by
-  have hkL : p.k ≤ p.L := le_trans hk hqL
+  have hkL : p.k ≤ p.L := le_trans hkn hn
   have hN : phiN p + 1 ≤ 2 * (p.q + 1) ^ 2 + 1 := by
     simp [phiN]
     nlinarith
@@ -139,12 +141,13 @@ theorem phiCost_actual (p : PhiChart) (hq : 1 ≤ p.q) (hL : 2 ≤ p.L) (hqL : p
 `241^3 (L+1)^{35(q+1)^2}`. -/
 theorem theorem1_faithful (p : PhiChart) (chartCount : ℕ)
     (hq : 1 ≤ p.q) (hL : 2 ≤ p.L) (hqL : p.q ≤ p.L)
-    (hk : p.k ≤ p.q) (hn : p.n ≤ p.L)
+    (hωq : p.omega ≤ p.q) (hωk : p.omega ≤ p.k)
+    (hkn : p.k ≤ p.n) (hn : p.n ≤ p.L)
     (hchart : chartCount ≤ (p.q + 1) * p.L ^ p.q) :
     chartCount * phiCost p ≤ 241 ^ 3 * (p.L + 1) ^ (35 * (p.q + 1) ^ 2) := by
   have hchart' : chartCount ≤ (p.L + 1) ^ (2 * (p.q + 1)) :=
     le_trans hchart (chart_count_le hq (le_refl p.L) hL)
-  have hcost := phiCost_actual p hq hL hqL hk hn
+  have hcost := phiCost_actual p hq hL hqL hωq hωk hkn hn
   calc chartCount * phiCost p
       ≤ (p.L + 1) ^ (2 * (p.q + 1)) * (241 ^ 3 * (p.L + 1) ^ (33 * (p.q + 1) ^ 2)) :=
         Nat.mul_le_mul hchart' hcost
