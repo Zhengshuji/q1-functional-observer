@@ -1,166 +1,112 @@
 # Functional observer feasibility — artifact
 
-This repository is the artifact for the paper
+The artifact for three papers on minimum-order functional observer design:
 
-> **Parameterized algorithms for functional observer feasibility**
+| paper | question | source |
+|---|---|---|
+| **I — decision complexity** | given `(A, C, L₀)` and a prescribed order `q`, is there an observer `L = [L₀; R]` of order `q`? | `paper/paper_I_dec.tex` |
+| **II — minimum order** | what is the least feasible order, and how is an attaining `R` constructed? | `paper/paper_II_minorder.tex` |
+| **V — the free-row fibre** | fix the compressed row space; when does *every* point of the fibre fail the spectral condition? | `paper/paper_V_fibre.tex` |
 
-It contains the Lean 4 formalization, the exact rational verification scripts, and the LaTeX sources
-of the three papers in this repository — Paper I (decision complexity, the formalised one), Paper II
-(minimum order) and Paper V (the free-row fibre).  Papers III and IV exist but are **not** part of
-this repository.
-
-The paper studies the decision complexity of minimum-order functional observer design:
-given $(A,C,L_0)$ and a prescribed order $q$, decide whether an observer
-$L=[L_0;R]$ of order $q$ exists. It proves two parameterized upper bounds (fixed $q$;
-fixed effective dimension $\kappa_{\rm obs}=r\,\mathrm{rank}[N\ AN]$), closes the
-zero-free-row case with a finite rational linear system, and records membership in
-$\exists\mathbb R$.
+Papers III and IV exist but are **not** part of this repository.  Paper I proves two parameterized
+upper bounds (fixed `q`; fixed effective dimension `κ_obs = r·rank[N AN]`), closes the zero-free-row
+case with a finite rational linear system, and records membership in `∃ℝ`.
 
 ## Layout
 
 ```
-paper/          the paper: .tex and .pdf only
-                paper_I_dec            decision complexity (Paper I)
-                paper_II_minorder      minimum order (Paper II)
-                paper_V_fibre          the free-row fibre (Paper V)
-                zh/                    Chinese reading versions (must track the .tex/PDF)
-docs/           five documents: the entry point, the mathematics, and the two maps
-                START_HERE.md                  **start here** — what this repo is, how to verify it
-                CONVENTIONS.md                 the rules: what is published, how to name, verify
-                PAPER_I_MATHEMATICAL_GUIDE.md  the mathematics, for a reader who does not know Lean
-                PAPER_I_PROOF_MAP.md           paper item -> Lean declaration -> file:line (generated)
-                PAPER_I_MODULE_MAP.md          every Lean module -> decls, paper items, purpose (generated)
-                ALGORITHM_CORRECTNESS_MAP.md   what is and is not proved about the algorithms
-Q1Paper/        Lean sources
-                Q1Paper/            the project layer (row spaces, projections, rank identities)
-                Q1Paper/PaperI/     the Paper I modules (86 files), plus Audit.lean
-scripts/        check.sh, checks/lean/check_axiom_audit.py, generate_paperI_*.py, generate/docs/paper_lean_index.py
-verification/   exact rational checks; see verification/README.md for the index
-.github/        CI: a Lean job, a paper job, a verification job
+paper/            the papers: .tex and .pdf only, plus paper/zh/ Chinese reports
+docs/
+  START_HERE.md            start here: what this repository is, how to check it
+  CONVENTIONS.md           the rules: what is published, how to name, how to verify
+  architecture/            six long-term documents: the research map, the dependency maps,
+                           the notation table, the formalisation scope, the Lean architecture,
+                           the verification policy
+  paper_i/  paper_ii/  paper_v/    one directory per paper (guide, proof map, module map, …)
+  development/                    live development plans (not results)
+Q1Paper/          the Lean 4 sources
+  Core/                    shared basis (7 modules: linear algebra, row spaces, subspaces)
+  PaperI/                  123 modules: Model, Reduction, Certificate, Algorithms, Bridges, Read
+  PaperII/                 29 modules: Bridges/PaperI, Reduction, MinimumOrder, SpectralLowerBound,
+                           Tightness, RealDesigns, Algorithms, Appendix
+  PaperV/                  60 modules: Models/{ExpandedAllRowsFree,PrescribedRows}, Research/, Read
+verification/     exact-arithmetic programs, as a Python package (see verification/README.md)
+scripts/          check.sh plus ci/ (entry points), checks/ (read-only), generate/ (generators)
+.github/          CI: a Lean job, a paper job, a verification job
 ```
 
-## Build
+## Build and check
 
-Lean (`elan` required; Mathlib is pinned by `lake-manifest.json`):
+Lean needs `elan`; Mathlib is pinned by `lake-manifest.json`.  Python needs
+`pip install -r verification/requirements.txt`.
 
 ```text
 lake exe cache get
-lake build
-lake build Q1Paper.PaperI.MainTheorems     # the Paper I entry point
-lake env lean PaperI.lean
-lake env lean Q1Paper/PaperI/Audit.lean    # per-declaration axiom audit
-bash scripts/check.sh
+lake build Q1Paper                                   # the three papers' entry points
+bash scripts/check.sh                                # everything CI runs
 ```
 
-Papers (`pdflatex`, two passes, or `latexmk -pdf`):
-
-```text
-cd paper && pdflatex paper_I_dec.tex && pdflatex paper_I_dec.tex
-```
-
-Paper V (the free-row fibre) is `paper/paper_V_fibre.tex`; its Lean entry point is
-`lake build Q1Paper.PaperV.MainTheorems` and its axiom audit is
-`lake env lean Q1Paper/PaperV/Audit.lean` (79 declarations).  The evidence it adds to
-§V is `verification/checkers/paper_v/fibre.py` (the three examples, decided exactly), and
-`verification/tests/paper_v/nonclosedness.py` certifies the non-closedness example (Example 27).
+`scripts/check.sh` calls the same three scripts as CI — `scripts/ci/lean.sh`,
+`scripts/ci/verification.sh`, `scripts/ci/papers.sh` — so a local pass and a green CI run mean the
+same thing.  Papers: `cd paper && pdflatex paper_I_dec.tex` (twice) or `latexmk -pdf`.
 
 ## What is kernel-checked
 
-`Q1Paper/PaperI/Audit.lean` prints the axioms of 439 declarations; the accepted set is
-exactly `propext`, `Classical.choice`, `Quot.sound` (checked by
-`scripts/checks/lean/check_axiom_audit.py`, which fails on anything else, including `sorryAx`).
-There is no `sorry`, no `admit` and no custom axiom in the tree.
+The three axiom audits print **443** (Paper I), **188** (Paper II) and **79** (Paper V)
+declarations; the accepted set is exactly `propext`, `Classical.choice`, `Quot.sound`
+(`scripts/checks/lean/check_axiom_audit.py` fails on anything else, including `sorryAx`).  There is
+no `sorry`, no `admit` and no custom axiom in the tree.
 
-Covered by kernel-checked theorems: the compression and rank identities (Claims 1-2); the
-row-pair, sandwich, W-condition, structural, monotonicity and rank-consistency statements
-(Claims 3-8), including the *converse* of the sandwich (`claim4_converse`: every subspace of
-the sandwich of dimension at most dim W0 + r is realised by some R); the Bezout/window chain,
-the Gram certificate and the full-column-rank pencil (Claims 9-12), including the square
-Cauchy-Binet expansion, and the *ingredients* of the bridge between the injective-map and the
-subset-indexed minor families — the fibre count `card_fibre_imageFin` and the sign relation
-`windowRow_inj_eq_sign_mul`; the aggregation step that would identify the two families' Gram
-matrices is not a single Lean theorem (the paper's proof carries it, and the paper's evidence
-table says the same); rational bases and annihilators with the paper's explicit constant
-(Claim 13); the
-intersection V = T cap (S x S) as the image of the equalizer, the chart bases and E_Q (Claim 14);
-a bounded rational Bezout certificate that closes the (i) <=> (ii) <=> (iii) => (iv) chain with
-the degree bound (Claim 16); the rank factorization with explicit left and right inverses; the
-existential-real encoding of Theorem 5 in both directions with NO abstract hypothesis (the
-kernel basis is constructed); and the complexity layer: the Bareiss tableau identity, the exact
-integer division cost, the total bit cost O(n^15 L^2) (with the paper's O(n^21 L^2) as a
-corollary), the chart count, and a *biting* conditional form of Theorem 1.
+Covered by kernel-checked theorems, per paper: the compression and rank identities, the row-pair /
+sandwich / W-condition / structural / monotonicity / rank-consistency statements (including the
+*converse* of the sandwich), the Bézout–window–Gram certificate chain and the full-column-rank
+pencil, rational bases with the paper's explicit constant, the `V = T ∩ (S×S)` intersection and the
+chart bases, the bounded rational Bézout certificate of Claim 16, the rank factorization with
+explicit inverses, the `∃ℝ` encoding of Theorem 5 in both directions with no abstract hypothesis,
+and the bit-complexity layer (Bareiss tableau, exact division, `O(n¹⁵L²)` total cost, chart count,
+a biting conditional Theorem 1).  Paper II adds the sandwich both ways, monotonicity, saturation,
+the spectral lower bound, the minimum-order characterisation (complex and real designs) and the
+graph-extension half of tightness.  Paper V adds the fibre as a coset, its dimension, the
+specialisation lemma behind the criterion, and the criterion's matrix form.
 
-**Not formalized, and explicitly marked paper-level in `docs/`:** the algorithmic and
-complexity assertions *as unconditional statements* -- that the objects are computed within a
-stated number of bit operations (Claims 13-15, Theorems 1-2, Proposition 4, Corollaries 3 and 6).
-The Lean statements are the mathematical specifications together with the explicit bit-length
-and cost bounds; Theorem 1 is a *conditional* theorem whose only external input is an explicitly
-declared real-algebraic backend (`ChartSpecFixedDeg`, whose non-emptiness is proved). The FPT
-bound of Theorem 2 has its Renegar-free core (the dimension relations and the Grassmannian chart
-count `sum_t C(m',t) = 2^m' <= 4^ell`) formalised; the remaining layers are in progress.
-Per-claim status lives in `docs/PAPER_I_PROOF_MAP.md` (generated from `CLAIMS.md`, with the defining
-file and line for every item), and the mathematical narrative in
-`docs/PAPER_I_MATHEMATICAL_GUIDE.md`.  Development logs are kept locally for provenance but are **not
-published**: they record gaps that were later closed, so they must not be read as the current status.
+**Not formalized**, and marked paper-level: the algorithmic and complexity assertions *as
+unconditional statements* (Claims 13–15, Theorems 1–2, Proposition 4, Corollaries 3 and 6); Renegar's
+real-algebraic procedure (Theorem 1 is conditional on an explicitly declared backend); and an
+executable rank/feasibility solver.  `docs/paper_i/ALGORITHM_CORRECTNESS.md` records what is and is
+not proved *about the algorithms*.
 
-Start at `docs/START_HERE.md`.
+Per-item status, with the defining file and line of every declaration, is in the generated maps:
+`docs/paper_i/PROOF_MAP.md`, `docs/paper_ii/PROOF_MAP.md`, `docs/paper_v/GUIDE.md`; the claim
+tables are `Q1Paper/Paper*/CLAIMS.md`.
 
 ## Status labels
 
 `[Lean]` = kernel-checked; `[Lean-conditional]` = kernel-checked under explicitly listed
-hypotheses; `[Paper proof]` = a mathematical argument or a complexity claim that is not
-formalized.
+hypotheses; `[Paper proof]` = a mathematical argument not formalized; `[Research]` = Lean code that
+compiles and is real mathematics, but is **not** in the paper's theorem chain or its audit.
 
 ## Scope and limitations
 
-**The specification is the complex-λ one.** Paper I's condition (5b) quantifies over the complex
-numbers, and the Lean artifact now states that specification explicitly as
-`Q1Paper/PaperI/Bridges/ChartEquivalence/DecComplex.lean`'s `complexDEC`, with both directions of the chart equivalence proved
-against it:
+**The specification is the complex-λ one.**  Paper I's condition (5b) quantifies over the complex
+numbers; `Q1Paper/PaperI/Bridges/ChartEquivalence/DecComplex.lean`'s `complexDEC` is that
+specification, and both directions of the chart equivalence are proved against it
+(`decComplex_of_phiPoint`; `phiPoint_of_complexDEC`, which carries `ω ≥ 1` because the Gram
+certificate needs it).  The older `DEC` quantifies over the real numbers and is **auxiliary only**:
+only `dec_of_complexDEC : complexDEC → DEC` holds.
 
-| direction | declaration |
-|---|---|
-| chart point ⇒ `complexDEC` (soundness) | `ComplexSoundness.decComplex_of_phiPoint` |
-| `complexDEC` ⇒ chart point (completeness, `ω ≥ 1`) | `ComplexCompleteness.phiPoint_of_complexDEC` |
+**What it does not establish.**  It does not formalise (i) the equivalence between the `r > 0` chart
+systems and the original feasibility problem — the correctness of Algorithm 1 / Algorithm 2, proved
+on paper; (ii) Renegar's real-algebraic procedure, cited with an explicit cost; (iii) an executable
+solver.  The programs under `verification/` implement Algorithm 1, Algorithm 2's control flow and the
+`r = 0` branch; they are exact-arithmetic evidence, **not** a proof of algorithmic correctness.
 
-The older `DEC` in `Interface.lean` quantifies `(5b)` over the base field, i.e. over the **real**
-numbers; it is kept as an **auxiliary** definition only, linked by
-`DecComplex.dec_of_complexDEC : complexDEC → DEC` (the only direction that holds — a pencil can keep
-full rank at every real λ and drop at a complex one). Read `DEC` in the older module names with that
-caveat in mind.
+So the honest claim is: *the Lean artifact machine-checks the core mathematical statements of the
+three papers plus a conditional complexity analysis* — not *every theorem and the full algorithms*.
 
-**What the Lean artifact establishes.** It kernel-checks the formalised statements covering
-Claims 1–16, Theorem 5, the `r = 0` reduction of Proposition 4, and the bit-complexity results of
-Claims 19 and 21. The axiom audit reports **439** checked declarations, all depending only on
-`propext`, `Classical.choice` and `Quot.sound`. It also verifies **conditional** complexity bounds
-for Theorems 1 and 2, relative to an abstract chart-cost specification whose instances are proved
-inhabited and whose exponents are explicit. One detail worth recording: the FPT specification's
-degree hypothesis is `deg ≤ 2·vars + 2`, which the paper's chart system satisfies (its degree is
-`2ω` and its variable count is `2qω + 2ω ≥ ω`); relaxing it from the earlier `deg ≤ 2` cost a
-factor `(ℓ+2)²` in the base and moved the constant from `8k₀+C₀+2` to `10k₀+C₀+2`, still FPT.
+## Where the mathematics is explained
 
-**What it does not establish.** It does **not** formalise
-
-1. the equivalence between the `r > 0` chart systems and the original feasibility problem, i.e.
-   the correctness of Algorithm 1 / Algorithm 2 (this is proved in the paper, on paper);
-2. Renegar's real-algebraic feasibility procedure, which enters the paper as a cited result with
-   an explicit cost;
-3. an executable rank/feasibility solver (the repository has an interface plus a non-emptiness
-   proof, not a computable implementation).
-
-The Python programs under `verification/` implement Algorithm 1, Algorithm 2's control flow and
-the `r = 0` branch; they agree with each other on 10 instances and are cross-checked with exact
-arithmetic. That is **experimental evidence, not a proof of algorithmic correctness**.
-
-So the honest claim is: *the Lean artifact machine-checks the core mathematical statements of
-Paper I and a conditional complexity analysis* — not *all of Paper I's theorems and the full
-algorithms*.
-
-## Where each paper item is proved
-
-[Q1Paper/PaperI/CLAIMS.md](Q1Paper/PaperI/CLAIMS.md) is the generated index: one row per paper item
-(Claims 1-16, Proposition 4, Theorems 1/2/5, the appendix claims), with the Lean declaration
-that proves it and its status ([Lean], [Lean-conditional], [Paper]).  It is generated from a
-single table by `scripts/generate/lean/generate_paperI_claims.py`, and CI runs
-`Q1Paper/PaperI/ClaimsCheck.lean` (one `#check` per item) plus the generator's `--check` mode, so
-the index cannot drift from the code.
+`docs/architecture/RESEARCH_MAP.md` (what each paper solves and how they relate),
+`docs/architecture/PAPER_DEPENDENCIES.md` (mathematical versus Lean dependencies),
+`docs/architecture/FORMALIZATION_SCOPE.md` (which result is in which state),
+`docs/paper_i/GUIDE.md`, `docs/paper_ii/`, `docs/paper_v/GUIDE.md` (per-paper reading), and the papers
+themselves.

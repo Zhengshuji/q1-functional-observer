@@ -1,4 +1,4 @@
-> **关键模型更正（2026-11-30）：** Paper V 的 `q` 含固定 `L_0` 行，而 Theorem 2/13 的纤维按全部 q 行自由计算；固定行修正已写入 `paper_V_fibre.tex` 的引言（两模型段落与 `Model caveat`；本文档把修正后的定理记作 2′/13′，论文本身按 `thm:*` 标签编号）。反例与证明细节见 [PAPER_V_MODEL_CORRECTION.md](PAPER_V_MODEL_CORRECTION.md)。
+> **关键模型更正（2026-11-30）：** Paper V 的 `q` 含固定 `L_0` 行，而 Theorem 2/13 的纤维按全部 q 行自由计算；固定行修正已写入 `paper_V_fibre.tex` 的引言（两模型段落与 `Model caveat`；本文档把修正后的定理记作 2′/13′，论文本身按 `thm:*` 标签编号）。反例与证明细节见 [paper_v/MODEL_CORRECTION.md](paper_v/MODEL_CORRECTION.md)。
 # Paper V —the free-row fibre: reading guide
 
 Paper V is `paper/paper_V_fibre.tex` (PDF alongside).  This guide says what the paper
@@ -110,7 +110,7 @@ files above are Experimental.  The remaining bridges for Theorem 13 are the two-
 parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
 chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich
 factor/irreducibility argument.  The detailed interface list is in
-[PAPER_V_THEOREM13_SPEC.md](PAPER_V_THEOREM13_SPEC.md).
+[paper_v/THEOREM13_SPEC.md](paper_v/THEOREM13_SPEC.md).
 
 ## What is certified exactly
 
@@ -191,5 +191,5 @@ states the stratum-wise version that survives.
 ## 固定行 Lean 计划
 
 修正后的固定行模型（Theorem 2′/13′）的 Lean 分层计划见
-[PAPER_V_FIXED_ROW_LEAN_PLAN.md](PAPER_V_FIXED_ROW_LEAN_PLAN.md)：L0 固定行纤维、L1 `B0`/`A0ker`、
+[development/PAPER_V_FIXED_ROW_LEAN_PLAN.md](development/PAPER_V_FIXED_ROW_LEAN_PLAN.md)：L0 固定行纤维、L1 `B0`/`A0ker`、
 L2 incidence 维数、L3 固定谱因子。L2 可能需要 paper-only；未完成 L3 前不把 Theorem 13′ 标成 Lean 化。

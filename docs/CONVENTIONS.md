@@ -43,7 +43,7 @@ alignment is a review obligation.
 ## 3. Generated artefacts
 
 Generated, never hand-edited: `CLAIMS.md`, `Claims.lean`, `ClaimsCheck.lean`, `MODULES.md`,
-`docs/PAPER_I_PROOF_MAP.md`, `docs/PAPER_I_MODULE_MAP.md`, `Q1Paper/PaperI/Read/*`.
+`docs/paper_i/PROOF_MAP.md`, `docs/paper_i/MODULE_MAP.md`, `Q1Paper/PaperI/Read/*`.
 
 Each generator has a `--check` mode wired into CI, so a stale artefact fails the build rather than
 misleading a reader.  Regenerate **in this order**, because later artefacts read earlier ones:
@@ -112,12 +112,25 @@ Each document has one job and says so where it is listed:
 | document | job |
 |---|---|
 | `docs/START_HERE.md` | the reading entry point, and what is *not* established |
-| `docs/PAPER_I_MATHEMATICAL_GUIDE.md` | the mathematics, for a reader who does not know Lean |
-| `docs/PAPER_I_PROOF_MAP.md` | paper item → declaration → file:line (generated) |
-| `docs/PAPER_I_MODULE_MAP.md` | module → purpose, size, paper items (generated) |
-| `docs/ALGORITHM_CORRECTNESS_MAP.md` | what is and is not proved *about the algorithms* |
-| `docs/READABILITY_PLAN.md` | the plan and the decisions behind the current structure |
-| `Q1Paper/PaperI/Read/` | how to read each section's proof, in order |
+| `docs/architecture/RESEARCH_MAP.md` | what each paper solves, and how they relate |
+| `docs/architecture/PAPER_DEPENDENCIES.md` | mathematical dependencies versus Lean imports |
+| `docs/architecture/MATHEMATICAL_NOTATION.md` | the global symbols, and where they appear |
+| `docs/architecture/FORMALIZATION_SCOPE.md` | which result is in which state |
+| `docs/architecture/LEAN_ARCHITECTURE.md` | the directory contract and the import rules |
+| `docs/architecture/VERIFICATION_POLICY.md` | what each kind of evidence can and cannot show |
+| `docs/paper_i/GUIDE.md` | Paper I's mathematics, for a reader who does not know Lean |
+| `docs/paper_i/PROOF_MAP.md` | paper item → declaration → file:line (generated) |
+| `docs/paper_i/MODULE_MAP.md` | module → purpose, size, paper items (generated) |
+| `docs/paper_i/ALGORITHM_CORRECTNESS.md` | what is and is not proved *about the algorithms* |
+| `docs/paper_ii/PROOF_MAP.md`, `docs/paper_ii/MODULE_MAP.md` | the same two maps for Paper II |
+| `docs/paper_v/GUIDE.md` | Paper V: the two models, the theorems, the audit boundary |
+| `docs/paper_v/MODEL_CORRECTION.md` | the fixed-row correction, with its counterexample |
+| `docs/development/` | live plans; not results, and not a statement of the current status |
+| `Q1Paper/Paper*/Read/` | how to read each section's proof, in the paper's order |
+
+Every `.md` in the tree is checked by `scripts/checks/docs/check_consistency.py`: a Lean module
+path or a fully-qualified declaration named in prose must exist.  A document that states a fact
+about the tree is therefore either true or failing CI.
 
 Development logs kept locally are **not** published; if one is ever added back it must carry a
 `Historical record` banner at the top, because a log that describes closed gaps reads as open ones.

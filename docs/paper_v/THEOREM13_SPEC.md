@@ -1,4 +1,4 @@
-> **关键模型更正（2026-11-30）：** Paper V 的 `q` 是总行数，包含固定 `L_0` 的 `r0` 行；Theorem 2/13 的 `q a` 维纤维是“全部 q 行自由”的扩大模型。固定行修正已写入论文 `paper_V_fibre.tex` 的引言（两模型段落与 `Model caveat`；本文档把修正后的定理记作 Theorem 2′/13′，论文本身按 `thm:*` 标签编号，反例与 $A_0^{\ker}$ 亦在其中），并见 [PAPER_V_MODEL_CORRECTION.md](PAPER_V_MODEL_CORRECTION.md)。现有 Theorem 13 Lean 文件只覆盖扩大模型；固定行 Theorem 13′ 目前仅在 `FixedRow.lean` 中 Lean 化了 `A0ker` 退化分支（`uniformBad_of_A0ker_univ`），主定理尚未 Lean 化。
+> **关键模型更正（2026-11-30）：** Paper V 的 `q` 是总行数，包含固定 `L_0` 的 `r0` 行；Theorem 2/13 的 `q a` 维纤维是“全部 q 行自由”的扩大模型。固定行修正已写入论文 `paper_V_fibre.tex` 的引言（两模型段落与 `Model caveat`；本文档把修正后的定理记作 Theorem 2′/13′，论文本身按 `thm:*` 标签编号，反例与 $A_0^{\ker}$ 亦在其中），并见 [paper_v/MODEL_CORRECTION.md](paper_v/MODEL_CORRECTION.md)。现有 Theorem 13 Lean 文件只覆盖扩大模型；固定行 Theorem 13′ 目前仅在 `FixedRow.lean` 中 Lean 化了 `A0ker` 退化分支（`uniformBad_of_A0ker_univ`），主定理尚未 Lean 化。
 # Theorem 13 proof specification (paper-level; Lean bridge status)
 
 > This file records the exact mathematical interfaces needed to finish Theorem 13 in Lean.

@@ -1,148 +1,89 @@
 # Start here
 
-This repository holds Paper I, Paper II and their Lean 4 formalisations side by side.  It serves two audiences,
-and they should not have to learn each other's notation:
+This repository holds three papers on functional observer design, their Lean 4 formalisation, and
+the exact-arithmetic programs used to check instances.  It serves two readers who should not have to
+learn each other's notation:
 
-* **a reader of the paper** who wants to know which claims are machine-checked, and where;
-* **a reader of the Lean** who wants to know which paper item a declaration belongs to.
+* **a reader of the papers**, who wants to know which claims are machine-checked, and where;
+* **a reader of the Lean**, who wants to know which paper item a declaration belongs to.
 
-`docs/PAPER_I_PROOF_MAP.md` is the bridge: one table row per paper item, giving the Lean declaration,
-the file and line that define it, and its coverage status.  That table is **generated** from
-`Q1Paper/PaperI/CLAIMS.md` plus the sources, so it cannot drift.
+## The three papers
 
-For **Paper II** the same role is played by `Q1Paper/PaperII/README.md` (what the directory
-contains, the verification commands and the coverage status), `docs/PAPER_II_PROOF_MAP.md` (paper
-item → declaration) and the generated `Q1Paper/PaperII/CLAIMS.md` plus `Q1Paper/PaperII/MODULES.md`.
-The reading entries `Q1Paper/PaperII/Read/S01`–`S07` follow the paper's order and add no proofs.
-
-## The paper
-
-`paper/paper_I_dec.tex` (and the compiled `paper/paper_I_dec.pdf`).  The `.tex` is the only source of
-truth for the mathematics; there is no parallel Markdown version.
-
-Its structure, which the proof map follows:
-
-| section | subject | paper items |
+| paper | what it settles | sources |
 |---|---|---|
-| §2 | preliminaries: the observer conditions (5a)/(5b) | — |
-| §3.1 | compression and the pencil criterion | Claims 1, 2 |
-| §3.2 | the space of attainable row pairs | Claims 3, 4 |
-| §3.3 | the subspace reduction | Claims 5–8 |
-| §3.4 | the finite certificate | Claims 9–12 |
-| §4.1 | fixed order | Claims 13–15, Proposition 4, Theorem 1 |
-| §4.2 | fixed parameter | Theorem 2 |
-| §4.3 | the zero-free-row case | Claim 16 |
-| §4.4 | membership in the existential theory of the reals | Theorem 5 |
-| appendix | explicit size bounds | Claims 19, 21 |
+| **I — decision complexity** | given `(A, C, L₀)` and an order `q`, decide whether `L = [L₀; R]` of order `q` exists; two parameterized upper bounds, the zero-free-row system, `∃ℝ` membership | `paper/paper_I_dec.tex`, `docs/paper_i/` |
+| **II — minimum order** | the least feasible order `t_min`, its characterisation, the spectral lower bound, tightness, and the real-design (`DECℂ`) specification | `paper/paper_II_minorder.tex`, `docs/paper_ii/` |
+| **V — the free-row fibre** | fix the compressed row space and let the free rows vary: the fibre is an affine space, failure of the whole fibre is a fixed spectral factor, and the bad set is closed per stratum | `paper/paper_V_fibre.tex`, `docs/paper_v/` |
 
-## Paper II
+Paper V distinguishes **two models**: the *all-free* model (all `q` rows vary) and the *prescribed-row*
+model (only `R` varies).  The paper's introduction states both and gives the counterexample showing
+that the naive passage between them is false; `docs/paper_v/MODEL_CORRECTION.md` records the
+correction in full.  The Lean formal chain covers the all-free model; `Models/PrescribedRows/`
+holds the fixed-row development, which is partial.
 
-`paper/paper_II_minorder.tex` (minimum order and construction) has its own Lean
-tree `Q1Paper/PaperII/` with the same shape as Paper I:
-
-| file | job |
-|---|---|
-| `MainTheorems.lean` | entry point: what Lean must load |
-| `Claims.lean` | the paper's items, in the paper's order (narrative) |
-| `ClaimsCheck.lean` | machine-checked index: one `#check` per item |
-| `CLAIMS.md` | the same table for readers who do not know Lean (generated) |
-| `MODULES.md` | the module index: which file proves what (generated) |
-| `Audit.lean` | the axiom footprint of every audited declaration (106) |
-| `Read/All.lean` | the reading entry: the paper's order, one `#check` per step |
-
-The section-by-section reading order is `Q1Paper/PaperII/Read/` (`S01_Standing`,
-`S02_Sandwich`, `S03_MinOrder`, `S04_LowerBound`, `S05_Tightness`,
-`S06_RealDesigns`), mirroring Paper I's `Read/`.  The item map is
-`docs/PAPER_II_PROOF_MAP.md`, the module map `docs/PAPER_II_MODULE_MAP.md`.
-
-Paper II reuses Paper I's Claims 4–6 through the column split `Φ`
-(`Q1Paper/PaperII/Bridges/PaperI/Encoding.lean`) between the row(`[N AN]`) encoding and the
-pair encoding `row[L N  L A N]`.
-
-## The Lean
-
-Four files have four separate jobs; knowing which is which answers most navigation questions.
-
-| file | job |
-|---|---|
-| `Q1Paper/PaperI/MainTheorems.lean` | what Lean must **load** — the import entry point |
-| `Q1Paper/PaperI/Claims.lean` | what the paper **claims**, in the paper's order, each with a docstring |
-| `Q1Paper/PaperI/ClaimsCheck.lean` | the same items as `#check`s, machine-checked |
-| `Q1Paper/PaperI/Audit.lean` | the **axiom footprint** of all 439 audited declarations |
-
-A declaration's proof lives in whichever module it was developed in — 86 modules under
-`Q1Paper/PaperI/`, with historical names
-such as `Claim11_MinorsGram.lean` or `GramCompression.lean`.  That is deliberate: this tree does not merge
-or rename proof modules, because doing so would touch `Audit.lean`'s fully-qualified names and the
-generated indexes, for no mathematical gain.  **Use the proof map to locate a proof; do not expect
-the file names to spell out the paper's structure.**
-
-## Checking it yourself
-
-```bash
-# 1. the mathematics compiles
-cd Q1Paper && lake build Q1Paper.PaperI.MainTheorems
-
-# 2. the claim index matches the sources
-python scripts/generate/docs/paper_lean_index.py --check
-
-# 3. every audited declaration uses only the allowed axioms
-lake env lean Q1Paper/PaperI/Audit.lean > /tmp/audit.log
-python scripts/checks/lean/check_axiom_audit.py /tmp/audit.log Q1Paper/PaperI/Audit.lean
-```
-
-CI runs all of the above plus the LaTeX builds for both papers.
-
-## What is *not* established
-
-The formalisation is not a machine-checked copy of the paper, and the difference matters:
-
-* **Specification.**  Paper I's condition (5b) is complex-λ.  `Q1Paper/PaperI/Bridges/ChartEquivalence/DecComplex.lean`'s
-  `complexDEC` is that specification, and both directions of the chart equivalence are proved against
-  it.  The older `DEC` quantifies over the real numbers and is now **auxiliary only**;
-  `DecComplex.dec_of_complexDEC : complexDEC → DEC` is the only direction that holds.
-* **`ω = 0`.**  The completeness theorem `ComplexCompleteness.phiPoint_of_complexDEC` carries `1 ≤ ω`,
-  because the Gram certificate comes from `claim11_iff_gram`, which needs it.  The zero-rank branch is
-  a separate case in the paper (Proposition 4 step 2, and `decide_r0` in the Python layer) and is not
-  covered by that theorem.
-* **The real-algebraic backend.**  `RenegarBackend` is a structure carrying a cost bound; it has no
-  correctness field.  Renegar's algorithm is cited, not formalised, so Theorems 1 and 2 are
-  **conditional**.  Anything that calls this "verified Algorithm 1" is overstating it.
-* **The executable layer.**  `verification/` holds a Python model of the algorithms and a
-  differential test on small instances.  That is experimental evidence, not verification, and it is
-  labelled as such in `verification/README.md`.
-* **Rank-consistency (item (ii) of `eq:phi`).**  Carried by the row inclusion, which
-  `claim8_rank_consistency` identifies with the linear system — not stated as a separate structure
-  field.  See `docs/ALGORITHM_CORRECTNESS_MAP.md`.
-
-* **Paper II's remaining gaps.** The Paper II tree proves its items for complex free
-  blocks and, for the paper's real-design specification `DECℂ`, the forward
-  direction, monotonicity, saturation and the minimum-order equivalence (via the
-  real-compression lemma `real_compress`).  Prop 3 is proved in both directions.
-  What is *not* formalised is listed in `docs/PAPER_II_PROOF_MAP.md` (interface
-  counting, OPT/FIND corollaries, the appendix instance).
+Papers III and IV are not in this repository.
 
 ## Reading order
 
 1. This file.
-2. `Q1Paper/PaperI/Claims.lean` — the paper's items in the paper's order, each with its LaTeX label,
-   its status and the name of the declaration that proves it.  It contains no proofs, so it reads as a
-   checklist; this is the shortest path from the paper into the Lean.
-3. `docs/PAPER_I_PROOF_MAP.md` — the same items with the **module and line** that define each
-   declaration, plus the proof routes and the boundaries.
-4. `docs/PAPER_I_MODULE_MAP.md` — every Lean module with its declaration count, which paper items it
-   hosts, and the module's own stated purpose.  Use it when you have a file name and want to know why
-   it exists.
-5. `docs/PAPER_I_MATHEMATICAL_GUIDE.md` — the mathematics, for a reader who does not know Lean: what the
-   paper proves and why each step needs the next.  It complements the paper rather than restating it.
-6. `docs/ALGORITHM_CORRECTNESS_MAP.md` — what is and is not proved *about the algorithms*, as opposed
-   to about the mathematics.
-7. docs/CONVENTIONS.md — the rules the repository follows: what is published, how the Lean is
-   written, how generated artefacts are regenerated, how modules are named and renamed, and how a
-   change is verified.
-8. The paper itself.
-9. `docs/PAPER_II_PROOF_MAP.md` and `docs/PAPER_II_MODULE_MAP.md` — Paper II's item map and module map, in the same layout as the Paper I maps.
+2. `docs/architecture/RESEARCH_MAP.md` — what each paper solves, and the relation between them.
+3. `docs/architecture/FORMALIZATION_SCOPE.md` — which result is `Formal`, `Partial`, `Conditional`,
+   `Paper-only`, `Research` or `Computational`.
+4. The paper you care about (`paper/*.tex`, or the PDF beside it).
+5. `docs/paper_i/GUIDE.md` — the mathematics of Paper I for a reader who does not know Lean.
+6. `Q1Paper/PaperI/CLAIMS.md` — one row per paper item, with the declaration that proves it and its
+   status.  It is generated, and CI checks it (`ClaimsCheck.lean` is one `#check` per row).
+7. `docs/paper_i/PROOF_MAP.md` — the same items with the **module and line** of each declaration.
+8. `docs/paper_i/MODULE_MAP.md` — every module, its declaration count, and the items it hosts.
+9. `docs/paper_ii/PROOF_MAP.md`, `docs/paper_v/GUIDE.md` for the other two papers.
+10. `docs/CONVENTIONS.md` — the rules this repository follows.
 
-Development history, including retracted claims and the reasons, is recorded in the project's
-development logs.  Those are **not published** in this repository: they are records, not status
-reports, and gaps they describe may have been closed since.
+## Checking it yourself
+
+```bash
+bash scripts/check.sh          # the same three scripts CI runs
+```
+
+Individually:
+
+```bash
+bash scripts/ci/lean.sh            # build, axiom audits, generated-index checks, policy checks
+bash scripts/ci/verification.sh    # the exact-arithmetic programs
+bash scripts/ci/papers.sh          # PDF freshness and the Chinese reports
+```
+
+The Lean targets worth knowing:
+
+```text
+lake build Q1Paper.PaperI.MainTheorems  Q1Paper.PaperII.MainTheorems  Q1Paper.PaperV.MainTheorems
+lake build Q1Paper.PaperV.Research.All            # research code, outside the audit
+lake env lean Q1Paper/PaperI/Audit.lean           # 443 declarations, axioms printed
+```
+
+Three numbers are worth remembering, because they are frequently misquoted: the axiom audits cover
+**443** (Paper I), **188** (Paper II) and **79** (Paper V) declarations.  These count audited
+declarations, not paper items, and not "formalised theorems".
+
+## What is *not* established
+
+The formalisation is not a machine-checked copy of the papers, and the difference matters:
+
+* **Specification.**  Paper I's condition (5b) is complex-λ; `complexDEC` is that specification and
+  the chart equivalence is proved in both directions against it.  The older `DEC` quantifies over the
+  reals and is auxiliary only.
+* **The real-algebraic backend.**  `RenegarBackend` carries a cost bound and no correctness field;
+  Renegar's algorithm is cited, not formalised, so Theorems 1 and 2 are **conditional**.
+* **The executable layer.**  `verification/` holds a Python model of the algorithms and a
+  differential test on small instances.  That is experimental evidence, not verification, and
+  `verification/README.md` labels it as such.
+* **Paper V's fixed-row model.**  Only the definitions and a degenerate branch are formalised
+  (`Models/PrescribedRows/FixedRow.lean`); the corrected fixed-row fibre and fixed spectral-factor
+  theorems are paper-level.
+* **Research code.**  `Q1Paper/PaperV/Research/` compiles and contains real lemmas, but it is not in
+  the paper's theorem chain and not in the audit.  `Research/All.lean` is its only build entry.
+
+## Development documents
+
+`docs/development/` holds live plans, not results.  Development logs, agent hand-off notes,
+one-off migration tooling and scratch output are **not published** (`.gitignore` lists them); they
+stay in the working copy, and git history keeps what was removed.

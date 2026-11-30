@@ -29,7 +29,7 @@ from lean_sources import Unresolved, by_short_name, resolve, scan, lean_paths  #
 
 # Phase snapshots: they describe the *old* layout on purpose and are deleted when the refactor
 # lands (docs/architecture/README.md).  Nothing else may be excluded.
-EXCLUDE_DOCS = ("docs/architecture/",)
+EXCLUDE_DOCS: tuple[str, ...] = ()
 
 PATH_RE = re.compile(r"^Q1Paper/\S+\.lean$")
 MODULE_TOKEN_RE = re.compile(r"([A-Za-z0-9_./-]+)\.lean\b")

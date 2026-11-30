@@ -66,7 +66,7 @@ readers who do not know Lean) and `MODULES.md` (module → declarations).
 
 ## Coverage
 
-Formalised, with declarations named in `docs/PAPER_II_PROOF_MAP.md`: the standing results,
+Formalised, with declarations named in `docs/paper_ii/PROOF_MAP.md`: the standing results,
 Claims 1–5, Propositions 1–3 (complex designs *and* the paper's real designs, both packaged as a
 single `↔`), the interface theorem (ordering half, call count, and the bisection algorithm with
 its termination, correctness and the `OPT` corollary, in both the complex and the real form), and
@@ -80,4 +80,4 @@ Not formalised, with reasons:
 * the appendix instance's full certificate — exact rational arithmetic over 64 minors, done by
   `verification/tests/paper_ii/published_example.py`; `Appendix/Main.lean` re-checks in Lean the `λ = 0` slice.
 
-The paper-level map, including which item is proved where, is `docs/PAPER_II_PROOF_MAP.md`.
+The paper-level map, including which item is proved where, is `docs/paper_ii/PROOF_MAP.md`.

@@ -9,7 +9,7 @@ Paper II's sandwich, converse direction, for the complex-design predicate
 must be re-realized by a real design with `t = dim (W/W₀)` rows.  That argument is
 not in this file; here the free block is allowed to be complex, so that Paper I's
 `claim4_converse` applies directly through the column split `Φ`.  The real-design
-refinement is tracked in `docs/PAPER_II_PROOF_MAP.md`.
+refinement is tracked in `docs/paper_ii/PROOF_MAP.md`.
 
 Contents.
 * `WRc` — the pair row space `row[L N  L A N]` for a complex free block.

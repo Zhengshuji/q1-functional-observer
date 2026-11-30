@@ -30,7 +30,7 @@ its coverage status.  The `label` column is the paper's own LaTeX label, so a cl
 * `ω = 0` is not covered by the completeness theorem; see the "What is *not* established" section of
   `docs/START_HERE.md`.
 * A row's status is about the **mathematical** item.  It is not a statement that the corresponding
-  algorithm is verified end to end; that is `docs/ALGORITHM_CORRECTNESS_MAP.md`'s subject.
+  algorithm is verified end to end; that is `docs/paper_i/ALGORITHM_CORRECTNESS.md`'s subject.
 
 **Beyond the paper's claim list**, these declarations carry the algorithm-side development and are not
 rows above: `ChartComplete.phiPoint_of_conditions` / `feasible_of_phiPoint` (the chart equivalence at

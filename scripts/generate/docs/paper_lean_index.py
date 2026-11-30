@@ -3,7 +3,7 @@
 
 `CLAIMS.md` says which Lean declaration carries each paper item, but not *where* that declaration
 lives.  This script closes that gap: for every declaration named in `CLAIMS.md` it finds the file and
-line that defines it, and writes the result to `docs/PAPER_I_PROOF_MAP.md` between the generated
+line that defines it, and writes the result to `docs/paper_i/PROOF_MAP.md` between the generated
 markers.
 
 Design notes:
@@ -31,11 +31,11 @@ sys.path.insert(0, str(ROOT / "scripts" / "checks" / "lean"))
 from lean_sources import Unresolved, by_short_name, resolve, scan  # noqa: E402
 
 CLAIMS = ROOT / "Q1Paper" / "PaperI" / "CLAIMS.md"
-TARGET = ROOT / "docs" / "PAPER_I_PROOF_MAP.md"
+TARGET = ROOT / "docs" / "paper_i/PROOF_MAP.md"
 BEGIN = "<!-- BEGIN GENERATED: claim -> declaration -> file -->"
 END = "<!-- END GENERATED -->"
 
-MODULE_TARGET = ROOT / "docs" / "PAPER_I_MODULE_MAP.md"
+MODULE_TARGET = ROOT / "docs" / "paper_i/MODULE_MAP.md"
 BEGINM = "<!-- BEGIN GENERATED: module -> purpose -->"
 ENDM = "<!-- END GENERATED -->"
 
@@ -224,7 +224,7 @@ def main() -> int:
         for name in missing:
             print(f"  unlocated: {name}", file=sys.stderr)
         if not ok:
-            print("paper_lean_index: docs/PAPER_I_PROOF_MAP.md or docs/PAPER_I_MODULE_MAP.md is stale",
+            print("paper_lean_index: docs/paper_i/PROOF_MAP.md or docs/paper_i/MODULE_MAP.md is stale",
                   file=sys.stderr)
             return 1
         return 0

@@ -3,7 +3,7 @@
 This is the guide for a reader who knows the mathematics but not Lean.  It says what the paper
 proves, why each step is needed for the next, and — in one line per step — which Lean module carries
 it.  It deliberately does **not** explain Lean syntax; for "which declaration, which file, which
-line", use `docs/PAPER_I_PROOF_MAP.md`.
+line", use `docs/paper_i/PROOF_MAP.md`.
 
 The paper itself is `paper/paper_I_dec.tex`; this file is a reading companion, not a replacement.
 
@@ -147,7 +147,7 @@ both directions:
 
 `DEC` is retained only as an auxiliary definition, linked by `complexDEC → DEC`.
 The $\omega = 0$ branch is *not* covered by the completeness theorem and is a separate case in the
-paper; see `docs/ALGORITHM_CORRECTNESS_MAP.md`.
+paper; see `docs/paper_i/ALGORITHM_CORRECTNESS.md`.
 
 ## What is and is not machine-checked
 

@@ -35,7 +35,7 @@ DOC_FILES = [
     CLAIMS_CHECK,
     PAPERV / "Claims.lean",
     ROOT / "README.md",
-    ROOT / "docs" / "PAPER_V_GUIDE.md",
+    ROOT / "docs" / "paper_v/GUIDE.md",
 ]
 
 # Some files also quote Paper I/II counts; only Paper V's own sentences are policed.

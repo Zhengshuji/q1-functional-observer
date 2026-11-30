@@ -7,7 +7,7 @@ the declarations that carry it, and a three-tier label.
 This file is narration only — it declares nothing.  `ClaimsCheck.lean` machine-checks that every
 name below resolves, so a rename breaks the build instead of silently invalidating this table.
 
-The three tiers, used for every item below and mirrored in `docs/PAPER_V_GUIDE.md`:
+The three tiers, used for every item below and mirrored in `docs/paper_v/GUIDE.md`:
 
 * **complete** — the paper's statement of the item is formalised as stated (modulo the paper's
   standing hypotheses), 79 declarations in total, audited in `Audit.lean`;
