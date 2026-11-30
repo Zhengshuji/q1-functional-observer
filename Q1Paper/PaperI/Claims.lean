@@ -109,6 +109,11 @@ Proved by `Q1Paper.MinorCoeff.pencilMinor_coeff_bitLen_le`. -/
 the Z^T Z entries through the compressed Gram, with the sharp b + omega.size bound.
 
 Proved by `Q1Paper.PaperI.compressedGram_entry_bitLen_le`. -/
+/-- **Claim 15 (ETR coefficient height)** (`lem:coeff`). `[Paper]`
+
+after clearing denominators the system Phi has coefficient bit length beta <= 240 q n^5 L.
+
+No declaration: the artifact does not cover this clause. -/
 /-- **Claim 16 (i)-(iii)** (`lem:zero`). `[Lean]`
 
 (i) iff (ii) iff (iii): spectral, no common root, constant gcd.
@@ -129,11 +134,16 @@ Proved by `Q1Paper.PaperI.ComplexityCounts.bareiss_total_bit_cost_le_quadratic`.
 the paper's O(n^21 L^2) bit-cost bound.
 
 Proved by `Q1Paper.PaperI.ComplexityCounts.bareiss_total_bit_cost_le_n21_L2`. -/
-/-- **Proposition 4** (`prop:zero`). `[Lean]`
+/-- **Proposition 4 (reduction)** (`prop:zero`). `[Lean]`
 
 for r = 0 the two conditions reduce to the system (R0).
 
 Proved by `Q1Paper.prop4_r0_iff_spectral`. -/
+/-- **Proposition 4 (cost)** (`prop:zero`). `[Paper]`
+
+the (R0) system is decided in the stated bit complexity by exact rational elimination.
+
+No declaration: the artifact does not cover this clause. -/
 /-- **Theorem 1** (`thm:fixedq`). `[Lean-conditional]`
 
 conditional on the declared real-algebraic backend: C (L+1)^(d (q+1)^2).
@@ -144,11 +154,16 @@ Proved by `Q1Paper.theorem1_conditional_params_fixedDeg`. -/
 the FPT bound C (ell+2)^(C (ell+1)^2) (beta+1)^d, same backend.
 
 Proved by `Q1Paper.theorem2_fpt_conditional`. -/
-/-- **Theorem 5** (`thm:existsr`). `[Lean]`
+/-- **Theorem 5 (encoding)** (`thm:existsr`). `[Lean]`
 
 DEC_C is equivalent to the existence of an encoding witness, with no abstract hypothesis.
 
 Proved by `Q1Paper.Thm5.DECℂ_iff_exists_encodes_auto`. -/
+/-- **Theorem 5 (size)** (`thm:existsr`). `[Paper]`
+
+the encoding has polynomial size and is constructed in polynomial time.
+
+No declaration: the artifact does not cover this clause. -/
 /-- **Corollary (arithmetic cost)** (`cor:arith`). `[Paper]`
 
 the FPT algorithm uses exp(O(ell^2 log(ell+2))) poly(L) arithmetic operations.
@@ -156,7 +171,7 @@ the FPT algorithm uses exp(O(ell^2 log(ell+2))) poly(L) arithmetic operations.
 No declaration: the artifact does not cover this clause. -/
 /-- **Corollary (bit-model time)** (`cor:time`). `[Paper]`
 
-for every r >= 0 the bit-model decision time is at most the minimum of L^{O(q^2)} and the FPT bound.
+poly(L) for r = 0, and for r >= 1 the minimum of L^{O(q^2)} and the FPT bound.
 
 No declaration: the artifact does not cover this clause. -/
 -- (no declarations: see ClaimsCheck.lean for the machine-checked index)

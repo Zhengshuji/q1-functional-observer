@@ -61,6 +61,9 @@ import Q1Paper.PaperI.MainTheorems
 -- Claim 15 (Gram entries) (lem:coeff) [Lean]
 #check @Q1Paper.PaperI.compressedGram_entry_bitLen_le
 
+-- Claim 15 (ETR coefficient height) (lem:coeff) [Paper]
+-- no declaration: not formalised
+
 -- Claim 16 (i)-(iii) (lem:zero) [Lean]
 #check @Q1Paper.claim16_i_iff_iii
 
@@ -73,8 +76,11 @@ import Q1Paper.PaperI.MainTheorems
 -- Claim 21 (app:r0) [Lean]
 #check @Q1Paper.PaperI.ComplexityCounts.bareiss_total_bit_cost_le_n21_L2
 
--- Proposition 4 (prop:zero) [Lean]
+-- Proposition 4 (reduction) (prop:zero) [Lean]
 #check @Q1Paper.prop4_r0_iff_spectral
+
+-- Proposition 4 (cost) (prop:zero) [Paper]
+-- no declaration: not formalised
 
 -- Theorem 1 (thm:fixedq) [Lean-conditional]
 #check @Q1Paper.theorem1_conditional_params_fixedDeg
@@ -82,8 +88,11 @@ import Q1Paper.PaperI.MainTheorems
 -- Theorem 2 (thm:fpt) [Lean-conditional]
 #check @Q1Paper.theorem2_fpt_conditional
 
--- Theorem 5 (thm:existsr) [Lean]
+-- Theorem 5 (encoding) (thm:existsr) [Lean]
 #check @Q1Paper.Thm5.DECℂ_iff_exists_encodes_auto
+
+-- Theorem 5 (size) (thm:existsr) [Paper]
+-- no declaration: not formalised
 
 -- Corollary (arithmetic cost) (cor:arith) [Paper]
 -- no declaration: not formalised

@@ -733,14 +733,17 @@ $$
 | 断言 14 | Lean | 字面 | – | `exists_chart_bases` |
 | 断言 15（系数） | Lean | 字面 | – | `pencilMinor_coeff_bitLen_le` |
 | 断言 15（Gram 条目） | Lean | 字面 | – | `compressedGram_entry_bitLen_le` |
+| 断言 15 (iv) ETR 系数高度 | 论文层面 | – | – | – |
 | 断言 16 (i)-(iii) | Lean | 字面 | – | `claim16_i_iff_iii` |
 | 断言 16 (iii)⇒(iv) | Lean | 字面 | – | `claim16_iii_implies_iv_of_gcd_isConst` |
 | 断言 19 | Lean | 抽象 | 模型 | `bareiss_total_bit_cost_le_quadratic` |
 | 断言 21 | Lean | 抽象 | 模型 | `bareiss_total_bit_cost_le_n21_L2` |
-| 命题 4 | Lean | 字面 | – | `prop4_r0_iff_spectral` |
+| 命题 4（归约） | Lean | 字面 | – | `prop4_r0_iff_spectral` |
+| 命题 4（位复杂度） | 论文层面 | – | – | – |
 | 定理 1 | Lean-cond. | 字面 | – | `theorem1_conditional_params_fixedDeg` |
 | 定理 2 | Lean-cond. | 字面 | – | `theorem2_fpt_conditional` |
-| 定理 5 | Lean | 字面 | – | `DECℂ_iff_exists_encodes_auto` |
+| 定理 5（编码） | Lean | 字面 | – | `DECℂ_iff_exists_encodes_auto` |
+| 定理 5（编码规模） | 论文层面 | – | – | – |
 | 推论 3（算术代价） | 论文层面 | – | – | – |
 | 推论 6（位模型时间） | 论文层面 | – | – | – |
 

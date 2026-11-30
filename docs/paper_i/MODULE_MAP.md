@@ -29,7 +29,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Algorithms/BitComplexity/ExactDiv.lean` | 11 | 5 | Claim 19, Claim 21 | integer; `tab_entry_den_eq_one_of_le_one` covers the hypothesis-free steps `k <= 1`). |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/Hadamard.lean` | 7 | 5 | — | constant `bitLenInt (n!)` by the sharp Hadamard constant in Claim 21. |
 | `Q1Paper/PaperI/Algorithms/BitComplexity/TotalCost.lean` | 9 | 5 | — | (under `3 <= n`, `2 <= L`, `B <= 123 * n ^ 6 * L`). |
-| `Q1Paper/PaperI/Algorithms/ExistsReal/T5Auto.lean` | 2 | 2 | Theorem 5 | `(hNk : N.rank = k)`. |
+| `Q1Paper/PaperI/Algorithms/ExistsReal/T5Auto.lean` | 2 | 2 | Theorem 5 (encoding) | `(hNk : N.rank = k)`. |
 | `Q1Paper/PaperI/Algorithms/ExistsReal/T5Complete.lean` | 9 | 6 | — | (`Q1Paper/PaperI/Algorithms/ExistsReal/Theorem5.lean`). |
 | `Q1Paper/PaperI/Algorithms/ExistsReal/T5DecC.lean` | 16 | 8 | — | complex basis matrix of `ker [C_ℂ A_ℂ; C_ℂ]`", a rank/dimension count. |
 | `Q1Paper/PaperI/Algorithms/ExistsReal/Theorem5.lean` | 31 | 7 | — | theory of the reals. |
@@ -61,7 +61,7 @@ docstring so a reader can see the author's stated purpose.
 | `Q1Paper/PaperI/Algorithms/ZeroFreeRows/Claim16Gcd.lean` | 19 | 10 | Claim 16 (i)-(iii) | "no common complex root" form (ii). |
 | `Q1Paper/PaperI/Algorithms/ZeroFreeRows/DecR0Iface.lean` | 3 | 2 | — | particular algorithm. |
 | `Q1Paper/PaperI/Algorithms/ZeroFreeRows/FinReindex.lean` | 6 | 4 | — | Two independent "last mile" tools for the `r = 0` case of the `DEC` statements. |
-| `Q1Paper/PaperI/Algorithms/ZeroFreeRows/Prop4.lean` | 9 | 5 | Proposition 4 | (R0) decides feasibility. |
+| `Q1Paper/PaperI/Algorithms/ZeroFreeRows/Prop4.lean` | 9 | 5 | Proposition 4 (reduction) | (R0) decides feasibility. |
 | `Q1Paper/PaperI/Audit.lean` | 0 | 0 | — | that the Paper I map records as formalized, the axioms its proof depends on. |
 | `Q1Paper/PaperI/Bridges/ChartEquivalence/ChartComplete.lean` | 12 | 11 | — | file proves the first and most specific one. |
 | `Q1Paper/PaperI/Bridges/ChartEquivalence/ChartComplex.lean` | 4 | 1 | — | stack, and use that complexification preserves the rank. |
