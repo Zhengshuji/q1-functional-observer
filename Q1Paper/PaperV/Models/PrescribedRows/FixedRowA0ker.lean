@@ -37,17 +37,9 @@ noncomputable def A0kerLM (P0 : ℂ → Matrix (Fin r0) (Fin d') ℂ)
     (Fin d' → ℂ) →ₗ[ℂ] ((Fin r0 → ℂ) × (Fin r → ℂ) × (Fin a → ℂ)) where
   toFun v := (P0 α *ᵥ v, ((α • X - B0) *ᵥ v, M *ᵥ v))
   map_add' u v := by
-    refine Prod.ext ?_ ?_
-    · simp only [Matrix.mulVec_add]
-    · refine Prod.ext ?_ ?_
-      · simp only [Matrix.mulVec_add]
-      · simp only [Matrix.mulVec_add]
+    simp [Matrix.mulVec_add]
   map_smul' c v := by
-    refine Prod.ext ?_ ?_
-    · simp only [Matrix.mulVec_smul]
-    · refine Prod.ext ?_ ?_
-      · simp only [Matrix.mulVec_smul]
-      · simp only [Matrix.mulVec_smul]
+    simp [Matrix.mulVec_smul]
 
 @[simp]
 theorem A0kerLM_apply (P0 : ℂ → Matrix (Fin r0) (Fin d') ℂ)
