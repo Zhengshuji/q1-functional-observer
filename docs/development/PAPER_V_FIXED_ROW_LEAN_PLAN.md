@@ -59,7 +59,7 @@
 
 - 新模块只在 `FixedRow` 命名空间，不导入旧 `MainTheorems`；
 - 待 L1–L3 完成后再决定是否加入 `ClaimsCheck/Audit`；
-- 未完成前保持 Experimental，不增加 79 条审计计数。
+- 未完成前保持 Experimental，不增加 88 条审计计数。
 
 ## 3. 顺序与依赖
 

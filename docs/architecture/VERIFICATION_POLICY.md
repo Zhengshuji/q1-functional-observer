@@ -76,7 +76,7 @@
 - `verification/tests/paper_i/encoding_rowspace.py` 的第 4 项（外部实例上的负控制）需要仓库里没有的数据：它打印
   一行 skip 后继续。**CI 不得依赖无法从仓库获得的数据**，所以这不是失败，但也不能算通过。
 - 断言失败就是失败；没有"警告级"的失败。
-- 文档里出现的计数（443／188／79）由 `scripts/checks/lean/` 下的检查器守；`verification/` 的模块数
+- 文档里出现的计数（443／188／88）由 `scripts/checks/lean/` 下的检查器守；`verification/` 的模块数
   与实例数不写进论文，避免把工具规模当成数学结论。
 
 ## 8. 归档与调试脚本的地位

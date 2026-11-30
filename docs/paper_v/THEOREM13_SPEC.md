@@ -2,7 +2,7 @@
 # Theorem 13 proof specification (paper-level; Lean bridge status)
 
 > This file records the exact mathematical interfaces needed to finish Theorem 13 in Lean.
-> It is a specification, not a proof and not an audited theorem.  The audited count remains 79.
+> It is a specification, not a proof and not an audited theorem.  The audited count remains 88.
 
 ## Statement
 
@@ -91,7 +91,7 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 
 - *Experimental*: standalone compiled kernel, not imported by `MainTheorems`.
 - *Integrated*: imported and used by the paper theorem entry.
-- *Audited*: in `ClaimsCheck` / `Audit` and in the 79 count.
+- *Audited*: in `ClaimsCheck` / `Audit` and in the 88 count.
 
 All Theorem 13 research files below are **Experimental**:
 `ParamField`, `AlgebraicDependence`, `ChartParam`, `ImageCoordRing`, `Dependence`, `ChartIndex`.
