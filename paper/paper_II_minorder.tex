@@ -132,9 +132,10 @@ modulo the measured rows,
 \begin{equation}\label{eq:indep}
 \operatorname{rank}\begin{bmatrix}C\\ L_0\end{bmatrix}=p+r_0 .
 \end{equation}
-This is the setting of the cited order bounds. If a prescribed row lies in $\operatorname{row}C$,
-it is directly measured and should be removed before applying $q_0$ and $n_0-p$; the corresponding
-total order is recovered by adding the removed rows back. Without \eqref{eq:indep} the bound
+This is the model studied in this paper and the setting of the cited order bounds. For a general
+fixed-row input one can row-reduce $[C;L_0]$ to separate measured and functional rows, but the
+reduced $r_0$ and the total order have to be tracked; that normalization is not used below. Without
+\eqref{eq:indep} the bound
 $q_{\min}\le n_0-p$ is false: for $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$,
 $C=(1\ 0)$ and $L_0=I_2$, one has $q_{\min}=2$ while $n_0-p=1$.
 

@@ -26,7 +26,7 @@
 
 设定与 Paper I 相同（Paper I 的系统方程里还有输入项 $Bu$，本篇写系统时保留它，判定与构造都不使用）：$\dot{x}=Ax+Bu$、$y=Cx$、$z=L_0x$，其中 $A\in\mathbb Q^{n\times n}$、$C\in\mathbb Q^{p\times n}$ 取行满秩（$p=\operatorname{rank}C$）、$L_0\in\mathbb Q^{r_0\times n}$。本文始终假设指定行相对测量行独立：
 $$\operatorname{rank}\begin{bmatrix}C\\L_0\end{bmatrix}=p+r_0.$$
-这是所引阶界的适用设定；若某指定行落在 $\operatorname{row}C$ 中，它已被直接测量，应先剔除后再用 $q_0$ 与 $n_0-p$，最后把剔除的行加回。没有该假设时 $q_{\min}\le n_0-p$ 不成立：$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$、$C=(1\ 0)$、$L_0=I_2$ 有 $q_{\min}=2$ 而 $n_0-p=1$。设 $q\ge r_0$ 且 $q\le n$，$r=q-r_0$；观测器行是分块 $L=[L_0;R]$（$R\in\mathbb R^{r\times n}$）的行：$L_0$ 的 $r_0$ 行称为*指定行*，$R$ 的 $r$ 行称为*自由行*，$L$ 的 $q$ 行称为*观测器行*；只考虑实观测器。输入数据以二进制编码，$\mathcal L$ 为总位长；自由参数 $R$ 不属于输入数据，故不计入 $\mathcal L$。
+这是本文研究的模型，也是所引阶界的适用设定。对一般的固定行输入，可对 $[C;L_0]$ 作行消元以分离测量行与功能行，但约化后的 $r_0$ 与总阶需要另行跟踪；本文不使用该规范化。没有该假设时 $q_{\min}\le n_0-p$ 不成立：$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$、$C=(1\ 0)$、$L_0=I_2$ 有 $q_{\min}=2$ 而 $n_0-p=1$。设 $q\ge r_0$ 且 $q\le n$，$r=q-r_0$；观测器行是分块 $L=[L_0;R]$（$R\in\mathbb R^{r\times n}$）的行：$L_0$ 的 $r_0$ 行称为*指定行*，$R$ 的 $r$ 行称为*自由行*，$L$ 的 $q$ 行称为*观测器行*；只考虑实观测器。输入数据以二进制编码，$\mathcal L$ 为总位长；自由参数 $R$ 不属于输入数据，故不计入 $\mathcal L$。
 
 **观测器条件**（与 Paper I 的式 (1)、式 (2) 相同）。阶为 $q$ 的函数观测器是矩阵 $L=\begin{bmatrix}L_0 \\ R\end{bmatrix}\in\mathbb R^{q\times n}$，使得
 
@@ -394,12 +394,12 @@ $$
 | 复可行性下降到实行对空间（经由复生成空间的实点） | 桥接引理 | 逐字 | 实点下降 | `re_im_mem_of_mem_span`, `mem_of_phi_mem_span`, `isFeasible_real_of_span_phiPair` |
 | 实设计的命题 3，打包为一个等价 | 打包 | 逐字 | 实设计 | `tMinC_eq_of_real_graph`, `tMinC_eq_iff_real_graph` |
 | $O(\log(\ell+2))$ 的计数：二分每次保留一半区间，并在 $\log_2 N+1$ 次折半内收缩 | 调用计数 | 逐字 | — | `bisectGo`, `bisectGo_spec`, `bisectGo_collapses`, `lt_two_pow_log2_succ` |
-| 推论 5（$\mathrm{OPT}$），复设计：在 $[0,2\ell]$ 上对 $\mathrm{DEC}$ 二分返回 $t_{\min}$ | 全条 | 逐字 | — | `tMin_eq_bisectGo` |
-| 推论 5（$\mathrm{OPT}$），实设计 | 全条 | 逐字 | 实设计 | `tMinC_eq_bisectGo` |
+| 推论 5（$\mathrm{OPT}$），复设计：在 $[0,2\ell]$ 上对 $\mathrm{DEC}$ 二分返回 $t_{\min}$ | 可行分支 | 部分 | — | `tMin_eq_bisectGo`（要求 `tMinSet` 非空；无 $Q$、无 $+\infty$ 分支） |
+| 推论 5（$\mathrm{OPT}$），实设计 | 可行分支 | 部分 | 实设计 | `tMinC_eq_bisectGo`（要求 `tMinCSet` 非空；无 $Q$、无 $+\infty$ 分支） |
 
 有两类证据支持上述陈述，而工件记录了哪条陈述依赖哪一类。
 
-1. *Lean 4 与 Mathlib。* 2.4 节的结构性陈述、命题 2 与命题 3 的维数部分、命题 3 的数值那一半连同它的两个方向（在 $\mathbb C$ 上与在本文的实设计上，各自打包为单个等价）、定理 4 中关于阶的那一半及其背后的计数论证（二分过程、终止性、正确性、调用次数）、以及推论 5 的复形式与实形式，都已形式化；表 III 逐条列出它们，并给出表述等级与声明名称。覆盖范围有两点。第一，断言 4 的下半 $\omega+1\le\dim W$ 是在代数闭域上形式化的，故“谱条件排除可行 $W$ 满足 $\dim W=\dim\pi_1(W)$”这一图论证已被覆盖。第二，留在形式化之外的是精确采样算法本身与位成本核算。引理 1 的线性代数部分由 `exists_generalizedInverse`、`lift_chart_coordinates`、`affine_lift_sharedDenominator` 检查（要素级）；采样接口的正确性与复杂度是外部引用的内容。接口定理的调用次数与判定的证书仍已形式化。每个声明都只在内核中针对（`propext`、`Classical.choice`、`Quot.sound`）进行检查，而可计算的二分是无公理的；把 $\dim W=\dim\pi_1(W)$ 转成核条件的 Popov–Belevitch–Hautus 判据仍停留在论文层面。
+1. *Lean 4 与 Mathlib。* 2.4 节的结构性陈述、命题 2 与命题 3 的维数部分、命题 3 的数值那一半连同它的两个方向（在 $\mathbb C$ 上与在本文的实设计上，各自打包为单个等价）、定理 4 中关于阶的那一半及其背后的计数论证（二分过程、终止性、正确性、调用次数）、以及推论 5 的复形式与实形式的**可行分支**，都已形式化；完整 $\mathrm{OPT}(Q)$、$Q<r_0$ 的 $+\infty$ 分支和可执行 $\mathrm{DEC}$ 后端没有形式化。表 III 逐条列出它们，并给出表述等级与声明名称。覆盖范围有两点。第一，断言 4 的下半 $\omega+1\le\dim W$ 是在代数闭域上形式化的，故“谱条件排除可行 $W$ 满足 $\dim W=\dim\pi_1(W)$”这一图论证已被覆盖。第二，留在形式化之外的是精确采样算法本身与位成本核算。引理 1 的线性代数部分由 `exists_generalizedInverse`、`lift_chart_coordinates`、`affine_lift_sharedDenominator` 检查（要素级）；采样接口的正确性与复杂度是外部引用的内容。接口定理的调用次数与判定的证书仍已形式化。每个声明都只在内核中针对（`propext`、`Classical.choice`、`Quot.sound`）进行检查，而可计算的二分是无公理的；把 $\dim W=\dim\pi_1(W)$ 转成核条件的 Popov–Belevitch–Hautus 判据仍停留在论文层面。
 2. *精确有理算术。* 附录 A 的实例由 `scripts/verify_paperII_example.py` 在精确有理算术中验证：它重算 $k=4$、$d_0=6$、$s_0=2$、$\ell=4$、式 (1) 的两个秩，以及束的行列式消失连同其 $64$ 个 $7$ 阶子式的最大公因式 $1$，还有进入式 (9) 的 $[U_0;V_0]$ 的秩；同一脚本还固定一个整数向量，某个 Lean 声明会把它重新检查为束在 $\lambda=0$ 处的核向量，因此两层不会彼此漂移。这排除了算术失误，但并不替代证明。
 
 Lean 开发与精确算术脚本构成位于 <https://github.com/Zhengshuji/q1-functional-observer> 的工件。在以引用形式调用的经典事实中，断言 1 背后的秩恒等式也在工件中得到证明（那里它在线性映射的层面上使用）；其余被引用的事实仅作为参考，并未形式化。
@@ -490,12 +490,12 @@ $$
 
 **状态。** 恒等式、参数化与图册数已核对；把这三层写成半代数系统并给系数位长估计是 *[待完成]*，由此得到的 $\varepsilon$-敏感复杂度界（形如 $\operatorname{poly}(\mathcal L)(\varepsilon+1)(2\ell)^{\varepsilon+1}\exp(O(N_\varepsilon\log(\ell+2)))$）同样只是 *[待完成]*。
 
-### 6.4 位复杂度：已并入正文 [外部引用待核实]
+### 6.4 位复杂度：已并入正文 [已核对]
 
 上一版的注记 4 说"位界要另立定理"。当前正文把 Safey–Zhi 第 2.1 节 SamplingPoints 的位复杂度
-$\ell J^{k+1}D^{O(k)}$ 代入图册系统：$K\le\ell^2+2\ell$、$s,d=O(\ell+1)$、$\beta=\operatorname{poly}(\mathcal L)$，得到 FIND 的位运算上界；输出表示的次数与系数位长由同一接口给出，提升步骤只做有理线性组合与清分母，不改变该界。
+$\beta J^{k+1}D^{O(k)}$ 代入图册系统：$K\le\ell^2+2\ell$、$s,d=O(\ell+1)$、$\beta=\operatorname{poly}(\mathcal L)$，得到 FIND 的位运算上界；输出表示的次数与系数位长由同一接口给出，提升步骤只做有理线性组合与清分母，不改变该界。
 
-该接口的位复杂度在 sz10 第 2.1 节明确给出：$\ell J^{k+1}D^{O(k)}$ 次位运算，输出次数 $O(D)^{k}$、系数位长 $\ell D^{O(k)}$。BPR 的采样章节是它的底层参考，不是额外的未证步骤。
+该接口的位复杂度在 sz10 第 2.1 节明确给出：$\beta J^{k+1}D^{O(k)}$ 次位运算，输出次数 $O(D)^{k}$、系数位长 $\beta D^{O(k)}$（原文用 $\ell$ 表示输入系数位长，本文记为 $\beta$）。BPR 的采样章节是它的底层参考，不是额外的未证步骤。
 
 代入图册参数 $K\le\ell^2+2\ell$、$s,d=O(\ell+1)$、$\beta=\operatorname{poly}(\mathcal L)$，即得
 
@@ -503,7 +503,7 @@ $$
 T_{\mathrm{FIND}}\ \le\ \exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L),
 $$
 
-与 DEC、OPT 同阶。**[待核实] 只针对外部引用本身**：sz10 第 2.1 节的接口表述与 bpr96 第 3 节的具体定理，我没能独立打开原文核对（PDF 不可取），所以"引用哪一条、界里 $s$ 与 $K$ 的确切位置"仍需对照原文。正文的数学推导与 6.1、6.2 的核对一致。
+与 DEC、OPT 同阶。sz10 第 2.1 节的接口已对照原文；原文的变量数记作 $k$，本文记作 $K$，系数位长记作 $\beta$。
 
 **提升两种写法 [已核对]。** 正文用广义逆 $M^\sharp=V_RU_L$（由秩分解 $M=UV$ 给出）；等价的坐标写法是取 $M$ 的一个 $d_0$ 阶非零子式 $M_{I,J}$，令 $u$ 在 $I$ 上等于 $w_JM_{I,J}^{-1}$、其余为零，则 $uM=w$。两者都是固定的有理线性截面，故提升不引入新的代数数，位代价被采样输出支配。
 
@@ -511,7 +511,7 @@ $$
 
 - **可形式化**（与现有 Lean 兼容）：6.2 的引理 C（关系表示与 $\pi_\lambda$ 公式）、PBH 与 Kalman 的等价、6.3 的分解恒等式；对应接口可命名为 `relation_graph`、`pbh_iff_kalman`、`excess_identity`。注意 6.2 的 $\Gamma$ 与正文的压缩块 $G$ 不是同一个对象（本章用 $\Gamma$ 区分），$\mathcal B$ 也与因子矩阵 $B$ 无关。
 - **不可形式化**（属算法后端）：采样点算法的执行、位界与精确实代数编码。
-- **待办**：① 把 6.4 的两处待核实（定理号、$s$ 的位置）钉死；② 6.1 的计数修正已并入英文正文，中文稿跟随 tex/PDF；③ 若要写 excess 界，先补 6.3 的系统化与系数位长估计。
+- **待办**：① 6.1 的计数修正已并入英文正文，中文稿跟随 tex/PDF；② 若要写 excess 界，先补 6.3 的系统化与系数位长估计。
 
 ### 6.6 形式化落点（Lean）
 
