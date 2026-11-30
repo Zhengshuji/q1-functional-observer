@@ -186,7 +186,7 @@ states the stratum-wise version that survives.
 
 ## 文档同步（强制）
 
-英文 `paper/paper_V_fibre.tex` 与 PDF 是唯一事实源；`paper/zh/paper_V_fibre.zh.md` 必须与英文同节序、同定理/公式编号、同结论/假设/限定。英文改动须在同一 commit 同步中文，或在中文文件顶部标 `Stale` 并列出未同步的节/定理；中文不得声称比 PDF 更强的结论。当前中文稿为 **stale**（未同步 2026-11-30 的固定行修正与符号统一）。
+英文 `paper/paper_V_fibre.tex` 与 PDF 是唯一事实源；`paper/zh/paper_V_fibre.zh.md` 必须与英文同节序、同定理/公式编号、同结论/假设/限定。英文改动须在同一 commit 同步中文，或在中文文件顶部标 `Stale` 并列出未同步的节/定理；中文不得声称比 PDF 更强的结论。中文稿已于 2026-11-30 同步固定行更正（§V-E，定理 28–29，反例），当前不标 stale。
 
 ## 固定行 Lean 计划
 
