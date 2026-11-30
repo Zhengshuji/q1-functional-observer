@@ -203,3 +203,12 @@ $$
 - Theorem 4 的 GCD 判据是扎实的代数接口，可原样迁移到修正纤维；
 - Theorem 13 的 incidence/有限谱集/不可约性思路值得保留，但必须换到固定行 incidence 空间；
 - 现有 Lean 内核（pivot、chart、cover、消去乘积）可复用，但“q 行自由”的覆盖结论不能直接作为原始问题的证明。
+
+## 9. GPT 终审
+
+2026-11-30：按初审意见补上 `I^\circ` 的 `Mv≠0` 限制、`a=0` 分支、`g=1` 的 Bézout 矛盾、全零子式分支与清分母后的 monic 特殊化。ChatGPT 终审回复：
+
+> 可以进入 Lean。Theorem 13′ 未发现数学漏洞。
+
+论文 `paper/paper_V_fibre.tex` 已加入 `§ Model correction`（Theorem 2′/13′、反例、`A_0^{\ker}`）。
+下一步按修正后的固定行模型继续 Lean。

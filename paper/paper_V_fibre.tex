@@ -135,6 +135,12 @@ compatibility is a genuine constraint is left open (Section~\ref{sec:open}). We 
 the fibre criterion is \emph{the} natural algorithm: it is the criterion that the geometry of the
 fibre supplies.
 
+\emph{Model caveat.} The integer $q$ counts the prescribed rows of $L_0$ as well as the free rows.
+Theorems~\ref{thm:fibre} and~\ref{thm:factor} describe the fibre when all $q$ rows are free; they
+do not by themselves settle the prescribed-$L_0$ problem. The fixed-row fibre and the corrected
+spectral-factor statement are Theorem~\ref{thm:fibre-fixed} and Theorem~\ref{thm:factor-fixed} in
+\S\ref{sec:model-correction}; a counterexample to the naive bridge is given there.
+
 \section{Preliminaries}\label{sec:prelim}
 
 \subsection{Notation}\label{sec:notation}
@@ -204,6 +210,12 @@ products gives the dimension $q\cdot\dim(T\cap U)$. For nonemptiness, $T\cap(U-x
 $x\in U+T$, and rows of $H_iZ''$ with $H_i\in U$ satisfy this for all $i$ exactly when
 $UZ''\subseteq U+T$.
 \end{proof}
+
+\noindent\emph{Scope.} The fibre in Theorem~\ref{thm:fibre} is the fibre when all $q$ rows of $L$ are
+free. If $L_0$ is prescribed, its $r_0$ rows are fixed and the correct fibre has dimension
+$(q-r_0)a$, not $q a$; the fixed-row version is Theorem~\ref{thm:fibre-fixed} in
+\S\ref{sec:model-correction}. In particular, the dimension $q a$ is not the dimension of the
+original prescribed-row fibre.
 
 \begin{remark}\label{rem:T-invariant}
 $T$ is intrinsic but $Z''$ and $T$'s description change with the choice of complement in
@@ -502,6 +514,12 @@ $d'$-minor vanishes \emph{identically} at $\alpha_0$, i.e.\ $\lambda-\alpha_0$ d
 $F[\lambda]$, and $\alpha_0$ kills every minor at every point of the fibre. Together with $g\in\mathbb
 C[\lambda]$ this is the uniform badness claimed, and it shows $k\ge1$.
 \end{proof}
+
+\noindent\emph{Scope.} The proof uses $Y\in\mathbb C^{qa}$, i.e.\ all $q$ rows are free. For a
+prescribed block $L_0$ the correct parameter space is $\mathbb C^{ra}$ with $r=q-r_0$; the
+fixed-row version is Theorem~\ref{thm:factor-fixed} in \S\ref{sec:model-correction}. The
+common-direction hypothesis is a hypothesis of the all-free model and does not by itself fix the
+prescribed-row bridge.
 
 \begin{thm}[Closed; not necessarily thin]\label{thm:closed}
 Assume $q>d'$ and the common-direction hypothesis of Theorem~\ref{thm:factor}, so that badness at
@@ -841,13 +859,13 @@ that this paper states but does not establish; ``open'' means not settled here.
 \toprule
 Result & Status & Remark \\
 \midrule
-Thm.~\ref{thm:fibre} (fibre) & proved & affine; dimension $q\,a$ when nonempty \\
+Thm.~\ref{thm:fibre} (fibre) & proved & affine, all-free model; dimension $q\,a$; fixed-row: Thm.~\ref{thm:fibre-fixed} \\
 Thm.~\ref{thm:criterion} (criterion) & proved & $d'\ge1$; $\mathcal F_U\ne\varnothing$ \\
 Lemma~\ref{lem:specialize}, Cor.~\ref{cor:every-bad} & proved & specialisation \\
 Thm.~\ref{thm:intrinsic} (intrinsic form) & proved & \\
 Thm.~\ref{thm:witness} (witness) & conditional & $U$ rational; bit size poly in the resultant height $H_D$, not in $\mathcal L$ alone (open (B)) \\
 Thm.~\ref{thm:rp} (one-sided test) & proved & soundness; probability given grids \\
-Thm.~\ref{thm:factor} (fixed factor) & proved & $q>d'$, common direction \\
+Thm.~\ref{thm:factor} (fixed factor) & proved & all-free model; $q>d'$, common direction; fixed-row: Thm.~\ref{thm:factor-fixed} under $\dim\mathcal B_0<r$ \\
 Prop.~\ref{prop:coeff} (coefficient test) & proved & uniform badness \\
 Cor.~\ref{cor:closed} (closedness) & conditional & on each stratum $a=\mathrm{const}$; global closedness is false, Ex.~\ref{ex:noclose}, (E) \\
 Thm.~\ref{thm:closed} (closed; not thin) & conditional & same stratum restriction; global statement false \\
@@ -870,6 +888,106 @@ kernel-checked (the necessity direction is the single declaration
 closedness question of Section~\ref{sec:open}(E) is not merely unproved:
 it is false (Example~\ref{ex:noclose}), so no strengthening of Corollary~\ref{cor:closed} along the
 strata is available.
+
+\subsection{Correction: prescribed rows versus free rows}\label{sec:model-correction}
+
+The integer $q$ in Theorem~\ref{thm:fibre} is the total number of rows of $L=[L_0;R]$, so it
+includes the $r_0$ prescribed rows of $L_0$. Only the $r=q-r_0$ rows of $R$ are free. Theorem~\ref{thm:fibre}
+describes the fibre when all $q$ rows are free; it is not the fibre of the original prescribed-row problem.
+
+The bridge can fail. Take $n=4$,
+$$
+A=\begin{pmatrix}0&-1&0&0\\0&0&0&0\\1&0&0&0\\0&0&1&0\end{pmatrix},\qquad
+C=\begin{pmatrix}0&0&0&1\end{pmatrix},
+$$
+$L_0=\begin{pmatrix}1&0&0&0\\2&0&0&1\end{pmatrix}$ and $R_y=\begin{pmatrix}0&1&y&0\end{pmatrix}$, so
+$q=3$, $r_0=2$, $r=1$. With $N=[e_1\ e_2]$,
+$$
+H=LN=\begin{pmatrix}1&0\\2&0\\0&1\end{pmatrix},\qquad
+H_A=LAN=\begin{pmatrix}0&-1\\0&-2\\y&0\end{pmatrix},
+$$
+$d'=2$, $U=\mathbb C^2$, $T=\mathrm{span}\{(1,0)\}$, $a=1$, and $(5a)$ holds for all $y$. The
+compressed pencil is
+$$
+P_y(\lambda)=\begin{pmatrix}\lambda&1\\2\lambda&2\\-y&\lambda\end{pmatrix},
+$$
+whose second-order minors are $0,\lambda^2+y,2(\lambda^2+y)$; their gcd is $\lambda^2+y$. Thus every
+fibre point is pointwise bad, but there is no $y$-independent $\lambda_0$ at which all points drop
+rank. This is exactly the failure of the naive bridge.
+
+\emph{The fixed-row fibre.} Put $H_0=L_0N$, $H_{A,0}=L_0AN$ and
+$G_0=L_0AN-(L_0N)Z''$. The prescribed rows contribute the fixed block $(H_0,H_{A,0})$; only the
+last $r$ rows of $H_A$ vary.
+
+\begin{thm}[Fixed-row fibre]\label{thm:fibre-fixed}
+Assume $G_0\in T^{r_0}$ and $H_0Z''+G_0\in U^{r_0}$. Then the admissible $H_A$ for the fixed
+$L_0$ are $HZ''+G$ with $G$ having first $r_0$ rows equal to $G_0$ and remaining rows
+$G_i\in T\cap(U-H_iZ'')$. The fibre is a product of $r$ cosets of $T\cap U$, of dimension
+$r\,a=(q-r_0)a$; otherwise it is empty.
+\end{thm}
+
+\begin{proof}
+The first $r_0$ rows are fixed by $L_0$. For each free row the argument of
+Theorem~\ref{thm:fibre} applies separately; the product of the $r$ cosets has dimension
+$r\dim(T\cap U)$. The two fixed-row conditions are exactly the requirements that the prescribed
+rows themselves satisfy $(5a)$ and lie in the admissible affine space.
+\end{proof}
+
+\emph{Fixed spectral factor.} Let $P_0(\alpha)=\alpha H_0-H_{A,0}$ be the fixed-row compressed
+pencil and write the free-row reduced pencil as $\lambda X-B_0-YM$ with $Y\in\mathbb C^{r\times a}$.
+Define
+$$
+\mathcal B_0=\{(\alpha,[v]):\ P_0(\alpha)v=0\}\subseteq\mathbb A^1\times\mathbb P^{d'-1}.
+$$
+
+\begin{thm}[Fixed spectral factor]\label{thm:factor-fixed}
+Assume $d'\ge1$, the fixed-row fibre is nonempty, $r\ge1$, and $\dim\mathcal B_0<r$. If every point
+of the fixed-row fibre is pointwise bad, then it is uniformly bad: there is a $\lambda_0$ independent
+of $Y$ at which every point drops rank, equivalently $g\in\mathbb C[\lambda]$.
+\end{thm}
+
+\begin{proof}
+If $a=0$ the parameter space is a single point and there is nothing to prove, so assume $a\ge1$.
+Let
+$$
+\mathcal I^\circ=\{(Y,\alpha,[v]):\ (\alpha,[v])\in\mathcal B_0,\ Mv\ne0,\
+(\alpha X-B_0-YM)v=0\}.
+$$
+For fixed $(\alpha,[v])\in\mathcal B_0$ with $Mv\ne0$, each free row gives one independent
+non-trivial linear condition on its $a$ coordinates, so the fibre over $(\alpha,[v])$ has dimension
+$r(a-1)$. Hence
+$$
+\dim\mathcal I^\circ\le\dim\mathcal B_0+r(a-1)<r+r(a-1)=ra,
+$$
+and the closure $Z$ of its projection to $\mathbb C^{ra}$ is proper. If $Y\notin Z$ has a common
+root, then $Mv=0$; the free-row equations reduce to $(\alpha X-B_0)v=0$, so $\alpha$ belongs to
+$$
+A_0^{\ker}=\left\{\alpha:\ \operatorname{rank}
+\begin{bmatrix}P_0(\alpha)\\ \alpha X-B_0\\ M\end{bmatrix}<d'\right\}.
+$$
+The set $A_0^{\ker}$ is Zariski closed in $\mathbb A^1$. If $A_0^{\ker}=\mathbb A^1$, then for every
+$\alpha$ there is a nonzero $v$ with $P_0(\alpha)v=0$, $(\alpha X-B_0)v=0$ and $Mv=0$; for every $Y$
+this $v$ is a common root at $\alpha$, so the fibre is uniformly bad. Otherwise $A_0^{\ker}$ is finite.
+
+Let $f_1,\dots,f_s$ be the $d'$-minors over $R=\mathbb C[Y]$, and let $g$ be their monic gcd over
+$K=\operatorname{Frac}(R)$. If $g=1$, Bézout gives $\sum_j h_jf_j=1$; clearing denominators yields a
+nonzero $E(Y)$ in the ideal $(f_1,\dots,f_s)$, so on the nonempty open set $E(Y)\ne0$ there is no
+common root, contradicting pointwise badness. Thus $k=\deg g\ge1$. After clearing denominators,
+$g_Y(\lambda)=G(Y,\lambda)/D(Y)$ is monic on a nonempty open set $\Omega$ and is a common divisor
+of the specialised minors. For $Y\in\Omega\setminus Z$ all its roots lie in $A_0^{\ker}$, and
+$k\le d'$ because each $d'$-minor has $\lambda$-degree at most $d'$. With
+$\varphi(\lambda)=\prod_{\alpha\in A_0^{\ker}}(\lambda-\alpha)^{d'}$ we have $g_Y\mid\varphi$ on
+$\Omega\setminus Z$. A monic polynomial of fixed degree dividing the fixed $\varphi$ has only
+finitely many possibilities, so the coefficients of $g$, as rational functions on the irreducible
+parameter space, are constant; hence $g\in\mathbb C[\lambda]$. Any root $\lambda_0$ of $g$ is the
+required uniform spectral point.
+\end{proof}
+
+\noindent\emph{Status of the correction.} Theorem~\ref{thm:fibre-fixed} and
+Theorem~\ref{thm:factor-fixed} replace the prescribed-row reading of Theorems~\ref{thm:fibre} and
+\ref{thm:factor}; the latter remain valid for the all-free enlargement. The counterexample above
+satisfies $q>d'$ but not $\dim\mathcal B_0<r$, so it is consistent with
+Theorem~\ref{thm:factor-fixed}.
 
 \section{Open problems}\label{sec:open}
 
