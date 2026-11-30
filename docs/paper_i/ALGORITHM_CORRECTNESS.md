@@ -4,7 +4,11 @@ This document maps an external review's six propositions (A–F) for algorithm c
 Lean development, and states exactly which single theorem is missing.  It is the answer to the
 question "are Algorithms 1 and 2 verified?" — no, but the gap is narrower than it looks.
 
-Last updated: 2026-11-24, after the axiom audit reached 418 declarations.
+Last updated: 2026-11-30 — the axiom audit now covers **443** declarations.  The six propositions below
+were written when it covered 418; every declaration and path they cite is still current (CI checks
+them), but the *wording* of "what is missing" predates the later additions (`RenegarFaithful`, the
+fixed-row work).  For the current per-item status see `docs/architecture/FORMALIZATION_SCOPE.md` and
+`docs/architecture/ALGORITHM_IMPLEMENTATION_STATUS.md`.
 
 ## The six propositions
 
