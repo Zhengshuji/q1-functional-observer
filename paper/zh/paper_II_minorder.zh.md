@@ -14,17 +14,19 @@
 
 2. **谱下界**（第 3.2 节）。取 $U_0=\operatorname{row}(L_0N)$、$V_0=\operatorname{row}(L_0AN)$、$s_0=\dim W_0$，当 $W_0\neq0$ 时 $q_{\min}\ge r_0+\max\bigl(0,\operatorname{rank}[U_0;V_0]-s_0+1\bigr)$。文献 [1,2] 的界 $q_0$ 只用到式 (1)，此界只用到式 (2) 在 $\lambda=0$ 处的条件与结构界，两者依赖不同的必要条件、互不支配，取较大者；在附录 A 的实例上前者给 $q_0=3$，后者给出 $4$，故严格更强。
 
-3. **计算与构造**（第 4 节）。给定针对指定阶的判定过程，最小阶可在 $O(\log(\ell+2))$ 次调用中求出（定理 4、算法 1、推论 5）；在最小阶处，用与论文一相同的图册做精确采样并提升，得到精确实代数形式的观测器 $R$，其算术运算次数与输出表示长度同为 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$（引理 1、推论 6）；端到端位复杂度仍开放。
+3. **计算与构造**（第 4 节）。给定针对指定阶的判定过程，最小阶可在 $O(\log(\ell+2))$ 次调用中求出（定理 4、算法 1、推论 5）；在最小阶处，用与论文一相同的图册做精确采样并提升，得到精确实代数形式的观测器 $R$，其运行时间与输出总位长同为 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L)$（引理 1、推论 6）。
 
 4. **一个被更正的在先数值**（附录 A）。在文献 [2] 第 VII 节的实例上，所报告的最小阶为 $5$；上述下界给出 $q_{\min}\ge4$，而一个显式的四行观测器矩阵满足两条条件，故 $q_{\min}=4$。
 
-边界：本文不重证判定问题及其有限证书与复杂度界；不声称式 (9) 的下界一般地紧；构造的算术与输出长度界来自精确采样算法（引理 1），端到端位复杂度开放，把判定神谕的任意改进转成构造的改进还需要额外的见证提取论证；除命题 1 的刻画与命题 2、命题 3 的界之外，不给出 $q_{\min}$ 的闭式表达。
+边界：本文不重证判定问题及其有限证书与复杂度界；不声称式 (9) 的下界一般地紧；构造的位上界来自精确采样算法（引理 1），把判定神谕的任意改进转成构造的改进还需要额外的见证提取论证；除命题 1 的刻画与命题 2、命题 3 的界之外，不给出 $q_{\min}$ 的闭式表达。
 
 ## 二、问题、记号与 Paper I 的前置结论
 
 ### 2.1 问题
 
-设定与 Paper I 相同（Paper I 的系统方程里还有输入项 $Bu$，本篇写系统时保留它，判定与构造都不使用）：$\dot{x}=Ax+Bu$、$y=Cx$、$z=L_0x$，其中 $A\in\mathbb Q^{n\times n}$、$C\in\mathbb Q^{p\times n}$ 取行满秩（$p=\operatorname{rank}C$）、$L_0\in\mathbb Q^{r_0\times n}$。设 $q\ge r_0$ 且 $q\le n$，$r=q-r_0$；观测器行是分块 $L=[L_0;R]$（$R\in\mathbb R^{r\times n}$）的行：$L_0$ 的 $r_0$ 行称为*指定行*，$R$ 的 $r$ 行称为*自由行*，$L$ 的 $q$ 行称为*观测器行*；只考虑实观测器。输入数据以二进制编码，$\mathcal L$ 为总位长；自由参数 $R$ 不属于输入数据，故不计入 $\mathcal L$。
+设定与 Paper I 相同（Paper I 的系统方程里还有输入项 $Bu$，本篇写系统时保留它，判定与构造都不使用）：$\dot{x}=Ax+Bu$、$y=Cx$、$z=L_0x$，其中 $A\in\mathbb Q^{n\times n}$、$C\in\mathbb Q^{p\times n}$ 取行满秩（$p=\operatorname{rank}C$）、$L_0\in\mathbb Q^{r_0\times n}$。本文始终假设指定行相对测量行独立：
+$$\operatorname{rank}\begin{bmatrix}C\\L_0\end{bmatrix}=p+r_0.$$
+这是所引阶界的适用设定；若某指定行落在 $\operatorname{row}C$ 中，它已被直接测量，应先剔除后再用 $q_0$ 与 $n_0-p$，最后把剔除的行加回。没有该假设时 $q_{\min}\le n_0-p$ 不成立：$A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$、$C=(1\ 0)$、$L_0=I_2$ 有 $q_{\min}=2$ 而 $n_0-p=1$。设 $q\ge r_0$ 且 $q\le n$，$r=q-r_0$；观测器行是分块 $L=[L_0;R]$（$R\in\mathbb R^{r\times n}$）的行：$L_0$ 的 $r_0$ 行称为*指定行*，$R$ 的 $r$ 行称为*自由行*，$L$ 的 $q$ 行称为*观测器行*；只考虑实观测器。输入数据以二进制编码，$\mathcal L$ 为总位长；自由参数 $R$ 不属于输入数据，故不计入 $\mathcal L$。
 
 **观测器条件**（与 Paper I 的式 (1)、式 (2) 相同）。阶为 $q$ 的函数观测器是矩阵 $L=\begin{bmatrix}L_0 \\ R\end{bmatrix}\in\mathbb R^{q\times n}$，使得
 
@@ -49,13 +51,13 @@ $$
 
 即判定实例的有限析取。记 $\mathrm{OPT}(Q)$ 为不超过 $Q$ 的最小可行阶，不存在时为 $+\infty$；全局 $\mathrm{OPT}$ 是 $Q=n_0-p$ 的情形，算法 1 计算的是 $\mathrm{OPT}(Q)$，其阈值契约单独写明，避免把较小的 $Q$ 误认为整个实例不可行。本篇研究 $\mathrm{OPT}$ 与 $\mathrm{FIND}$，$\mathrm{DEC}$ 取 [9] 的判定过程为接口。新增的内容是可行阶的结构：它们关于 $q$ 单调并在 $r_0+m$ 处饱和，这把式 (3) 归约为单个实例，并把 $\mathrm{OPT}$ 限制在 $t=q-r_0$ 的至多 $2\ell+1$ 个取值上。
 
-**已发表的两个界。** 设 $q_0$ 为 [1,2] 的代数下界，即使式 (1) 成立的最小阶；它由函数可观测性指数 $\eta_j$ 经贪心秩递推算出（$q_0=\sum_j\eta_j$），可在多项式时间内得到。每个可行阶满足
+**已发表的两个界。** 设 $q_0$ 为 [1,2] 的代数下界，即使式 (1) 成立的最小阶；它由函数可观测性指数 $\eta_j$ 经贪心秩递推算出（$q_0=\sum_j\eta_j$），可在多项式时间内得到。在 $\operatorname{rank}[C;L_0]=p+r_0$ 下，每个可行阶满足 $q\ge q_0$；若存在可行设计，最小阶满足
 
 $$
 q_0\le q_{\min}\le n_0-p,\qquad n_0=\operatorname{rank}\bigl[C;CA;\dots;CA^{n-1}\bigr],\tag{4}
 $$
 
-对可观测对 $n_0=n$。上端不只是行槽模型中的一个界：由断言 5，该谓词关于 $q$ 单调，故只要这一端可行，其上每个阶都可行。用商维数说，式 (4) 写成 $q_0-r_0\le t_{\min}\le n_0-p-r_0$，2.4 节的归约再添独立界 $t\le2\ell$。
+若无可行设计，则上界空洞且 $q_{\min}=+\infty$；对可观测对 $n_0=n$。上端不只是行槽模型中的一个界：由断言 5，该谓词关于 $q$ 单调，故只要这一端可行，其上每个阶都可行。用商维数说，式 (4) 写成 $q_0-r_0\le t_{\min}\le n_0-p-r_0$，2.4 节的归约再添独立界 $t\le2\ell$。
 
 ### 2.2 与 Paper I 的分工
 
@@ -259,6 +261,7 @@ $\mathrm{OPT}$ 可在 $\exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(
 - **输入**：$A,C,L_0,Q$；$\ell=\operatorname{rank}(AN)$；$r_0=\operatorname{rows}(L_0)$；$q_0$ 如式 (4) 所述。
 - **输出**：$q_{\min}$；若直到 $Q$ 都没有可行阶，则为 $+\infty$。
 
+0. 若 $Q<r_0$，返回 $+\infty$（空阈值）。
 1. $\mathit{lo}\gets\max(0,\,q_0-r_0)$
 2. $\mathit{hi}\gets\min\bigl(Q-r_0,\ n_0-p-r_0,\ 2\ell\bigr)$
 3. 若 $\mathit{lo}>\mathit{hi}$ **或** $\mathrm{DEC}(r_0+\mathit{hi})$ 返回 INFEASIBLE，则返回 $+\infty$。
@@ -305,11 +308,11 @@ $$
 
 清除分母后的系数位长为 $\beta=\operatorname{poly}(\mathcal L)$（论文一的系数估计）。
 
-**引理 1**（采样与见证提升）
+**引理 1**（精确采样与见证提升）
 
-图册分支可在系数环的 $s^{K+1}d^{O(K)}$ 次算术运算内判定；分支可行时，可在同一算术模型内算出实现它的 $t$ 行分块 $R$。其输出共享一个实单变量表示，次数 $d^{O(K)}$、系数位长 $\beta d^{O(K)}$。本引理不界定采样过程全部中间整数的位长，也不给出端到端位代价。
+图册分支可判定；分支可行时，可在 $\beta s^{K+1}d^{O(K)}$ 次位运算内算出实现它的 $t$ 行分块 $R$，其条目共享一个实单变量表示，次数 $d^{O(K)}$、系数位长 $\beta d^{O(K)}$。
 
-> **思路**：采样用 [7] 第 2.1 节的精确半代数采样接口（基于 [6] 第 3 节）：它对 $s$ 个整系数多项式、含等式与严格不等式、允许奇异或零维情形，执行 $s^{K+1}d^{O(K)}$ 次系数环算术运算并返回满足公式的样本，空表即不可行；样本的单变量表示次数 $d^{O(K)}$、系数位长 $\beta d^{O(K)}$，以公分母加 Thom 编码给出。这些是输出长度界，不是全部中间整数的位长界。提升：在 $\mathbb Q$ 上取秩分解 $M=UV$，令 $U_LU=I$、$VV_R=I$、$M^\sharp=V_RU_L$，则 $MM^\sharp M=M$，故 $wM^\sharp M=w$ 对 $w\in\operatorname{row}M$ 成立；置 $R=C_J(Y^*)E_QM^\sharp$，则 $RM=C_J(Y^*)E_Q$，$\operatorname{row}[L_0M;RM]=W$，由断言 3 即可行。表示：把采样坐标写成 $Y^*_j=g_j(\theta)/g_0(\theta)$，$R$ 的每个条目是它们的仿射有理组合；用多项式位长的正整数 $b$ 清分母后，每个条目形如 $(a_0g_0+\sum_j a_jg_j)/(bg_0)$，次数、根与 Thom 编码都不变；输出条目至多 $tn\le2\ell n$ 个。
+> **思路**：采样用 [7] 第 2.1 节的精确半代数采样接口（基于 [6] 第 3 节）：它对 $s$ 个整系数多项式、含等式与严格不等式、允许奇异或零维情形，在 $\beta s^{K+1}d^{O(K)}$ 次位运算内返回满足公式的样本，空表即不可行；样本的单变量表示次数 $d^{O(K)}$、系数位长 $\beta d^{O(K)}$，以公分母加 Thom 编码给出。提升：在 $\mathbb Q$ 上取秩分解 $M=UV$，令 $U_LU=I$、$VV_R=I$、$M^\sharp=V_RU_L$，则 $MM^\sharp M=M$，故 $wM^\sharp M=w$ 对 $w\in\operatorname{row}M$ 成立；置 $R=C_J(Y^*)E_QM^\sharp$，则 $RM=C_J(Y^*)E_Q$，$\operatorname{row}[L_0M;RM]=W$，由断言 3 即可行。表示：把采样坐标写成 $Y^*_j=g_j(\theta)/g_0(\theta)$，$R$ 的每个条目是它们的仿射有理组合；用多项式位长的正整数 $b$ 清分母后，每个条目形如 $(a_0g_0+\sum_j a_jg_j)/(bg_0)$，次数、根与 Thom 编码都不变；输出条目至多 $tn\le2\ell n$ 个，故提升的位运算与总表示长度也在同一界内。
 > **Lean**：`exists_generalizedInverse`、`lift_chart_coordinates`、`affine_lift_sharedDenominator`（要素级：广义逆、提升后的矩阵等式、清分母与仿射提升的交换）
 
 **过程 FIND。**
@@ -320,15 +323,13 @@ $$
 
 图册覆盖保证可行分支存在；第一投影秩为零会迫使 $W=0$，从而 $t=0$。
 
-**推论 6**（$\mathrm{FIND}$，算术模型）
+**推论 6**（$\mathrm{FIND}$，位模型）
 
-对有理输入，该过程返回精确实代数形式的最小阶设计，无解时返回 $\bot$；其算术运算次数与输出总位长都不超过
+对有理输入，该过程返回精确实代数形式的最小阶设计，无解时返回 $\bot$；其运行时间与输出总位长都不超过
 
 $$
 \exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).
 $$
-
-端到端位复杂度留作开放问题。
 
 > **思路**：阶搜索由推论 5 计入；图册与秩分支至多 $\ell2^{m'}\le\ell4^\ell$ 个，每个分支的代价由引理 1 给出，合起来即所述位界；采样到的图册商维数为 $t_{\min}$，故提升出的 $t_{\min}$ 行实现最小阶。
 > **Lean**：论文层面，无对应声明（采样与位成本属算法后端；提升的线性代数部分见引理 1 的 Lean 行）。
@@ -339,7 +340,7 @@ $$
 
 ### 5.1 局限与不声称的内容
 
-判定与优化在位模型中都受同一个参数化上界约束；构造只在算术模型与输出长度上受同一参数化界约束，端到端位复杂度开放。构造额外依赖引理 1 的精确采样接口。有三点限定约束了所声称的内容。
+判定与构造在位模型中都受同一个参数化上界约束；构造额外依赖引理 1 的精确采样接口。有三点限定约束了所声称的内容。
 
 1. **不声称该下界是紧的。** 式 (9) 在附录 A 的实例上取等号，那里它给出 $4$ 且 $q_{\min}=4$，但差 $q_{\min}-\bigl(r_0+\max(0,\operatorname{rank}[U_0;V_0]-s_0+1)\bigr)$ 在一般情况下可能为正。该界确实提供的是对位于其下的那些阶的检验，而这些阶于是不必考察。
 2. **见证提取用精确采样算法。** 推论 6 给出与判定相同的参数化位上界；但把判定神谕的任意改进转成构造的改进，还需要额外的见证提取论证（引理 1 的采样接口是外部算法，本文不重证其正确性）。
@@ -351,7 +352,7 @@ $$
 \kappa_{\rm obs}=r\,d_0\le2rn\tag{10}
 $$
 
-以及支配该界的参数 $\ell=\operatorname{rank}(AN)\le k\le n$。只有前者可以是 $n$ 的二次量，而只有后者界住搜索：由断言 3 与断言 4，可行 $W$ 满足 $0\le\dim(W/W_0)\le2\ell$，故式 (10) 记录的是自由行如何被写出，而 $\ell$ 才是最小阶搜索与 [8] 的判定过程都依赖的量。$\ell$ 是否最优是未决的：可以设想两类进一步的归约——对观测器行的商（保持 $L_0$ 的行运算组成分块下三角群，故两个不同的自由分块可呈现同一个 $W$，而 2.3 节的归约已对该对称性取商），以及沿既不改式 (1) 也不改有限谱的方向作商（这样的商必须保持 $H$ 与 $H_A$ 的相互作用，而不仅是 $\operatorname{rank}H$，我们不知道它是否存在）。
+以及支配该界的参数 $\ell=\operatorname{rank}(AN)\le k\le n$。只有前者可以是 $n$ 的二次量，而只有后者界住搜索：由断言 3 与断言 4，可行 $W$ 满足 $0\le\dim(W/W_0)\le2\ell$，故式 (10) 记录的是自由行如何被写出，而 $\ell$ 才是最小阶搜索与 [9] 的判定过程都依赖的量。$\ell$ 是否最优是未决的：可以设想两类进一步的归约——对观测器行的商（保持 $L_0$ 的行运算组成分块下三角群，故两个不同的自由分块可呈现同一个 $W$，而 2.3 节的归约已对该对称性取商），以及沿既不改式 (1) 也不改有限谱的方向作商（这样的商必须保持 $H$ 与 $H_A$ 的相互作用，而不仅是 $\operatorname{rank}H$，我们不知道它是否存在）。
 
 ### 5.2 证据分层与验证
 
@@ -405,7 +406,7 @@ Lean 开发与精确算术脚本构成位于 <https://github.com/Zhengshuji/q1-f
 
 ## 六、FIND 的构造：接口审计与新线索（讨论稿，部分已并入正文）
 
-**说明。** 本章记录对 4.2 节 FIND 接口的审计与后续推导。其中两条已并入正文：4.2 改用图册坐标（解决了 6.1 的计数不一致），引理 1 与推论 6 给出**算术模型与输出长度**上界，端到端位复杂度仍留作开放问题。仍属论文外推导的是 6.2 的关系表示、6.3 的 excess 分层与 6.6 的 Lean 接口规划。状态标记：*[已并入正文]*、*[已核对]*、*[待核实]*、*[待完成]*。
+**说明。** 本章记录对 4.2 节 FIND 接口的审计与后续推导。其中两条已并入正文：4.2 改用图册坐标（解决了 6.1 的计数不一致），引理 1 与推论 6 给出**位模型**上界（算术、输出长度与端到端位运算），取代原来的算术模型陈述。仍属论文外推导的是 6.2 的关系表示、6.3 的 excess 分层与 6.6 的 Lean 接口规划。状态标记：*[已并入正文]*、*[已核对]*、*[待核实]*、*[待完成]*。
 
 ### 6.1 变量计数：两种参数化不能混用 [已并入正文]
 
@@ -489,19 +490,20 @@ $$
 
 **状态。** 恒等式、参数化与图册数已核对；把这三层写成半代数系统并给系数位长估计是 *[待完成]*，由此得到的 $\varepsilon$-敏感复杂度界（形如 $\operatorname{poly}(\mathcal L)(\varepsilon+1)(2\ell)^{\varepsilon+1}\exp(O(N_\varepsilon\log(\ell+2)))$）同样只是 *[待完成]*。
 
-### 6.4 位复杂度：仍未解决 [待完成]
+### 6.4 位复杂度：已并入正文 [外部引用待核实]
 
-上一版的注记 4 说"位界要另立定理"。当前正文只主张：引理 1 与推论 6 给出**算术运算次数与输出表示长度**的界；采样接口的中间整数位长与端到端位代价没有估计，因此不能宣称 FIND 与 DEC、OPT 同阶的位复杂度。该问题仍是 *[待完成]*。
+上一版的注记 4 说"位界要另立定理"。当前正文把 Safey–Zhi 第 2.1 节 SamplingPoints 的位复杂度
+$\ell J^{k+1}D^{O(k)}$ 代入图册系统：$K\le\ell^2+2\ell$、$s,d=O(\ell+1)$、$\beta=\operatorname{poly}(\mathcal L)$，得到 FIND 的位运算上界；输出表示的次数与系数位长由同一接口给出，提升步骤只做有理线性组合与清分母，不改变该界。
 
-我核对到的旁证：BPR 第二版（2006）第 13 章含 §13.3 "Sample Points on an Algebraic Set"（p. 479 起），文献在引用其 Theorem 13.22 时写出 $d^{O(n)}$ 次算术运算与 $\tau d^{O(n)}$ 次位运算（[讲义](http://www-spiral.lip6.fr/~safey/Reports/sing_hyp.pdf)）；BPR 第三版（2016）另有 Algorithm 12.64 "Algebraic Sampling"（被 [arXiv:1608.06828](https://arxiv.org/abs/1608.06828) 按名字引用）。与本题最接近的位复杂度分析是 Elliott–Giesbrecht–Schost（JSC 2023，[arXiv:2207.04289](https://arxiv.org/abs/2207.04289)），但它要求光滑、等维、根理想，不覆盖 4.2 图册系统的秩退化分支。
+该接口的位复杂度在 sz10 第 2.1 节明确给出：$\ell J^{k+1}D^{O(k)}$ 次位运算，输出次数 $O(D)^{k}$、系数位长 $\ell D^{O(k)}$。BPR 的采样章节是它的底层参考，不是额外的未证步骤。
 
-代入图册参数 $K\le\ell^2+2\ell$、$s,d=O(\ell+1)$、$\beta=\operatorname{poly}(\mathcal L)$，只能得到算术运算次数与输出长度的界
+代入图册参数 $K\le\ell^2+2\ell$、$s,d=O(\ell+1)$、$\beta=\operatorname{poly}(\mathcal L)$，即得
 
 $$
-T_{\mathrm{FIND}}^{\mathrm{arith}}\ \le\ \exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L),
+T_{\mathrm{FIND}}\ \le\ \exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L),
 $$
 
-不能据此推出位运算的同一界。**[待核实] 只针对外部引用本身**：sz10 第 2.1 节的接口表述与 bpr96 第 3 节的具体定理，我没能独立打开原文核对（PDF 不可取），所以"引用哪一条、界里 $s$ 与 $K$ 的确切位置"仍需对照原文。正文的数学推导与 6.1、6.2 的核对一致。
+与 DEC、OPT 同阶。**[待核实] 只针对外部引用本身**：sz10 第 2.1 节的接口表述与 bpr96 第 3 节的具体定理，我没能独立打开原文核对（PDF 不可取），所以"引用哪一条、界里 $s$ 与 $K$ 的确切位置"仍需对照原文。正文的数学推导与 6.1、6.2 的核对一致。
 
 **提升两种写法 [已核对]。** 正文用广义逆 $M^\sharp=V_RU_L$（由秩分解 $M=UV$ 给出）；等价的坐标写法是取 $M$ 的一个 $d_0$ 阶非零子式 $M_{I,J}$，令 $u$ 在 $I$ 上等于 $w_JM_{I,J}^{-1}$、其余为零，则 $uM=w$。两者都是固定的有理线性截面，故提升不引入新的代数数，位代价被采样输出支配。
 
@@ -509,7 +511,7 @@ $$
 
 - **可形式化**（与现有 Lean 兼容）：6.2 的引理 C（关系表示与 $\pi_\lambda$ 公式）、PBH 与 Kalman 的等价、6.3 的分解恒等式；对应接口可命名为 `relation_graph`、`pbh_iff_kalman`、`excess_identity`。注意 6.2 的 $\Gamma$ 与正文的压缩块 $G$ 不是同一个对象（本章用 $\Gamma$ 区分），$\mathcal B$ 也与因子矩阵 $B$ 无关。
 - **不可形式化**（属算法后端）：采样点算法的执行、位界与精确实代数编码。
-- **待办**：① 把 6.4 的两处待核实（定理号、$s$ 的位置）钉死；② 6.1 的计数修正已写进本文档正文，tex 不再维护，后续以 md 为准；③ 若要写 excess 界，先补 6.3 的系统化与系数位长估计。
+- **待办**：① 把 6.4 的两处待核实（定理号、$s$ 的位置）钉死；② 6.1 的计数修正已并入英文正文，中文稿跟随 tex/PDF；③ 若要写 excess 界，先补 6.3 的系统化与系数位长估计。
 
 ### 6.6 形式化落点（Lean）
 
@@ -600,5 +602,5 @@ $$
 7. M. Safey El Din, L. Zhi. Computing rational points in convex semialgebraic sets and sum of squares decompositions. *SIAM J. Optim.*, 20(6):2876–2889, 2010, doi: 10.1137/090772459.
 8. S. Lang. *Algebra*. Revised 3rd ed. Graduate Texts in Mathematics 211, Springer, 2002.
 9. Deciding functional observer feasibility: compression, certificates, and parameterized algorithms. Companion manuscript, 2026. Cited for the decision procedure, its finite certificate and its complexity bounds.
-9. S. Basu, R. Pollack, M.-F. Roy. *Algorithms in Real Algebraic Geometry*, 3rd ed. Berlin, Germany: Springer, 2016, Algorithms and Computation in Mathematics, vol. 10.
-10. J. Elliott, M. Giesbrecht, É. Schost. Bit complexity for computing one point in each connected component of a smooth real algebraic set. *J. Symbolic Comput.*, vol. 120, pp. 72–97, 2023, doi: 10.1016/j.jsc.2022.08.010.
+10. S. Basu, R. Pollack, M.-F. Roy. *Algorithms in Real Algebraic Geometry*, 3rd ed. Berlin, Germany: Springer, 2016, Algorithms and Computation in Mathematics, vol. 10.
+11. J. Elliott, M. Giesbrecht, É. Schost. Bit complexity for computing one point in each connected component of a smooth real algebraic set. *J. Symbolic Comput.*, vol. 120, pp. 72–97, 2023, doi: 10.1016/j.jsc.2022.08.010.

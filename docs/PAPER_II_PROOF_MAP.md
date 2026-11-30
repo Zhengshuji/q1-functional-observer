@@ -82,7 +82,7 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 | paper item | status / reason |
 |---|---|
 | the appendix instance (`q_min = 4`) | the full certificate is the Python layer (`scripts/verify_paperII_example.py`: (5a), vanishing pencil determinant, gcd of the 7×7 minors); `PaperII/Appendix.lean` re-checks in Lean the λ = 0 slice — the pencil `[−LA; CA; C]` is singular with the explicit integer kernel vector `appendix_pencil_kernel` |
-| Theorem 4, the `O(log(ℓ+2))` call count | **formalised**: the bisection `bisectGo` with `bisectGo_spec` (length `≤ (hi−lo)/2^k`) and `bisectGo_collapses` (a single point after `log2(hi−lo)+1` halvings), on top of `half_width`, `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le`, `log2_mono_le` (`PaperII/Complexity.lean`) |
+| Theorem 4, the `O(log(ℓ+2))` call count | **partial**: the bisection `bisectGo` with `bisectGo_spec` (length `≤ (hi−lo)/2^k`) and `bisectGo_collapses` (a single point after `log2(hi−lo)+1` halvings), on top of `half_width`, `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le`, `log2_mono_le` (`PaperII/Complexity.lean`); the executable `DEC`, the threshold parameter `Q`, and the `+∞` branch are not formalised |
 
 ## Resolved (previously listed as not formalised)
 
@@ -92,7 +92,7 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 | Prop 3 over the real designs | `tMinC_eq_iff_real_graph`, with `tMinC_le_of_graph_real`, `tMinC_eq_of_real_graph` and `exists_real_graph_of_tMinC_eq`; the bridges are `exists_design_of_pairRowSpace`, `WR_eq_span_phiPair_WRreal`, `graphExt_span_phiPair`, `finrank_span_phiPair`, the projection commutations, the real points `re_im_mem_of_mem_span`/`mem_of_phi_mem_span` and `isFeasible_real_of_span_phiPair` |
 | Theorem 4, the construction part | `claim4_converse` plus the real sandwich converse `exists_design_of_pairRowSpace` (recovering the design from a given `W`) |
 | Prop 1 for real designs (`2ℓ`, spectral bound, `t_min ≤ t_min^ℝ`) | `tMinC_le_two_ell`, `le_tMinC_of_lowerBound`, `tMin_le_tMinC` |
-| Corollary 5 (OPT) | `tMin_eq_bisectGo` (complex designs) and `tMinC_eq_bisectGo` (real designs): bisection on the decision predicate over `[0, 2ℓ]` returns the minimum order in `log₂(2ℓ)+1` calls, with the algorithm `bisectGo` formalised |
+| Corollary 5 (OPT) | **partial**: `tMin_eq_bisectGo`/`tMinC_eq_bisectGo` prove bisection on the feasible branch, under `Nonempty (tMinCSet ...)`; there is no `Q` parameter, no threshold `OPT(Q)` contract, and no `+∞` branch. `decOrderPred` is a `noncomputable` predicate, not an executable decision procedure |
 | Prop 2's non-degeneracy `ω > 0` | `omega_pos_of_nonzero` under `W₀ ≠ 0`, which is exactly the hypothesis added to Prop 3 in the paper |
 
 ## Verification
@@ -110,8 +110,7 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 | Lift chart rows while preserving the pinned compressed matrix | `lift_chart_coordinates` (`PaperII/FindLift.lean`) | literal |
 | Affine lifting with a shared denominator | `affine_lift_sharedDenominator` (`PaperII/FindLift.lean`) | literal |
 
-| The sampling procedure and its end-to-end bit complexity | **not formalised**: only the lifting ingredients above are Lean-checked; the sampling backend is cited, its output representation is bounded, and its end-to-end bit complexity is left open in the paper |
+| Exact sampling and its bit-complexity analysis | **not formalised**: only the lifting ingredients above are Lean-checked; the sampling backend and its bit-complexity theorem are cited from the literature |
 
-The exact sampling and the output-length bound depend on the cited real-algebraic backend and the
-paper's representation analysis. Neither the sampler nor an end-to-end bit-complexity bound is
-formalised; the paper does not claim the latter.
+The exact sampling and its bit-complexity bound depend on the cited real-algebraic backend; neither
+the sampler nor its complexity analysis is formalised.

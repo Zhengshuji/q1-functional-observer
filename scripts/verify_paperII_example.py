@@ -60,6 +60,8 @@ def main() -> int:
     assert (R.rows, R.cols) == (2, 8), R.shape
     L = sp.Matrix.vstack(L0, R)
     assert (L.rows, L.cols) == (4, 8), L.shape
+    # paper assumption rank[C; L0] = p + r0
+    assert rank(sp.Matrix.vstack(C, L0)) == C.rows + L0.rows
 
     CA = C * A
     ker_stack = sp.Matrix.vstack(C, CA)

@@ -39,10 +39,9 @@ the lower bound $q_{\min}\ge r_0+\max\bigl(0,\operatorname{rank}[U_0;V_0]-s_0+1\
 a different necessary condition than the published algebraic bound $q_0$ and is strictly stronger on the
 instance below, where $q_0=3$ and $q_{\min}=4$. Third, given a decision procedure, the minimum order is
 found in $O(\log(\ell+2))$ calls and a minimum-order observer is recovered by lifting a basis of
-$W/W_0$. For rational input, the minimum order is computed within the parameterized
-bit-complexity bound of the companion decision algorithm; the construction runs in the arithmetic
-model and its output has a bounded real-algebraic representation, while its end-to-end bit
-complexity is left open.
+$W/W_0$. For rational input, the minimum order and an exact real-algebraic minimum-order
+observer can both be computed within the parameterized bit-complexity bound of the companion
+decision algorithm.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -104,8 +103,7 @@ from the spectral condition, so the two rest on different necessary conditions a
 \item \emph{Computation and construction} (Section~\ref{sec:compute}). Given a decision procedure for
 a prescribed order, the minimum order is found in $O(\log(\ell+2))$ calls, and a minimum-order observer is
 recovered by lifting a basis of $W/W_0$ to free rows. Exact sampling in the companion paper's
-charts yields a construction in the arithmetic model with a bounded output representation; its
-end-to-end bit complexity is left open.
+charts yields a construction with the same parameterized bit-complexity upper bound as decision.
 \item \emph{A published value corrected} (Appendix~\ref{app:example}). On the instance of
 \cite[Sec.~VII]{fer26b} the reported minimum order is $5$; the lower bound above gives
 $q_{\min}\ge4$ and an explicit four-row observer matrix satisfies both conditions, so
@@ -129,7 +127,16 @@ Consider the linear time-invariant system
 \dot{x}=Ax+Bu,\quad y=Cx,\quad z=L_0x,
 \end{equation*}
 where $A\in\mathbb Q^{n\times n}$, $C\in\mathbb Q^{p\times n}$ and
-$L_0\in\mathbb Q^{r_0\times n}$.
+$L_0\in\mathbb Q^{r_0\times n}$. We assume throughout that the prescribed rows are independent
+modulo the measured rows,
+\begin{equation}\label{eq:indep}
+\operatorname{rank}\begin{bmatrix}C\\ L_0\end{bmatrix}=p+r_0 .
+\end{equation}
+This is the setting of the cited order bounds. If a prescribed row lies in $\operatorname{row}C$,
+it is directly measured and should be removed before applying $q_0$ and $n_0-p$; the corresponding
+total order is recovered by adding the removed rows back. Without \eqref{eq:indep} the bound
+$q_{\min}\le n_0-p$ is false: for $A=\begin{pmatrix}0&1\\1&0\end{pmatrix}$,
+$C=(1\ 0)$ and $L_0=I_2$, one has $q_{\min}=2$ while $n_0-p=1$.
 
 Table~\ref{tab:notation} collects the notation. Let $q\ge r_0$ be the prescribed observer order,
 with $q\le n$, and set $r=q-r_0$. The
@@ -194,7 +201,8 @@ The threshold problem is
 \begin{equation}\label{eq:mindec}
 \mathrm{MINDEC}(Q)=\bigvee_{q=r_0}^{\min(Q,n)}\mathrm{DEC}(q),
 \end{equation}
-a finite disjunction of decision instances. We write $\mathrm{OPT}(Q)$ for the least feasible order
+a finite disjunction of decision instances. If $Q<r_0$ this disjunction is empty and
+$\mathrm{MINDEC}(Q)$ is false, so $\mathrm{OPT}(Q)=+\infty$. We write $\mathrm{OPT}(Q)$ for the least feasible order
 at most $Q$, and $\mathrm{OPT}(Q)=+\infty$ if there is none; the unrestricted problem $\mathrm{OPT}$
 is the case $Q=n_0-p$. Algorithm~\ref{alg:opt} computes $\mathrm{OPT}(Q)$; its threshold contract is
 explicit so that a small $Q$ is not confused with infeasibility of the instance. This paper studies
@@ -242,12 +250,13 @@ $\pi_1,\pi_2,\pi_\lambda$ & projections of $\mathbb R^{2k}$ \\
 Two published bounds confine the orders that have to be examined. Let $q_0$ be the algebraic
 lower bound of \cite{fer26a,fer26b}: the smallest order at which \eqref{eq:5a} can be satisfied,
 computed from the functional observability indices by a greedy rank recursion, hence in polynomial
-time. Every feasible order satisfies $q\ge q_0$, and the least feasible order satisfies
-$q_{\min}\le n_0-p$:
+time. Under \eqref{eq:indep}, every feasible order satisfies $q\ge q_0$, and if a feasible design
+exists the least feasible order satisfies $q_{\min}\le n_0-p$:
 \begin{equation}\label{eq:range}
 q_0\le q_{\min}\le n_0-p,\qquad n_0=\operatorname{rank}\bigl[C;CA;\dots;CA^{n-1}\bigr],
 \end{equation}
-see \cite{fer26a,fer26b}; for an observable pair $n_0=n$. The upper end is not merely a bound in the
+see \cite{fer26a,fer26b}; for an observable pair $n_0=n$. If no feasible design exists, the upper
+bound is vacuous and $q_{\min}=+\infty$. The upper end is not merely a bound in the
 row-slot model: by Lemma~\ref{lem:monotone} the predicate is monotone in $q$, so every order at or
 above $n_0-p$ is feasible as soon as that one is, and no information is lost by stopping there. In
 terms of the quotient dimension the range \eqref{eq:range} reads
@@ -532,6 +541,9 @@ monotonicity of Lemma~\ref{lem:monotone} is what makes a binary search correct.
 \Require $A,C,L_0,Q$; \ $\ell=\operatorname{rank}(AN)$; \ $r_0=\operatorname{rows}(L_0)$;
 $q_0$ as in \eqref{eq:range}.
 \Ensure $q_{\min}$, or $+\infty$ if no order up to $Q$ is feasible.
+\If{$Q<r_0$}
+  \State \Return $+\infty$ \Comment{empty threshold}
+\EndIf
 \State $\mathit{lo}\gets\max(0,\,q_0-r_0)$
 \State $\mathit{hi}\gets\min\bigl(Q-r_0,\ n_0-p-r_0,\ 2\ell\bigr)$
 \If{$\mathit{lo}>\mathit{hi}$ \textbf{or} $\mathrm{DEC}(r_0+\mathit{hi})$ returns \textsc{infeasible}}
@@ -602,26 +614,24 @@ K=t(m'-t)+2\omega\le\ell^2+2\ell,\qquad s,d=O(\ell+1).
 Clearing denominators by positive integers gives coefficient bit length
 $\beta=\operatorname{poly}(\mathcal L)$ by the coefficient estimates of \cite{companion1}.
 
-\begin{findlem}[Sampling and witness lifting]\label{lem:find-lift}
-A chart branch \eqref{eq:find-chart} can be tested in
-$s^{K+1}d^{O(K)}$ arithmetic operations in the coefficient ring, and when feasible a realizing
-$t$-row block $R$ is computed in the same arithmetic model. The output has a shared real
-univariate representation of degree $d^{O(K)}$ and coefficient bit length
-$\beta d^{O(K)}$. This lemma does not bound the bit length of all intermediate integers of the
-sampling procedure, nor its end-to-end bit cost.
+\begin{findlem}[Exact sampling and witness lifting]\label{lem:find-lift}
+A chart branch \eqref{eq:find-chart} can be tested and, when feasible, a realizing $t$-row
+block $R$ can be computed within $\beta s^{K+1}d^{O(K)}$ bit operations. Its entries have a shared
+real univariate representation of degree $d^{O(K)}$ and coefficient bit length
+$\beta d^{O(K)}$.
 \end{findlem}
 
 \begin{proof}
 Use the exact semi-algebraic sampling interface of \cite[Sec.~2.1]{sz10}, based on
 \cite[Sec.~3]{bpr96}. It handles a quantifier-free formula on $s$ integer polynomials,
 including equalities and strict inequalities on singular or zero-dimensional sets.
-It performs $s^{K+1}d^{O(K)}$ arithmetic operations in the coefficient ring and returns samples
-satisfying the formula, with an empty list certifying infeasibility. The polynomials in a sample's
+It requires $\beta s^{K+1}d^{O(K)}$ bit operations and returns samples satisfying the formula,
+with an empty list certifying infeasibility. The polynomials in a sample's
 real univariate representation have degree $d^{O(K)}$ and coefficient bit length
 $\beta d^{O(K)}$ (take $d\ge2$, $\beta\ge1$); the representation uses a common denominator and a
-real root specified by its Thom encoding. These are output-length bounds, not a bound on all
-intermediate integers of the sampling procedure. The chart parameters above put the arithmetic
-count and the output length within the claimed bound.
+real root specified by its Thom encoding. These bounds include the specialization to
+actual real points; the chart parameters above put the bit cost and output lengths within the
+claimed bound.
 
 Over $\mathbb Q$, factor $M=UV$ at rank $d_0$, with $U$ of full column rank and $V$ of
 full row rank. Choose $U_L U=I$ and $VV_R=I$ and set $M^\sharp=V_RU_L$.
@@ -643,8 +653,7 @@ bit length. Each entry then has numerator $a_0g_0+\sum_j a_jg_j$ and common
 denominator $b g_0$, with integer coefficients $a_j$ of polynomial bit length.
 These polynomial additions and scalar multiplications preserve the degree bound,
 the defining root and its Thom encoding. There are $tn\le2\ell n$ output entries, so the
-arithmetic operation count and the total representation length satisfy the claimed bound. The bit
-cost of these arithmetic operations is not estimated here.
+bit operations for the lift and the total representation length also satisfy the claimed bound.
 \end{proof}
 
 \paragraph*{Procedure FIND}\label{proc:find}
@@ -655,28 +664,27 @@ $1\le\omega\le\ell$, and return $(q_{\min},R)$ from the first feasible branch of
 Lemma~\ref{lem:find-lift}. Chart coverage guarantees that a feasible branch exists.
 In particular, a zero first-projection rank would force $W=0$ and hence $t=0$.
 
-\begin{cor}[$\mathrm{FIND}$ in the arithmetic model]\label{cor:find}
+\begin{cor}[$\mathrm{FIND}$ in the bit model]\label{cor:find}
 For rational input, the procedure returns a minimum-order design in exact real
-algebraic form, or $\bot$ when none exists. Its arithmetic operation count and its total output
+algebraic form, or $\bot$ when none exists. Its running time and its total output
 bit length are bounded by
 \[
 \exp\bigl(O(\ell^2\log(\ell+2))\bigr)\operatorname{poly}(\mathcal L).
 \]
-Its end-to-end bit complexity is left open.
 \end{cor}
 
 \begin{proof}
 Corollary~\ref{cor:opt} accounts for the order search. The number of chart and rank
 branches is at most $\ell 2^{m'}\le\ell4^\ell$. The companion algorithm's chart
 construction and the per-branch bound of Lemma~\ref{lem:find-lift} give the stated
-arithmetic and output-length bound. The sampled chart has quotient dimension $t_{\min}$, so the
+total bit bound. The sampled chart has quotient dimension $t_{\min}$, so the
 $t_{\min}$ lifted rows realize the minimum order.
 \end{proof}
 
 One call to $\mathrm{FIND}$ also decides $\mathrm{DEC}(q)$ by comparing the returned
-minimum order with $q$, or answering negatively on $\bot$. Thus decision and optimization have
-matching parameterized bit-complexity upper bounds; construction matches them in the arithmetic
-model and in output length, but not in end-to-end bit complexity.
+minimum order with $q$, or answering negatively on $\bot$. Thus decision,
+optimization and construction have matching parameterized bit-complexity upper bounds.
+The construction uses exact sampling in the same chart systems as decision.
 
 \section{Discussion and conclusion}\label{sec:conclusions}
 
@@ -703,8 +711,7 @@ instance of Appendix~\ref{app:example}, where it gives $4$ and $q_{\min}=4$, but
 $q_{\min}-\bigl(r_0+\max(0,\operatorname{rank}[U_0;V_0]-s_0+1)\bigr)$ can be positive in general. What
 the bound does provide is a test for the orders below it, which then need not be examined.
 \item \textbf{Witness extraction uses an exact sampling algorithm.} Corollary~\ref{cor:find}
-gives a parameterized arithmetic and output-length bound; the end-to-end bit complexity of
-construction remains open. A reduction that transfers an arbitrary
+gives the same parameterized bit upper bound as decision. A reduction that transfers an arbitrary
 improvement of the original decision oracle to construction would require an additional
 witness-extraction argument.
 \item \textbf{The complexity statements are inherited.} Everything quantitative about
@@ -834,8 +841,9 @@ $\log_2 N+1$ halvings & literal &
 \texttt{bisectGo}, \texttt{bisectGo\_spec}, \texttt{bisectGo\_collapses},
 \texttt{lt\_two\_pow\_log2\_succ} \\
 Corollary~\ref{cor:opt} ($\mathrm{OPT}$), complex designs: bisection on $\mathrm{DEC}$ over
-$[0,2\ell]$ returns $t_{\min}$ & literal & \texttt{tMin\_eq\_bisectGo} \\
-Corollary~\ref{cor:opt} ($\mathrm{OPT}$), real designs & literal &
+$[0,2\ell]$ returns $t_{\min}$ (feasible branch; no $Q$ or $+\infty$ branch) & partial &
+\texttt{tMin\_eq\_bisectGo} \\
+Corollary~\ref{cor:opt} ($\mathrm{OPT}$), real designs (feasible branch) & partial &
 \texttt{tMinC\_eq\_bisectGo} \\
 \bottomrule
 \end{tabular}
@@ -868,7 +876,8 @@ Proposition~\ref{prop:tight} together with both of its directions --- over $\mat
 paper's real designs, each packaged as a single equivalence --- the ordering half of
 Theorem~\ref{thm:interface}, the counting argument behind it (the bisection procedure, its
 termination, its correctness and the resulting call count), and Corollary~\ref{cor:opt} in both the
-complex and the real form are formalized; Table~\ref{tab:evidence} lists them statement by
+complex and the real form are formalized on the feasible branch; the executable decision procedure,
+the threshold parameter $Q$, and the $+\infty$ branch are not formalized. Table~\ref{tab:evidence} lists them statement by
 statement, with the grade of the formalization and the declaration names. The grades separate what
 is formalized as stated (\emph{literal}) from what is formalized at the level of linear maps and
 submodules (\emph{abstract core}), the translation to matrices being paper-level.

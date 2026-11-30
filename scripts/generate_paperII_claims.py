@@ -133,20 +133,20 @@ PAPER_ITEMS = [
       "Q1Paper.PaperII.half_width", "Q1Paper.PaperII.bisectGo",
       "Q1Paper.PaperII.bisectGo_spec", "Q1Paper.PaperII.bisectGo_collapses",
       "Q1Paper.PaperII.bisectGo_invariant", "Q1Paper.PaperII.bisectGo_finds"], "literal"),
-    ("cor:opt", "Corollary 5 (OPT), computationally",
+    ("cor:opt", "Corollary 5 (OPT), feasible branch",
      "bisection on the DEC predicate over [0, 2 ell] returns t_min: log2(2 ell) + 1 calls",
-     ["Q1Paper.PaperII.tMin_eq_bisectGo"], "literal"),
-    ("cor:opt", "Corollary 5 (OPT) for real designs",
+     ["Q1Paper.PaperII.tMin_eq_bisectGo"], "partial"),
+    ("cor:opt", "Corollary 5 (OPT) for real designs, feasible branch",
      "bisection on the DecOrder predicate over [0, 2 ell] returns t_min^R",
-     ["Q1Paper.PaperII.tMinC_eq_bisectGo"], "literal"),
+     ["Q1Paper.PaperII.tMinC_eq_bisectGo"], "partial"),
 ]
 
 NOT_FORMALISED = [
     ("thm:interface", "the search algorithm itself",
      "the arithmetic of the call count is formalised; the bisection procedure is paper-level"),
-    ("cor:find", "exact sampling and end-to-end bit complexity",
+    ("cor:find", "exact sampling and its bit-complexity analysis",
      "the chart data and feasibility certificate come from Paper I; the exact sampling backend "
-     "and the end-to-end bit-cost analysis are paper-level, and the paper leaves bit complexity open"),
+     "and its bit-complexity analysis are cited from the literature, not formalised"),
     ("app:example", "the appendix instance (q_min = 4)",
      "the full certificate is the Python layer (scripts/verify_paperII_example.py); "
      "PaperII/Appendix.lean re-checks in Lean that the pencil at lambda = 0 is singular "
