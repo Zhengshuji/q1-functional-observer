@@ -36,9 +36,10 @@ def fixedRowDir {r0 r : ℕ} (T U : Submodule K E) : Submodule K ((Fin r0 → E)
     rw [h1, hG1, hH1, add_zero]
   smul_mem' := by
     rintro c G ⟨hG1, hG2⟩
-    refine ⟨?_, fun i => smul_mem c (hG2 i)⟩
-    have h1 : (c • G).1 = c • G.1 := rfl
-    rw [h1, hG1, smul_zero]
+    refine ⟨?_, fun i => ?_⟩
+    · have h1 : (c • G).1 = c • G.1 := rfl
+      rw [h1, hG1, smul_zero]
+    · simpa using (T ⊓ U).smul_mem c (hG2 i)
 
 @[simp]
 theorem mem_fixedRowDir {r0 r : ℕ} {T U : Submodule K E} {G : (Fin r0 → E) × (Fin r → E)} :
