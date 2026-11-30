@@ -26,3 +26,6 @@ docs/PAPER_I_CLAIM19_CRAMER.md
 docs/PAPER_I_REUSE_AUDIT.md
 docs/ALGORITHM_REVIEW.md
 scripts/fix_scratch_namespaces.py
+
+# One-off refactor tooling and its scratch output (Phase 1 analysis; not published).
+scripts/local/
