@@ -171,6 +171,12 @@ gh run watch          # 或 gh run list --branch refactor/repository-architectur
    把旧的 `PaperI/CLAIMS.md` 当最新版搬来搬去。`PaperI/MODULES.md` 恰好相反：它才是生成器的
    目标，保持不动。
 
+5. **`check_consistency.py` 只扫 `docs/*.md`（非递归）**：`docs` 一旦分成 `paper_i/`、`paper_v/`
+   等子目录，文档里"模块名 / 全限定声明名"的校验会**静默失效**——不报错、也不再检查。
+   同一文件还把 `Q1Paper/PaperI/S00_Interface/CLAIMS.md` 写成常量。Phase 7 必须：
+   `glob("*.md")` → `rglob("*.md")`，并把 CLAIMS 路径改成移动后的位置。
+   这是本次重构里最容易被忽略的一处"检查退化"。
+
 `Q1Paper/` 里的非 Lean 文件清单（共 6 个，全部要在 Phase 3/5 处理）：
 
 | 当前 | 动作 | 备注 |
