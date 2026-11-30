@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact checks for Paper V: the fibre criterion and the three examples of §V.
 
-The script drives `verification/fibre.py` on the three instances the paper uses:
+The script drives `verification/checkers/paper_v/fibre.py` on the three instances the paper uses:
 
   * Example 1 (a feasible fibre at t = 2): the gcd of the 2-minors is 1, degree 0;
   * Example 2 (a bad point): the gcd is λ + 3, independent of the fibre parameters, so

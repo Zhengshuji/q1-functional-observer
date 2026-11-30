@@ -4,7 +4,7 @@ Q1Paper/PaperII/Audit.lean
 The axiom footprint of every declaration of Paper II's Lean development.
 
 Generated from the `PaperII/` sources (declaration names only) by
-`scripts/generate_audit.py`; do not edit by hand.  Every audited declaration must
+`scripts/generate/lean/generate_audit.py`; do not edit by hand.  Every audited declaration must
 depend only on `propext`, `Classical.choice` and `Quot.sound`.
 -/
 

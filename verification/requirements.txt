@@ -1,0 +1,3 @@
+# Exact-arithmetic verification only; the Lean side needs no Python.
+# Pinned: the version the instances were last run with.
+sympy==1.13.2

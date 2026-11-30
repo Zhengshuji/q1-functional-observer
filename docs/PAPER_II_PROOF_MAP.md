@@ -99,7 +99,7 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 
 `lake build Q1Paper.PaperII.MainTheorems Q1Paper.PaperII.Read.All` (about 9.2k jobs; CI builds it) and
 `lake env lean Q1Paper/PaperII/ClaimsCheck.lean`; the axiom audit is
-`Q1Paper/PaperII/Audit.lean` checked by `scripts/check_paperI_axioms.py`
+`Q1Paper/PaperII/Audit.lean` checked by `scripts/checks/lean/check_axiom_audit.py`
 (the accepted axioms are `propext`, `Classical.choice`, and `Quot.sound`).
 
 ## Exact FIND witness lifting

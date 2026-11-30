@@ -1,10 +1,10 @@
-"""generate_audit.py -- the axiom-footprint module of Paper II, generated from the sources.
+"""generate/lean/generate_audit.py -- the axiom-footprint module of Paper II, generated from the sources.
 
 `Q1Paper/PaperII/Audit.lean` is one `#print axioms` line per declaration of the Paper II tree.
 Maintaining that list by hand rots silently when a declaration is renamed, so it is generated:
 
-    python scripts/generate_audit.py           # regenerate
-    python scripts/generate_audit.py --check   # fail if stale (CI)
+    python scripts/generate/lean/generate_audit.py           # regenerate
+    python scripts/generate/lean/generate_audit.py --check   # fail if stale (CI)
 
 The script reads only declaration names (`theorem`/`def`/`abbrev`, with or without
 `noncomputable`), in file order, and skips the four entry points that would be circular
@@ -18,7 +18,7 @@ import os
 import re
 import sys
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 DIR = os.path.join(REPO, "Q1Paper", "PaperII")
 OUT = os.path.join(DIR, "Audit.lean")
 
@@ -34,7 +34,7 @@ Q1Paper/PaperII/Audit.lean
 The axiom footprint of every declaration of Paper II's Lean development.
 
 Generated from the `PaperII/` sources (declaration names only) by
-`scripts/generate_audit.py`; do not edit by hand.  Every audited declaration must
+`scripts/generate/lean/generate_audit.py`; do not edit by hand.  Every audited declaration must
 depend only on `propext`, `Classical.choice` and `Quot.sound`.
 -/
 

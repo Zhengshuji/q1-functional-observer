@@ -8,7 +8,7 @@ than the audit does.
 
 This check closes that loop: the table is generated from `CLAIMS.md`, and the audit is checked against it.
 
-    python scripts/check_audit_coverage.py
+    python scripts/checks/lean/check_audit_coverage.py
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 CLAIMS = ROOT / "Q1Paper" / "PaperI" / "CLAIMS.md"
 AUDIT = ROOT / "Q1Paper" / "PaperI" / "Audit.lean"
 ROW_RE = re.compile(r"\|\s*\*\*[^*]+\*\*\s*\(`([^`]+)`\)[^|]*\|\s*`([^`]+)`")

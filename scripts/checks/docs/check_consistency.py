@@ -11,7 +11,7 @@ the P0-P2 work:
 This script reports all three and exits non-zero if any is found, so CI can hold the line.
 
 Usage:
-    python scripts/check_consistency.py
+    python scripts/checks/docs/check_consistency.py
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 DECL_RE = re.compile(r"^\s*(?:noncomputable\s+)?(?:theorem|def|abbrev|structure|lemma|instance)\s+([\w'!?]+)")
 NS_OPEN_RE = re.compile(r"^\s*namespace\s+(\S+)\s*$")
 NS_CLOSE_RE = re.compile(r"^\s*end\s+(\S+)\s*$")

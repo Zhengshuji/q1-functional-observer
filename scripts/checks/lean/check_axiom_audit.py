@@ -15,7 +15,7 @@ wrapped onto the next line, and (b) never matched names containing an apostrophe
 therefore reported "412 declarations" while `Audit.lean` contains 416 `#print axioms` commands.
 
 Usage:
-    python scripts/check_paperI_axioms.py <log> [Audit.lean]
+    python scripts/checks/lean/check_axiom_audit.py <log> [Audit.lean]
 """
 
 from __future__ import annotations

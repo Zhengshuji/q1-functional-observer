@@ -9,8 +9,8 @@ Layout: one file per section of the paper, under `Q1Paper/PaperI/Read/`, plus `A
 them so that a single `lean` invocation checks the whole set.
 
 Usage:
-    python scripts/generate_reading_entries.py           # regenerate
-    python scripts/generate_reading_entries.py --check    # fail if stale (CI)
+    python scripts/generate/lean/generate_reading_entries.py           # regenerate
+    python scripts/generate/lean/generate_reading_entries.py --check    # fail if stale (CI)
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from __future__ import annotations
 import argparse
 import pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 OUT = ROOT / "Q1Paper" / "PaperI" / "Read"
 
 # section -> (file, title, paper anchor, problem, prior, [(step title, declaration)], next)

@@ -25,7 +25,7 @@ published**; they stay in the working copy and are listed in `.gitignore`:
 `.tex`/PDF: same section order, same theorem and equation numbers, same claims, hypotheses and
 limitations.  When the English source changes, update the corresponding Chinese section in the same
 commit, or mark the affected section as stale in the Chinese file; never let the Chinese version
-state a stronger claim than the PDF.  `scripts/check_zh_md.py` checks formatting only; semantic
+state a stronger claim than the PDF.  `scripts/checks/docs/check_zh_md.py` checks formatting only; semantic
 alignment is a review obligation.
 
 ## 2. How the Lean is written
@@ -33,10 +33,10 @@ alignment is a review obligation.
 * **No `sorry`, ever.**  A statement that is not proved is not committed, and a half-finished file is
   deleted rather than left in the tree.
 * **No new axioms.**  Every audited declaration must depend only on `propext`, `Classical.choice` and
-  `Quot.sound`.  `scripts/check_paperI_axioms.py` enforces this against `Audit.lean`, and fails if the
+  `Quot.sound`.  `scripts/checks/lean/check_axiom_audit.py` enforces this against `Audit.lean`, and fails if the
   audit file and the Lean output disagree by even one declaration.
 * **Every module opens with a `/-!` docstring** stating what it proves, and its first path-like line is
-  the module's own path.  `scripts/check_consistency.py` verifies both.
+  the module's own path.  `scripts/checks/docs/check_consistency.py` verifies both.
 * **A `#check` per claim.**  `Read/` entries and `ClaimsCheck.lean` name declarations by `#check`, so a
   rename breaks the build instead of silently invalidating a document.
 
@@ -49,10 +49,14 @@ Each generator has a `--check` mode wired into CI, so a stale artefact fails the
 misleading a reader.  Regenerate **in this order**, because later artefacts read earlier ones:
 
 1. module docstrings (in the sources);
-2. `generate_paperI_claims.py`;
-3. `generate_paperI_modules.py`;
-4. `paper_lean_index.py`;
-5. `generate_reading_entries.py`.
+2. `python scripts/generate/lean/generate_paperI_claims.py`;
+3. `python scripts/generate/lean/generate_paperI_modules.py`;
+4. `python scripts/generate/docs/paper_lean_index.py`;
+5. `python scripts/generate/lean/generate_reading_entries.py`.
+
+The scripts live in three groups: `scripts/ci/` (the three entry scripts CI and `check.sh` run),
+`scripts/checks/` (`lean/` and `docs/`: the read-only consistency checks) and `scripts/generate/`
+(`lean/` and `docs/`: the generators).  No script is invoked from a fourth place.
 
 ## 4. Naming
 
@@ -63,14 +67,16 @@ misleading a reader.  Regenerate **in this order**, because later artefacts read
   and not `00_Interface`, because Lean module names may not start with a digit.
 * **`PaperI/` is organised by the paper's sections.**  A module's section is decided by *what it proves*,
   not by its name or a keyword match.
-* **`Q1Paper/` root is the reusable project layer** and is deliberately flat: it is not a chapter of the
-  paper, and 30 files do not need directories.  Its modules are still named for what they prove.
+* **`Q1Paper/` has four top-level directories and no `.lean` file at its root**: `Core/` (the
+  shared basis, seven modules), `PaperI/`, `PaperII/`, `PaperV/`.  A paper's directory is
+  organised by what its modules prove, not by the order in which they were written.
 
 ## 5. Renaming and moving
 
-* **Measure the blast radius first.**  `scripts/rename_module.py --dry-run` reports how many files and
-  references would change; a first attempt at one rename reported 125 files where the true number was 6,
-  because its substitution rewrote every `import` line.
+* **Measure the blast radius first.**  One rename once reported 125 files where the true number was 6,
+  because the substitution rewrote every `import` line; move a few files, then measure again.
+  The one-off migration scripts that did this work are **not kept** in `scripts/` (git history has
+  them); a move is a few `git mv`s plus a text rewrite, verified by CI.
 * **One group at a time, verified after each.**  A group that fails is reverted with
   `git checkout -- Q1Paper` before the next is attempted.
 * **Scripts fix imports and namespaces only.**  Prose in docstrings and documents still names the old
@@ -84,13 +90,13 @@ Local, in this order:
 
 ```bash
 lake build Q1Paper                                        # or the specific entry point
-lake env lean Q1Paper/PaperI/Audit.lean      # then check_paperI_axioms.py on the output
+lake env lean Q1Paper/PaperI/Audit.lean      # then checks/lean/check_axiom_audit.py on the output
 lake build Q1Paper.PaperI.Read.All
-python scripts/generate_paperI_claims.py --check
-python scripts/generate_paperI_modules.py --check
-python scripts/paper_lean_index.py --check
-python scripts/generate_reading_entries.py --check
-python scripts/check_consistency.py
+python scripts/generate/lean/generate_paperI_claims.py --check
+python scripts/generate/lean/generate_paperI_modules.py --check
+python scripts/generate/docs/paper_lean_index.py --check
+python scripts/generate/lean/generate_reading_entries.py --check
+python scripts/checks/docs/check_consistency.py
 ```
 
 `scripts/check.sh` runs the same set.

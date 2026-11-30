@@ -7,7 +7,7 @@ $(S)$ 成立 $\iff$ gcd 是非零常数（对 pole assignability，$\lambda\in\m
 - `spectral_gcd(A, C, Lmat)`：返回 (gcd 多项式, h, 子式个数)；
 - 多项式用 list[Fraction] 表示（低次在前）。
 
-用法（自检）：python tools/verification/spectral_gcd.py
+用法（自检）：python tools/verification/common/polynomial_gcd.py
 """
 import itertools
 import os

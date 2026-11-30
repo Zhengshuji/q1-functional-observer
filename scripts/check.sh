@@ -1,62 +1,16 @@
 #!/usr/bin/env bash
-# Build the Paper I Lean project and audit its axioms -- the local equivalent of the `lean` CI job.
+# Run every published check: the same three scripts GitHub Actions runs, in the same order.
 #
-# Kept in step with .github/workflows/build.yml.  If a step is added there, add it here too.
+#   bash scripts/check.sh
+#
+# Requires: elan/lake with Mathlib available, python3 with the packages in
+# verification/requirements.txt, and the LaTeX PDFs already built (this script checks that
+# they are at least as new as their sources; it does not compile them).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export PATH="$HOME/.elan/bin:$PATH"
 
-# 1. the mathematics compiles
-lake build Q1Paper.PaperI.MainTheorems
-lake build Q1Paper.PaperI.Algorithms.FixedOrder.ChartCount
-lake env lean Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean > "${TMPDIR:-/tmp}/paperI_renegar_faithful.log"
-lake env lean PaperI.lean
-lake build Q1Paper.PaperI.Read.All
-
-# 2. the axiom audit
-lake env lean Q1Paper/PaperI/Audit.lean > "${TMPDIR:-/tmp}/paperI_audit.log"
-python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperI_audit.log" Q1Paper/PaperI/Audit.lean
-
-# 2b. Paper II
-lake build Q1Paper.PaperII.MainTheorems
-lake build Q1Paper.PaperII.Algorithms.OPT.BinarySearch Q1Paper.PaperII.Appendix.Main
-lake env lean Q1Paper/PaperII/ClaimsCheck.lean
-lake build Q1Paper.PaperII.Read.All
-lake env lean Q1Paper/PaperII/Audit.lean > "${TMPDIR:-/tmp}/paperII_audit.log"
-python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperII_audit.log" Q1Paper/PaperII/Audit.lean
-
-# 2c. Paper V
-lake build Q1Paper.PaperV.MainTheorems
-lake env lean Q1Paper/PaperV/ClaimsCheck.lean
-lake build Q1Paper.PaperV.Read.All
-lake env lean Q1Paper/PaperV/Audit.lean > "${TMPDIR:-/tmp}/paperV_audit.log"
-python3 scripts/check_paperI_axioms.py "${TMPDIR:-/tmp}/paperV_audit.log" Q1Paper/PaperV/Audit.lean
-python3 scripts/check_paperV_counts.py
-lake build Q1Paper.PaperV.Research.All
-lake build Q1Paper.PaperV.Research.Counterexamples.All
-lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRow
-
-# 3. the generated indexes must match the sources
-python3 scripts/generate_paperI_claims.py --check
-python3 scripts/generate_paperI_modules.py --check
-python3 scripts/generate_paperII_modules.py --check
-python3 scripts/generate_paperII_claims.py --check
-python3 scripts/generate_audit.py --check
-python3 scripts/paper_lean_index.py --check
-python3 scripts/generate_reading_entries.py --check
-python3 scripts/check_consistency.py
-python3 scripts/check_pdf_fresh.py
-python3 scripts/check_zh_md.py
-python3 scripts/check_audit_coverage.py
-
-# 4. exact verification: the same modules the `verify` CI job runs, from the repo root
-python3 -m verification.tests.paper_i.cauchy_binet
-python3 -m verification.tests.paper_i.r0_linear_system
-python3 -m verification.tests.paper_i.encoding_rowspace
-python3 -m verification.tests.paper_v.fibre_examples
-python3 -m verification.tests.paper_v.nonclosedness
-python3 -m verification.tests.paper_ii.published_example
-python3 -m verification.tests.paper_i.test_decide
-python3 -m verification.tests.paper_i.test_fpt
+bash scripts/ci/lean.sh
+bash scripts/ci/verification.sh
+bash scripts/ci/papers.sh
 
 echo "all checks passed"

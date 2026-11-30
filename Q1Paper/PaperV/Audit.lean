@@ -5,9 +5,9 @@ Q1Paper/PaperV/Audit.lean
 
 The axiom footprint of every declaration of Paper V's Lean development.
 
-Hand-written (the Paper V tree is small; `scripts/generate_audit.py` generates the
+Hand-written (the Paper V tree is small; `scripts/generate/lean/generate_audit.py` generates the
 Paper II counterpart).  Every audited declaration must depend only on `propext`,
-`Classical.choice` and `Quot.sound`; `scripts/check_paperI_axioms.py` enforces this on
+`Classical.choice` and `Quot.sound`; `scripts/checks/lean/check_axiom_audit.py` enforces this on
 the output of `lake env lean Q1Paper/PaperV/Audit.lean`.  The 79 lines here are
 exactly the 79 `#check`s of `ClaimsCheck.lean`.
 -/

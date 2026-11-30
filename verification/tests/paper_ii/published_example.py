@@ -15,7 +15,7 @@ This script checks, with exact rational arithmetic (no floating point anywhere):
 Verification is not proof, but here it checks the *statement* the paper prints (an explicit
 rational witness), not a special case of it.
 
-    python scripts/verify_paperII_example.py
+    python verification/tests/paper_ii/published_example.py
 """
 
 from __future__ import annotations

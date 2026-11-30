@@ -15,17 +15,17 @@ From the project root (`~/WorkSpace/lean4/Q1Paper`, toolchain `leanprover/lean4:
 | `lake build Q1Paper.PaperII.Read.All` | every declaration named in the reading entries resolves |
 | `lake env lean Q1Paper/PaperII/ClaimsCheck.lean` | every name in the claim table resolves |
 | `lake env lean Q1Paper/PaperII/Audit.lean` | one `#print axioms` per declaration |
-| `python scripts/check_paperI_axioms.py <log> Q1Paper/PaperII/Audit.lean` | the axiom audit |
-| `python scripts/generate_audit.py --check` | `Audit.lean` is up to date |
-| `python scripts/generate_paperII_modules.py --check` | `MODULES.md` is up to date |
-| `python scripts/generate_paperII_claims.py --check` | `CLAIMS.md` is up to date and every name in it is checked |
-| `python scripts/check_consistency.py` | docstring paths, module mentions and declaration references resolve |
+| `python scripts/checks/lean/check_axiom_audit.py <log> Q1Paper/PaperII/Audit.lean` | the axiom audit |
+| `python scripts/generate/lean/generate_audit.py --check` | `Audit.lean` is up to date |
+| `python scripts/generate/lean/generate_paperII_modules.py --check` | `MODULES.md` is up to date |
+| `python scripts/generate/lean/generate_paperII_claims.py --check` | `CLAIMS.md` is up to date and every name in it is checked |
+| `python scripts/checks/docs/check_consistency.py` | docstring paths, module mentions and declaration references resolve |
 
 ## Axiom policy
 
 Only `propext`, `Classical.choice` and `Quot.sound` are allowed.  Of the 188 audited declarations
 one (`bisectGo`, a computable definition) depends on nothing at all, and every other one depends
-only on that three-axiom set; any declaration outside the policy fails `check_paperI_axioms.py`.
+only on that three-axiom set; any declaration outside the policy fails `checks/lean/check_axiom_audit.py`.
 (The exact split is whatever the audit log prints — do not hard-code it here, it drifts.)
 
 ## Reading order

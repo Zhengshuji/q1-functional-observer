@@ -10,56 +10,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0        # check_pdf_fresh reads commit times
       - name: Build Lean project
         uses: leanprover/lean-action@v1
         with:
           auto-config: false
           build: true
-      - name: Paper I entry point
-        run: |
-          lake build Q1Paper.PaperI.MainTheorems
-          lake build Q1Paper.PaperI.Algorithms.FixedOrder.ChartCount
-          lake env lean Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean
-          lake env lean PaperI.lean
-          lake build Q1Paper.PaperI.Read.All
-      - name: Paper I axiom audit
-        run: |
-          lake env lean Q1Paper/PaperI/Audit.lean > paperI_audit.log
-          python3 scripts/check_paperI_axioms.py paperI_audit.log Q1Paper/PaperI/Audit.lean
-      - name: Paper II entry point and audit
-        run: |
-          lake build Q1Paper.PaperII.MainTheorems
-          lake build Q1Paper.PaperII.Algorithms.OPT.BinarySearch Q1Paper.PaperII.Appendix.Main
-          lake env lean Q1Paper/PaperII/ClaimsCheck.lean
-          lake build Q1Paper.PaperII.Read.All
-          lake env lean Q1Paper/PaperII/Audit.lean > paperII_audit.log
-          python3 scripts/check_paperI_axioms.py paperII_audit.log Q1Paper/PaperII/Audit.lean
-      - name: Paper V entry point and audit
-        run: |
-          lake build Q1Paper.PaperV.MainTheorems
-          lake build Q1Paper.PaperV.Research.All
-          lake build Q1Paper.PaperV.Research.Counterexamples.All
-          lake env lean Q1Paper/PaperV/ClaimsCheck.lean
-          lake build Q1Paper.PaperV.Read.All
-          lake env lean Q1Paper/PaperV/Audit.lean > paperV_audit.log
-          python3 scripts/check_paperI_axioms.py paperV_audit.log Q1Paper/PaperV/Audit.lean
-          python3 scripts/check_paperV_counts.py
-          lake build Q1Paper.PaperV.Models.PrescribedRows.FixedRow
-      - name: Claim and module indexes (Paper I and Paper II)
-        run: |
-          lake env lean Q1Paper/PaperI/ClaimsCheck.lean
-          python3 scripts/generate_paperI_claims.py --check
-          python3 scripts/generate_paperI_modules.py --check
-          python3 scripts/generate_paperII_modules.py --check
-          python3 scripts/generate_paperII_claims.py --check
-          python3 scripts/generate_audit.py --check
-          python3 scripts/paper_lean_index.py --check
-          python3 scripts/generate_reading_entries.py --check
-          python3 scripts/check_consistency.py
-          python3 scripts/check_pdf_fresh.py
-          python3 scripts/check_zh_md.py
-          python3 scripts/check_audit_coverage.py
+      # The commands live in scripts/ci/lean.sh, not here: `scripts/check.sh` runs the same
+      # file locally, so the two cannot drift.
+      - name: Build, audit and index checks
+        run: bash scripts/ci/lean.sh
+      - name: Document checks
+        run: bash scripts/ci/papers.sh
 
   paper:
     runs-on: ubuntu-latest
@@ -86,20 +48,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install sympy
-        run: pip install sympy
-      # `verification` is a package now: run the modules from the repository root, with no
-      # PYTHONPATH and no working-directory special case (that was the hidden precondition
-      # which made c318/c319 fail outside CI).
-      - name: Exact checks on the paper's identities
-        run: |
-          python -m verification.tests.paper_i.cauchy_binet
-          python -m verification.tests.paper_i.r0_linear_system
-          python -m verification.tests.paper_i.encoding_rowspace
-          python -m verification.tests.paper_v.fibre_examples
-          python -m verification.tests.paper_v.nonclosedness
-          python -m verification.tests.paper_ii.published_example
-      - name: Algorithm test suites
-        run: |
-          python -m verification.tests.paper_i.test_decide
-          python -m verification.tests.paper_i.test_fpt
+      - name: Install verification dependencies
+        run: pip install -r verification/requirements.txt
+      # `verification` is a package: the modules run from the repository root, with no
+      # PYTHONPATH and no working-directory special case.
+      - name: Exact checks
+        run: bash scripts/ci/verification.sh

@@ -84,11 +84,11 @@ the file names to spell out the paper's structure.**
 cd Q1Paper && lake build Q1Paper.PaperI.MainTheorems
 
 # 2. the claim index matches the sources
-python scripts/paper_lean_index.py --check
+python scripts/generate/docs/paper_lean_index.py --check
 
 # 3. every audited declaration uses only the allowed axioms
 lake env lean Q1Paper/PaperI/Audit.lean > /tmp/audit.log
-python scripts/check_paperI_axioms.py /tmp/audit.log Q1Paper/PaperI/Audit.lean
+python scripts/checks/lean/check_axiom_audit.py /tmp/audit.log Q1Paper/PaperI/Audit.lean
 ```
 
 CI runs all of the above plus the LaTeX builds for both papers.

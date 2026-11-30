@@ -11,7 +11,7 @@ installation and no byte comparison of two builds (which is not reproducible any
 Dependencies follow `\\input{...}`, so `paper/table_evidence.tex` counts only for the paper that
 includes it, not for every PDF in the directory.
 
-    python scripts/check_pdf_fresh.py
+    python scripts/checks/docs/check_pdf_fresh.py
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import re
 import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 PAPER = ROOT / "paper"
 INPUT_RE = re.compile(r"\\input\{([^}]+)\}")
 

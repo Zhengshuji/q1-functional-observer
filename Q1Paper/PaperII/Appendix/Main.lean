@@ -8,7 +8,7 @@ The appendix instance (`app:example`) at one point of the pencil.
 Paper II's appendix prints an explicit rational instance (`n = 8`, `p = 2`, four-row witness
 `L = [L₀; R]`) and claims `q_min ≤ 4` for it.  The full certificate — (5a), the vanishing of the
 pencil determinant, and the gcd of all 7×7 minors being a nonzero constant — is checked by exact
-rational arithmetic in `scripts/verify_paperII_example.py`.
+rational arithmetic in `verification/tests/paper_ii/published_example.py`.
 
 This file records the one piece of that certificate that is cheap to re-check in Lean: the pencil
 at `λ = 0`, i.e. the matrix `[−LA; CA; C]`, has the nonzero kernel vector below, so its

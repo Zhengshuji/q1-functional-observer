@@ -34,7 +34,7 @@ docs/           five documents: the entry point, the mathematics, and the two ma
 Q1Paper/        Lean sources
                 Q1Paper/            the project layer (row spaces, projections, rank identities)
                 Q1Paper/PaperI/     the Paper I modules (86 files), plus Audit.lean
-scripts/        check.sh, check_paperI_axioms.py, generate_paperI_*.py, paper_lean_index.py
+scripts/        check.sh, checks/lean/check_axiom_audit.py, generate_paperI_*.py, generate/docs/paper_lean_index.py
 verification/   exact rational checks; see verification/README.md for the index
 .github/        CI: a Lean job, a paper job, a verification job
 ```
@@ -68,7 +68,7 @@ Paper V (the free-row fibre) is `paper/paper_V_fibre.tex`; its Lean entry point 
 
 `Q1Paper/PaperI/Audit.lean` prints the axioms of 439 declarations; the accepted set is
 exactly `propext`, `Classical.choice`, `Quot.sound` (checked by
-`scripts/check_paperI_axioms.py`, which fails on anything else, including `sorryAx`).
+`scripts/checks/lean/check_axiom_audit.py`, which fails on anything else, including `sorryAx`).
 There is no `sorry`, no `admit` and no custom axiom in the tree.
 
 Covered by kernel-checked theorems: the compression and rank identities (Claims 1-2); the
@@ -161,6 +161,6 @@ algorithms*.
 [Q1Paper/PaperI/CLAIMS.md](Q1Paper/PaperI/CLAIMS.md) is the generated index: one row per paper item
 (Claims 1-16, Proposition 4, Theorems 1/2/5, the appendix claims), with the Lean declaration
 that proves it and its status ([Lean], [Lean-conditional], [Paper]).  It is generated from a
-single table by `scripts/generate_paperI_claims.py`, and CI runs
+single table by `scripts/generate/lean/generate_paperI_claims.py`, and CI runs
 `Q1Paper/PaperI/ClaimsCheck.lean` (one `#check` per item) plus the generator's `--check` mode, so
 the index cannot drift from the code.

@@ -3,7 +3,7 @@
 
 Run from the repository root:
 
-    python verification/test_decide.py
+    python -m verification.tests.paper_i.test_decide
 
 Covers, as required:
 

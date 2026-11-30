@@ -10,7 +10,7 @@ build failure:
 2. every sentence of the form `<n> declarations` in the Paper V documentation carries the
    same `n` as `Audit.lean`, and the word forms are not used.
 
-    python scripts/check_paperV_counts.py
+    python scripts/checks/lean/check_paperV_counts.py
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent.parent
 PAPERV = ROOT / "Q1Paper" / "PaperV"
 AUDIT = PAPERV / "Audit.lean"
 CLAIMS_CHECK = PAPERV / "ClaimsCheck.lean"
