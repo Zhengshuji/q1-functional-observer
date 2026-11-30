@@ -19,6 +19,8 @@ jobs:
       - name: Paper I entry point
         run: |
           lake build Q1Paper.PaperI.S00_Interface.MainTheorems
+          lake build Q1Paper.PaperI.S06_Algorithms.ChartCount
+          lake env lean Q1Paper/PaperI/S06_Algorithms/RenegarFaithful.lean
           lake env lean PaperI.lean
           lake build Q1Paper.PaperI.Read.All
       - name: Paper I axiom audit

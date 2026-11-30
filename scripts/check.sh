@@ -8,6 +8,8 @@ export PATH="$HOME/.elan/bin:$PATH"
 
 # 1. the mathematics compiles
 lake build Q1Paper.PaperI.S00_Interface.MainTheorems
+lake build Q1Paper.PaperI.S06_Algorithms.ChartCount
+lake env lean Q1Paper/PaperI/S06_Algorithms/RenegarFaithful.lean > "${TMPDIR:-/tmp}/paperI_renegar_faithful.log"
 lake env lean PaperI.lean
 lake build Q1Paper.PaperI.Read.All
 
