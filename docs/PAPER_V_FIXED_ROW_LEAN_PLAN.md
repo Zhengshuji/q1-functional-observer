@@ -3,7 +3,7 @@
 **目标：** 把修正后的 Paper V 固定行模型（Theorem 2′ / Theorem 13′）形式化到可审查的 Lean 内核；
 不把“全自由模型”的旧文件冒充为原问题证明。
 
-**当前基线：** `paper/paper_V_fibre.tex` 的 §Model correction 已通过 ChatGPT 数学终审；
+**当前基线：** `paper/paper_V_fibre.tex` 引言中的两模型更正（本文档记作 Theorem 2′/13′）已通过 ChatGPT 数学终审；
 `Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean` 已编译，含 `fixedP0red`、`A0ker`、`UniformBad` 与退化分支
 `uniformBad_of_A0ker_univ`。
 

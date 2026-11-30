@@ -1,6 +1,8 @@
 # Paper V：固定行模型更正（关键）
 
-**状态：** 数学更正；截至 2026-11-30 尚未在修订版论文中完成。不是 Lean 结论。
+**状态：** 数学更正；已写入论文正文（`paper/paper_V_fibre.tex` 引言的两模型段落与 "Model caveat" 段）。
+论文按 `thm:*` 标签编号，**不存在** "Theorem 2′/13′" 或 "§ Model correction" 这两处名字——那是本文档
+自己的称呼。本文档不是 Lean 结论。
 **触发：** 用户指出 Paper V 把固定的 prescribed rows 与 free rows 混为一谈。
 **结论：** Paper V 的纤维/Theorem 13 适用于“全部 q 行都可自由变化”的扩大模型；它不能直接
 用于原始固定 $L_0$ 的问题。下面的反例给出直接证据。
@@ -214,5 +216,7 @@ $$
 
 > 论文修正通过，可以进入 Lean。
 
-论文 `paper/paper_V_fibre.tex` 已加入 `§ Model correction`（Theorem 2′/13′、反例、`A_0^{\ker}`）。
+论文 `paper/paper_V_fibre.tex` 的引言已写明两模型之分（全自由 vs 固定 `L_0`）、给出 $q=3>d'=2$ 的
+反例，并在 $\dim\mathcal B_0<r$ 条件下陈述修正后的固定行纤维与固定谱因子定理。论文不使用
+Theorem 2′/13′ 的编号，也没有名为 "Model correction" 的章节。
 下一步按修正后的固定行模型继续 Lean。

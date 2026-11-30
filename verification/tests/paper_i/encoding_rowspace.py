@@ -17,10 +17,12 @@ this script checks their *instances*, not their proofs.
    constraint that does not mention the data, while (H, H_A) = (XB, GB) does not
    match a perturbed input L0'.  So (B.1)-(B.2) cannot be dropped.
 
-Negative control: the row vector that `tools/verification/consistency_checks.py`
-uses as the "explicit feasible augmentation" of the two-gap example is *not*
-feasible -- both the maximal-minor gcd and the Toeplitz criterion reject it, and
-the left-inverse test finds no certificate.  It is recorded here as a control.
+Negative control: the row vector that the research repository uses as the "explicit
+feasible augmentation" of the two-gap example is *not* feasible -- both the
+maximal-minor gcd and the Toeplitz criterion reject it, and the left-inverse test
+finds no certificate.  The example data is not bundled here (see the skip line in
+check [4]); the control is recorded so that a future reader does not mistake "no
+counterexample found" for "the data constraint is redundant".
 
 This is finite exact verification, not a proof.
 """

@@ -1,4 +1,4 @@
-> **关键模型更正（2026-11-30）：** Paper V 的 `q` 含固定 `L_0` 行，而 Theorem 2/13 的纤维按全部 q 行自由计算；固定行修正已写入论文 `paper_V_fibre.tex` 的 § Model correction（Theorem 2′/13′）。反例与证明细节见 [PAPER_V_MODEL_CORRECTION.md](PAPER_V_MODEL_CORRECTION.md)。
+> **关键模型更正（2026-11-30）：** Paper V 的 `q` 含固定 `L_0` 行，而 Theorem 2/13 的纤维按全部 q 行自由计算；固定行修正已写入 `paper_V_fibre.tex` 的引言（两模型段落与 `Model caveat`；本文档把修正后的定理记作 2′/13′，论文本身按 `thm:*` 标签编号）。反例与证明细节见 [PAPER_V_MODEL_CORRECTION.md](PAPER_V_MODEL_CORRECTION.md)。
 # Paper V —the free-row fibre: reading guide
 
 Paper V is `paper/paper_V_fibre.tex` (PDF alongside).  This guide says what the paper

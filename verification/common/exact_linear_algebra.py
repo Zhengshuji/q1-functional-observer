@@ -1,5 +1,5 @@
 r"""
-audit_independent.py -- 独立复核 P1（两侧判据）/ A19（rho<=obs）/ P4b（rho<=q-1）
+exact_linear_algebra.py -- 独立复核 P1（两侧判据）/ A19（rho<=obs）/ P4b（rho<=q-1）
 
 设计原则（与项目内脚本的区别）：
   1. **不 import 项目任何库**：本文件自带 Fraction 线代与多项式算术。
@@ -11,7 +11,7 @@ audit_independent.py -- 独立复核 P1（两侧判据）/ A19（rho<=obs）/ P4
        N = ker[C;CA] 的基,  A' = (NᵀN)^{-1}NᵀAN,  R0 = AN - NA',
        V = row(R0) 在 A' 下的最小不变包,  α0 = L0·N.
 
-跑法： python scripts/core/audit_independent.py
+跑法： python -m verification.common.exact_linear_algebra
 输出： 各检验的计数与断言结果（全过则 exit 0）
 """
 import random

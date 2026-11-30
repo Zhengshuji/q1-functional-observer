@@ -19,9 +19,10 @@ Contents.
 * `finrank_pairRowSpace_eq_rank` — its dimension is the rank of the encoded matrix.
 * `pairRows_map` — encoding commutes with complexification.
 
-Next step: the compression itself — a real design of `r` rows re-realised with
-`t = dim (W/W₀)` rows by applying Paper I's `claim4_converse` over `ℝ` to the real
-row space and complexifying.
+The compression is `real_compress` below: a real design of `r` rows is re-realised
+with `t = dim (W/W₀)` rows by applying Paper I's `claim4_converse` over `ℝ` to the
+real row space and complexifying; `feasible_to_decC` is the resulting converse for
+`DECℂ`.
 -/
 
 import Q1Paper.PaperII.MinimumOrder.Saturation.Complex

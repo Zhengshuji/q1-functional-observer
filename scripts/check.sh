@@ -46,6 +46,7 @@ python3 scripts/paper_lean_index.py --check
 python3 scripts/generate_reading_entries.py --check
 python3 scripts/check_consistency.py
 python3 scripts/check_pdf_fresh.py
+python3 scripts/check_zh_md.py
 python3 scripts/check_audit_coverage.py
 
 # 4. exact verification: the same modules the `verify` CI job runs, from the repo root

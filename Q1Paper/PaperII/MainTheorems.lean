@@ -7,9 +7,9 @@ bound, the minimum-order theorem, and the graph-extension part of tightness.
 
 Scope note: the statements concerning `PaperI.DEC` over `ℂ` (complex free blocks)
 are the field-generic counterpart of the paper's real-design specification
-`DECℂ`.  For `DECℂ` the forward direction (`decC_to_feasible`) and monotonicity
-(`decC_mono`) are proved; the converse needs the real-compression lemma, tracked
-in `docs/PAPER_II_PROOF_MAP.md`.
+`DECℂ`.  For `DECℂ` both directions are proved: the forward direction is
+`decC_to_feasible` and the converse is `feasible_to_decC`, which goes through the
+real-compression lemma `real_compress` in `RealDesigns/Realification.lean`.
 -/
 
 import Q1Paper.PaperII.Bridges.PaperI.Encoding
