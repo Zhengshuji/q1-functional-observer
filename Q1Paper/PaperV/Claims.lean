@@ -10,7 +10,7 @@ name below resolves, so a rename breaks the build instead of silently invalidati
 The three tiers, used for every item below and mirrored in `docs/paper_v/GUIDE.md`:
 
 * **complete** — the paper's statement of the item is formalised as stated (modulo the paper's
-  standing hypotheses), 79 declarations in total, audited in `Audit.lean`;
+  standing hypotheses), 88 declarations in total, audited in `Audit.lean`;
 * **partial** — the mathematical core of the item is formalised but the full statement is not
   (typically because assembling it needs multivariate gcds, Grassmannians, or probability);
 * **paper only** — not formalised, with the reason.
@@ -148,14 +148,19 @@ Theorem 15 (infeasibility, a logical consequence of the closedness statement).
   finite grid, so a grid larger than the degree cannot consist entirely of bad points —
   `Q1Paper.PaperV.card_roots_le_natDegree`, `Q1Paper.PaperV.exists_ne_root_of_card`.
 
-*Paper only — the fixed-row model (§V-E).*  Theorem 28 (the fixed-row fibre, dimension `r · a`) and
-Theorem 29 (the fixed-row spectral factor, under `dim B₀ < r`) are proved on paper only.  What
-`Models/PrescribedRows/FixedRow.lean` provides is the reduced fixed pencil `fixedP0red`, the
-incidence set `A0ker`, the predicate `UniformBad`, and the degenerate branch
-`uniformBad_of_A0ker_univ` (the case `A₀^ker = 𝔸¹`): definitions and one branch, not either theorem.
-In particular the incidence-dimension estimate `dim I° ≤ dim B₀ + r(a−1) < r·a` is not formalised,
-so Theorem 29 must not be counted as covered by Theorem 13's partial formalisation, and neither
-of them is among the audited declarations.
+* **Complete — Theorem 28, the fixed-row fibre** (`Models/PrescribedRows/FixedRowFibre.lean`,
+  `FixedRowFibreDim.lean`): rows split into a prescribed block `Fin r₀` and `r` free rows, with the
+  fibre a set of pairs.  `fixedRowFibre_nonempty_iff` (nonempty iff the two prescribed-row
+  conditions and every free row has `b i ∈ U ⊔ T`), `fixedRowFibre_nonempty_iff_sup` (the paper's
+  `U Z'' ⊆ U + T` once the prescribed rows are admissible), `fixedRowFibre_eq_coset` (a product of
+  `r` cosets of `T ⊓ U`), and `finrank_fixedRowDir` (the dimension `r · dim (T ⊓ U)`).  The two
+  prescribed-row hypotheses are hypotheses of the paper, hence carried in the definition.
+
+*Paper only — the fixed-row spectral factor (Theorem 29).*  `Models/PrescribedRows/FixedRow.lean`
+provides the reduced fixed pencil `fixedP0red`, the incidence set `A0ker`, the predicate
+`UniformBad`, and the degenerate branch `uniformBad_of_A0ker_univ`.  Theorem 29 itself is proved on
+paper only: the incidence-dimension estimate `dim I° ≤ dim B₀ + r(a−1) < r·a` is not formalised, so
+it must not be counted as covered by the partial formalisation of Theorem 13.
 
 *Paper only*: Theorem 7 (rational witness and its height), Theorem 8 (the two-grid probability
 bound and the resultant degree estimate), Theorem 19 (the regime: one-sided acceptance inside the

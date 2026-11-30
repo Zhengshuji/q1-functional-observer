@@ -41,10 +41,10 @@ compatibility is a genuine constraint.
 | Lemma 5 (specialisation) | `natDegree_map_eval_of_leadingCoeff_const`, `map_dvd_of_dvd` | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Specialize.lean` |
 | Corollary 10 (shape) | `specialized_common_factor` | `Q1Paper/PaperV/Models/ExpandedAllRowsFree/Criterion/Specialize.lean` |
 
-The axiom audit is `Q1Paper/PaperV/Audit.lean` (79 declarations checked, all on
+The axiom audit is `Q1Paper/PaperV/Audit.lean` (88 declarations checked, all on
 `propext`, `Classical.choice`, `Quot.sound`); `scripts/check.sh` runs it.  The claims
 table is `Q1Paper/PaperV/Claims.lean` and its machine check is
-`Q1Paper/PaperV/ClaimsCheck.lean` (the same 79 declarations).  The 79 is the number of
+`Q1Paper/PaperV/ClaimsCheck.lean` (the same 88 declarations).  The 88 is the number of
 *audited declarations*, not the number of paper items: `Claims.lean` marks how many items are
 complete, which is a strictly smaller set.
 
@@ -131,12 +131,15 @@ CI.
 4. §V (examples) —run `python -m verification.checkers.paper_v.fibre`.
 
 
-## Coverage at a glance (79 kernel-checked declarations)
+## Coverage at a glance (88 kernel-checked declarations)
 
 | Paper item | Lean declarations | Module |
 |---|---|---|
 | Theorem 2 (fibre): per-row coset, nonemptiness | `fibre`, `mem_fibre`, `fibre_nonempty_iff`, `fibre_eq_coset`, `fibre_prod_nonempty_iff` | `Fibre.lean` |
 | Theorem 2 (product dimension `q·a`) | `piConstEquiv`, `mem_pi_const`, `finrank_pi_const`, `finrank_iInf_comap_proj` | `Fibre/Dimension.lean` |
+| Theorem 28 (fixed-row fibre): prescribed block fixed, free block a product of `r` cosets
+| `fixedRowFibre`, `mem_fixedRowFibre`, `fixedRowFibre_nonempty_iff`, `fixedRowFibre_nonempty_iff_sup`, `fixedRowFibre_eq_coset` | `PrescribedRows/FixedRowFibre.lean` |
+| Theorem 28 (dimension `r·a`) | `fixedRowDir`, `mem_fixedRowDir`, `fixedRowDirEquiv`, `finrank_fixedRowDir` | `PrescribedRows/FixedRowFibreDim.lean` |
 | Lemma 5 (specialisation), Corollary 10 | `natDegree_map_eval_of_leadingCoeff_const`, `map_dvd_of_dvd`, `specialized_common_factor` | `Specialize.lean` |
 | Thm 4's leading-coefficient step | `coeff_one_C_mul_X_sub_C`, `natDegree_C_mul_X_sub_C_le`, `coeff_det_smul_sub_X`, `coeff_det_smul_sub_X_ne_zero` | `LeadingCoeff.lean` |
 | Thm 4's algebraic core (gcd ↔ no common root) | `gcd_ne_zero`, `exists_root_of_not_isUnit`, `isCoprime_iff_no_common_root`, `gcd_eq_one_iff_no_common_root`, `exists_common_root_of_not_isUnit` | `GcdRoot.lean` |

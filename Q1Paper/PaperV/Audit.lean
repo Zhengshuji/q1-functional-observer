@@ -8,8 +8,8 @@ The axiom footprint of every declaration of Paper V's Lean development.
 Hand-written (the Paper V tree is small; `scripts/generate/lean/generate_audit.py` generates the
 Paper II counterpart).  Every audited declaration must depend only on `propext`,
 `Classical.choice` and `Quot.sound`; `scripts/checks/lean/check_axiom_audit.py` enforces this on
-the output of `lake env lean Q1Paper/PaperV/Audit.lean`.  The 79 lines here are
-exactly the 79 `#check`s of `ClaimsCheck.lean`.
+the output of `lake env lean Q1Paper/PaperV/Audit.lean`.  The 88 lines here are
+exactly the 88 `#check`s of `ClaimsCheck.lean`.
 -/
 
 -- Fibre.lean
@@ -136,3 +136,16 @@ exactly the 79 `#check`s of `ClaimsCheck.lean`.
 -- Enumeration.lean (Theorem 22, enumerative skeleton)
 #print axioms Q1Paper.PaperV.exists_iff_exists_mem_finset
 #print axioms Q1Paper.PaperV.decidable_exists_of_complete_finset
+
+-- FixedRowFibre.lean (Theorem 28, fixed-row fibre)
+#print axioms Q1Paper.PaperV.fixedRowFibre
+#print axioms Q1Paper.PaperV.mem_fixedRowFibre
+#print axioms Q1Paper.PaperV.fixedRowFibre_nonempty_iff
+#print axioms Q1Paper.PaperV.fixedRowFibre_nonempty_iff_sup
+#print axioms Q1Paper.PaperV.fixedRowFibre_eq_coset
+
+-- FixedRowFibreDim.lean (Theorem 28, dimension r * dim (T inf U))
+#print axioms Q1Paper.PaperV.fixedRowDir
+#print axioms Q1Paper.PaperV.mem_fixedRowDir
+#print axioms Q1Paper.PaperV.fixedRowDirEquiv
+#print axioms Q1Paper.PaperV.finrank_fixedRowDir

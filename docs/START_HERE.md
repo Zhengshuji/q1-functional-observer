@@ -63,7 +63,7 @@ lake env lean Q1Paper/PaperI/Audit.lean           # 443 declarations, axioms pri
 ```
 
 Three numbers are worth remembering, because they are frequently misquoted: the axiom audits cover
-**443** (Paper I), **188** (Paper II) and **79** (Paper V) declarations.  These count audited
+**443** (Paper I), **188** (Paper II) and **88** (Paper V) declarations.  These count audited
 declarations, not paper items, and not "formalised theorems".
 
 ## What is *not* established
