@@ -42,7 +42,7 @@ theorem A0kerLM_apply (P0 : ℂ → Matrix (Fin r0) (Fin d') ℂ)
     (X B0 : Matrix (Fin r) (Fin d') ℂ) (M : Matrix (Fin a) (Fin d') ℂ) (α : ℂ)
     (v : Fin d' → ℂ) :
     A0kerLM P0 X B0 M α v = (P0 α *ᵥ v, ((α • X - B0) *ᵥ v, M *ᵥ v)) := by
-  simp [A0kerLM, LinearMap.prod_apply, Matrix.mulVecLin_apply]
+  simp only [A0kerLM, LinearMap.prod_apply, Matrix.mulVecLin_apply]
 
 /-- **Theorem 29 (L1, kernel form).**  `α` lies in `A₀^ker` exactly when the stacked map has a
 nontrivial kernel. -/
