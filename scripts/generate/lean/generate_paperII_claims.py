@@ -142,8 +142,10 @@ PAPER_ITEMS = [
 ]
 
 NOT_FORMALISED = [
-    ("thm:interface", "the search algorithm itself",
-     "the arithmetic of the call count is formalised; the bisection procedure is paper-level"),
+    ("thm:interface", "the executable search",
+     "the bisection itself is formalised as the computable `bisectGo`, with its invariant, its "
+     "termination and the call count; what is missing is an executable DEC oracle "
+     "(`decOrderPred` is `noncomputable`), the threshold parameter `Q`, and the `+infinity` branch"),
     ("cor:find", "exact sampling and its bit-complexity analysis",
      "the chart data and feasibility certificate come from Paper I; the exact sampling backend "
      "and its bit-complexity analysis are cited from the literature, not formalised"),

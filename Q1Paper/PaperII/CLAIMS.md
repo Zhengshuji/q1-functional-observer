@@ -44,7 +44,7 @@ the linear-map/submodule version; *ingredient* = one step of a proof.
 
 | paper item | what is missing |
 |---|---|
-| **the search algorithm itself** (`thm:interface`) | the arithmetic of the call count is formalised; the bisection procedure is paper-level |
+| **the executable search** (`thm:interface`) | the bisection itself is formalised as the computable `bisectGo`, with its invariant, its termination and the call count; what is missing is an executable DEC oracle (`decOrderPred` is `noncomputable`), the threshold parameter `Q`, and the `+infinity` branch |
 | **exact sampling and its bit-complexity analysis** (`cor:find`) | the chart data and feasibility certificate come from Paper I; the exact sampling backend and its bit-complexity analysis are cited from the literature, not formalised |
 | **the appendix instance (q_min = 4)** (`app:example`) | the full certificate is the Python layer (verification/tests/paper_ii/published_example.py); PaperII/Appendix.lean re-checks in Lean that the pencil at lambda = 0 is singular (appendix_pencil_kernel) |
 

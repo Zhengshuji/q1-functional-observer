@@ -83,6 +83,8 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 |---|---|
 | the appendix instance (`q_min = 4`) | the full certificate is the Python layer (`verification/tests/paper_ii/published_example.py`: (5a), vanishing pencil determinant, gcd of the 7×7 minors); `PaperII/Appendix/Main.lean` re-checks in Lean the λ = 0 slice — the pencil `[−LA; CA; C]` is singular with the explicit integer kernel vector `appendix_pencil_kernel` |
 | Theorem 4, the `O(log(ℓ+2))` call count | **partial**: the bisection `bisectGo` with `bisectGo_spec` (length `≤ (hi−lo)/2^k`) and `bisectGo_collapses` (a single point after `log2(hi−lo)+1` halvings), on top of `half_width`, `lt_two_pow_log2_succ`, `div_two_pow_log2_succ_eq_zero`, `bisect_steps_le`, `log2_mono_le` (`PaperII/Algorithms/OPT/BinarySearch.lean`); the executable `DEC`, the threshold parameter `Q`, and the `+∞` branch are not formalised |
+| FIND, the existence of a feasible chart branch | the construction assumes a chart branch of the FIND system is feasible when the order is; that coverage is inherited from Paper I's chart system, whose equivalence with the original feasibility problem is itself paper-level (see the repository README, "What it does not establish"). No Lean theorem here states it |
+| the published algebraic bound `q_0` and its comparison with the spectral bound | `q_0` (the functional-observability-index bound of the cited literature) does not appear in the Lean tree at all: the comparison in §3.2 is paper-level on both sides |
 
 ## Resolved (previously listed as not formalised)
 
