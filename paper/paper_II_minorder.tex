@@ -897,8 +897,8 @@ artifact contains no controllability theory.
 \item \emph{Exact rational arithmetic.} The instance of Appendix~\ref{app:example} is verified by
 \texttt{verification/tests/paper\_ii/published\_example.py} in exact rational arithmetic: it recomputes
 $k=4$, $d_0=6$, $s_0=2$, $\ell=4$, the two ranks of \eqref{eq:5a}, and for the pencil the
-vanishing determinant together with the gcd $1$ of its $64$ minors of order $7$.  That script is
-rational computation, not by numerical evaluation: the two rank equalities of \eqref{eq:5a}, the
+vanishing determinant together with the gcd $1$ of its $64$ minors of order $7$.  The script does
+rational computation, not numerical evaluation: it checks the two rank equalities of \eqref{eq:5a}, the
 vanishing of the determinant of the $8\times8$ pencil together with the nonzero $7\times7$ minors and
 their gcd, and the rank of $[U_0;V_0]$ that enters \eqref{eq:qmin-lb}. The same script pins the
 integer vector that a Lean declaration re-checks as a kernel vector of the pencil at $\lambda=0$, so
