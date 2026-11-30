@@ -155,7 +155,7 @@ incidence set `A0ker`, the predicate `UniformBad`, and the degenerate branch
 `uniformBad_of_A0ker_univ` (the case `A₀^ker = 𝔸¹`): definitions and one branch, not either theorem.
 In particular the incidence-dimension estimate `dim I° ≤ dim B₀ + r(a−1) < r·a` is not formalised,
 so Theorem 29 must not be counted as covered by Theorem 13's partial formalisation, and neither
-theorem is among the audited declarations.
+of them is among the audited declarations.
 
 *Paper only*: Theorem 7 (rational witness and its height), Theorem 8 (the two-grid probability
 bound and the resultant degree estimate), Theorem 19 (the regime: one-sided acceptance inside the
