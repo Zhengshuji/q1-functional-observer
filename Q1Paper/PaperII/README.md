@@ -1,9 +1,13 @@
 # Paper II in Lean
 
 The Lean 4 formalisation of *Minimum-order functional observers: an interface between decision,
-optimisation and construction* (Paper II).  Every mathematical assertion of the paper that is not
-a citation to the companion paper has a machine-checked declaration here; this directory is the
-whole of that formalisation.
+optimisation and construction* (Paper II).  The paper's structural and algebraic results — the
+minimum-order characterisation, monotonicity and saturation, the spectral lower bound and its
+equality case, tightness, the real-design bridge, and the correctness and call count of the binary
+search — have machine-checked declarations here.  The exact semi-algebraic sampling algorithm, its
+bit-complexity analysis and the executable decision procedure are **paper-level**: they rest on
+cited results.  `docs/paper_ii/PROOF_MAP.md` records that boundary item by item; this directory is
+the whole of the formalisation.
 
 ## Verification
 

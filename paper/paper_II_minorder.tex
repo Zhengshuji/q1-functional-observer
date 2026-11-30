@@ -469,7 +469,9 @@ $\operatorname{rank}[\lambda I-G\ \ b]=a$.
 \begin{remark}[On tightness]\label{rem:lbtight}
 Proposition~\ref{prop:tight} is the exact criterion: the bound is attained exactly when the
 prescribed subspace admits a one-dimensional extension $W(G,b)$ inside $\mathcal T$ whose extra
-direction makes the single-input pair $(G,b)$ controllable. This is a genuine additional requirement,
+direction makes the single-input pair $(G,b)$ controllable --- the condition
+$\operatorname{rank}[\lambda I-G\ \ b]=a$ for all $\lambda$ is the Popov--Belevitch--Hautus test for
+controllability. This is a genuine additional requirement,
 and it does not yield a polynomial-time tightness test. The bound \eqref{eq:qmin-lb} is attained on the
 instance of Appendix~\ref{app:example}, where it gives
 $4$ and $q_{\min}=4$. We do not claim that it is tight in general: like the algebraic bound $q_0$ it is
@@ -491,16 +493,22 @@ also requires a witness from the companion paper's chart system.
 Suppose that $\mathrm{DEC}(q)$ can be decided in time $T(q)$ for every order $q$ in the window
 \eqref{eq:range}, and let $\ell=\operatorname{rank}(AN)$. Then:
 \emph{(i)} $t_{\min}$, and hence $q_{\min}$, is computed with $O(\log(\ell+2))$ calls to $\mathrm{DEC}$;
-\emph{(ii)} given an accepted order and a subspace $W$ realizing it, an observer matrix $R$ with exactly
-$t=\dim(W/W_0)$ rows and $R[N\ AN]=Z$ is obtained by solving $t$ rational linear systems of size
-$n\times2k$.
+\emph{(ii)} given an accepted order and a subspace $W$ realizing it, presented by an exact
+real-algebraic description (the chart parameters of Section~\ref{sec:construct}), an observer matrix
+$R$ with exactly $t=\dim(W/W_0)$ rows and $R[N\ AN]=Z$ is obtained by solving $t$ consistent linear
+systems whose coefficient matrix $[N\ AN]$ is rational and whose right-hand sides are exact
+real-algebraic numbers.
 \end{thm}
 
 \begin{proof}
 (i) By Proposition~\ref{prop:minorder} the feasible orders are monotone in $q$ and $t_{\min}\le2\ell$,
 so a binary search over the window \eqref{eq:range} locates the least feasible order in
 $O(\log(\ell+2))$ calls. (ii) By Claim~\ref{claim:sandwich} a basis $w_1,\dots,w_t$ of $W/W_0$ lifts to rows $r_i$ with
-$r_i[N\ AN]=w_i$. These $t$ lifted rows realize $W$.
+$r_i[N\ AN]=w_i$. These $t$ lifted rows realize $W$. The coefficient matrix is rational; when $W$
+comes from exact sampling the $w_i$ are real-algebraic, so the systems are consistent over that
+real-algebraic field and are solved there --- in Section~\ref{sec:construct} by applying the rational
+right inverse $M^\sharp$ to the algebraic chart coordinates, which is what keeps the output-length
+bound of Lemma~\ref{lem:find-lift}.
 \end{proof}
 
 Given the decision procedure of the companion paper, whose cost is
