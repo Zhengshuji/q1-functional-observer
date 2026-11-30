@@ -43,9 +43,10 @@
 
 审计行数这一列就是重构的硬指标：Phase 2–5 结束时必须一字不差。
 
-**注意文档现存的漂移**：`README.md`、`docs/START_HERE.md`、`docs/PAPER_II_PROOF_MAP.md` 写的是
-Paper I 439 条、Paper II 106 条，与仓库里的实际文件（443、188）不一致。
-`scripts/generate_audit.py --check` 自己报的是 188，说明 106 是旧数字没跟上。
+**注意文档现存的漂移**：`README.md`（§"What is kernel-checked"）与 `docs/START_HERE.md`（两处）
+写的是 Paper I 439 条、Paper II 106 条，与仓库里的实际文件（443、188）不一致。
+`scripts/generate_audit.py --check` 自己报的是 188，说明 106 是旧数字没跟上
+（`docs/PAPER_II_LEAN_PLAN.md` 里还留着"106"这一代的历史记录，可以确认它是旧值）。
 Paper V 的 79 有 `check_paperV_counts.py` 守着，I/II 没有守望者——这是漂移的直接原因，
 Phase 7 修（见 `MIGRATION_PLAN.md` §6）。
 

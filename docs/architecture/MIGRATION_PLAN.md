@@ -156,8 +156,8 @@ gh run watch          # 或 gh run list --branch refactor/repository-architectur
 
 ## 6. 顺手要修的三处既有缺陷（Phase 7）
 
-1. **审计计数漂移**：`README.md`、`START_HERE.md`、`docs/PAPER_II_PROOF_MAP.md` 说 Paper I 439 条、
-   Paper II 106 条；实测 `Audit.lean` 是 **443** 和 **188** 条（`generate_audit.py --check` 也报 188）。
+1. **审计计数漂移**：`README.md` 与 `docs/START_HERE.md` 说 Paper I 439 条、Paper II 106 条；
+   实测 `Audit.lean` 是 **443** 和 **188** 条（`generate_audit.py --check` 也报 188）。
    Paper V 的 79 有 `check_paperV_counts.py` 守着，I/II 没有守望者——这就是漂移原因。
    修法：把 `check_paperV_counts.py` 扩成三篇通吃的 `check_claims.py`，并在 Phase 7 改文档数字。
 2. **`check_paperV_counts.py` 依赖 `docs/LEAN_MAP.md`**（该文件被 `.gitignore` 排除）：本地存在时会被
