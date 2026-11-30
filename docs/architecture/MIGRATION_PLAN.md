@@ -263,6 +263,25 @@ Algorithm implementation / Regression test / Lean kernel proof），并写清每
    只用到 Claim 3/4/5/6/7 与 `pairRowSpace`；**Phase 3 可以把 `Claims38` 按 Claim 拆开**，
    让 Paper II 只拿需要的两三个 —— 这是下一步最划算的依赖削减，但属于代码拆分，单独提交。
 
+### Phase 2b 已落地（commit 6735a8f，CI 绿）
+
+7 个模块搬进 `Q1Paper/Core/`：`LinearAlgebra/{Basic,RankAdditivity,RankIdentity,RankIdentityMatrix}`、
+`RowSpaces/RowSpaceAlgebraic`、`Subspaces/{SubspaceProjection,SubspaceQuotient}`。
+同步了 20 个文件的 import 与 docstring 自路径，并重新生成 MODULES / CLAIMS / PROOF_MAP / 阅读条目。
+CI 全绿（五个 job），三个不变量都成立：
+
+| 指标 | Phase 2a 后 | Phase 2b 后 |
+|---|---|---|
+| Paper I 闭包 | 114 | 114（root 30 → 23，Core 0 → 7） |
+| Paper II 闭包 | 65 | 65（root 24 → 17，Core 7） |
+| Paper V 闭包 | 27 | 27（仍不碰 Core） |
+| 审计行数 | 443 / 188 / 79 | 443 / 188 / 79 |
+| 工作区 root 层 `.lean` | 30 | 23 |
+
+值得记录的坑：`scripts/paper_lean_index.py`、`generate_paperI_claims.py`、`generate_paperI_modules.py`
+都会把模块路径写进生成物，**搬完文件后必须按 CONVENTIONS §3 的顺序全部重生成**，否则 CI 的
+`--check` 会红；这四步是机械的，但没有捷径。
+
 ## 10. 不做的事
 - 不动 `paper/`：`.tex`、`.pdf`、`zh/*.zh.md` 的目录与编译链路保持现状（Paper V 有平行工作线，
   论文源的搬迁必须与 Lean 重构解耦）。
