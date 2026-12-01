@@ -97,7 +97,7 @@ $$
 该空间只依赖 $A$ 与 $K_0$，不依赖任何坐标选取：若 $lN=0$，则对每个 $Z'$ 有 $lNZ'=0$，且 $T=\{l(AN-NZ'):lN=0\}$。取 $Z'\in\mathbb C^{k\times k}$ 并记 $E=AN-NZ'$；则 $(lN,lAN)=(lN,\,lNZ'+lE)$，故
 
 $$
-H_A=HZ''+G',\qquad Z''=Z'+W_{\mathrm{top}},\qquad G'\in T^{q},\tag{7}
+H_A=HZ''+G',\qquad Z''=Z'+E_{\mathrm{top}},\qquad G'\in T^{q},\tag{7}
 $$
 
 这里 $E=AN-NZ'$ 是 $n\times k$ 的，并按 $E=NE_{\mathrm{top}}+[0;E_{\mathrm{bot}}]$ 分解，其中 $E_{\mathrm{top}}\in\mathbb C^{k\times k}$、$E_{\mathrm{bot}}\in\mathbb C^{(n-k)\times k}$；式 (6) 的空间 $T$ 等于 $\operatorname{row}(E_{\mathrm{bot}})$，且 $Z''=Z'+E_{\mathrm{top}}$。$Z'$ 的不同选取在 $T^{q}$ 内平移 $G'$ 并改变参数化，而不改变矩阵束 $\lambda H-H_A$。
