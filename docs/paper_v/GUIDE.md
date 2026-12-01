@@ -62,7 +62,7 @@ complete, which is a strictly smaller set.
   not Lean.
 * **Corollary 12 / Theorem 14 (closedness of the bad set)** — quantifier elimination over the
   coefficient space of the coefficient test; stratum by stratum only, and the global statement is
-  false (Example 27, §VI(E)).
+  false (Example 27, §VII(E)).
 * **Theorem 7** — the rational witness with its height.
 * **Theorem 8 / Theorem 19's counting core** — the counting core is Lean (`Probability.lean`:
   Schwartz–Zippel, the two-grid union bound, and their composition).  The resultant's `t`-degree
@@ -177,7 +177,7 @@ properties plus one minor with nonzero constant leading coefficient.
 height), Theorem 8 (two-grid probability bound: its counting core and the resultant `t`-degree
 bound are Lean, the `D_c` instantiation/`c`-degree bound and height are paper), Theorem 13 (incidence dimension), Corollary 12 /
 Theorem 14 (closedness — proved stratum by stratum; the global statement is false, Example 27 and
-§VI(E)), Theorem 15
+§VII(E)), Theorem 15
 (infeasibility), Theorem 19 (regime — its counting core is Lean, the stratum assembly is paper),
 and the *construction* of the finite list in Theorem 22 (its logical skeleton is Lean).
 
@@ -185,12 +185,12 @@ and the *construction* of the finite list in Theorem 22 (its logical skeleton is
 
 The paper contains no claim that its proof does not support: every assertion is either proved in
 the text, cited, machine-checked (the table above), or listed as an open problem. The structural
-item §VI(E) is not open: closedness on the whole Grassmannian is false (Example 27), and the paper
+item §VII(E) is not open: closedness on the whole Grassmannian is false (Example 27), and the paper
 states the stratum-wise version that survives.
 
 ## 文档同步（强制）
 
-英文 `paper/paper_V_fibre.tex` 与 PDF 是唯一事实源；`paper/zh/paper_V_fibre.zh.md` 必须与英文同节序、同定理/公式编号、同结论/假设/限定。英文改动须在同一 commit 同步中文，或在中文文件顶部标 `Stale` 并列出未同步的节/定理；中文不得声称比 PDF 更强的结论。中文稿已于 2026-11-30 同步固定行更正（§V-E，定理 28–29，反例），当前不标 stale。
+英文 `paper/paper_V_fibre.tex` 与 PDF 是唯一事实源；`paper/zh/paper_V_fibre.zh.md` 必须与英文同节序、同定理/公式编号、同结论/假设/限定。英文改动须在同一 commit 同步中文，或在中文文件顶部标 `Stale` 并列出未同步的节/定理；中文不得声称比 PDF 更强的结论。中文稿已于 2026-11-30 同步固定行更正（§VI，定理 28–29，反例），当前不标 stale。
 
 ## 固定行 Lean 计划
 

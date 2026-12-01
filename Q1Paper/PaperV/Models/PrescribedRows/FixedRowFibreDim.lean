@@ -3,7 +3,7 @@ import Q1Paper.PaperV.Models.PrescribedRows.FixedRowFibre
 /-!
 Q1Paper/PaperV/Models/PrescribedRows/FixedRowFibreDim.lean
 
-§V-E, Theorem 28 (**the dimension of the fixed-row fibre**: `r · dim(T ⊓ U)`).
+§VI, Theorem 28 (**the dimension of the fixed-row fibre**: `r · dim(T ⊓ U)`).
 
 The fibre itself is a product of `r` cosets of `T ⊓ U` (`FixedRowFibre.lean`,
 `fixedRowFibre_eq_coset`); this file supplies its direction and its dimension, mirroring

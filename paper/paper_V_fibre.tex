@@ -128,9 +128,10 @@ $\lambda H-H_A$, computed over the rational function field of the fibre, has deg
 $q>d'$ the failure is a fixed spectral factor (Theorem~\ref{thm:factor}), hence the bad set is closed on each stratum of constant $a$ (Theorem~\ref{thm:closed}; global closedness fails, Example~\ref{ex:noclose}) and infeasibility is exactly containment of the
 compatibility stratum in the bad set (Theorem~\ref{thm:no}). Section~\ref{sec:algorithms} turns this into procedures on an
 explicit region (Theorem~\ref{thm:regime}) and settles the stratum $\tau=1$ by enumeration when the invariant subspaces form a finite set
-(Theorem~\ref{thm:t1}). Section~\ref{sec:open} states what remains open.
+(Theorem~\ref{thm:t1}). Section~\ref{sec:prescribed} treats the prescribed-row model
+introduced in Section~\ref{sec:two-models}, and Section~\ref{sec:open} states what remains open.
 
-\subsection{What is not claimed}
+\subsection{Scope and limitations}
 
 No hardness result is claimed, and no polynomial-time decision procedure for the general case. The
 criterion is polynomial for fixed compressed rank, and the randomised procedure decides the outer
@@ -139,11 +140,10 @@ compatibility is a genuine constraint is left open (Section~\ref{sec:open}). We 
 the fibre criterion is \emph{the} natural algorithm: it is the criterion that the geometry of the
 fibre supplies.
 
-\emph{Model caveat.} The integer $q$ counts the prescribed rows of $L_0$ as well as the free rows.
-Theorems~\ref{thm:fibre} and~\ref{thm:factor} describe the fibre when all $q$ rows are free; they
-do not by themselves settle the prescribed-$L_0$ problem. The fixed-row fibre and the corrected
-spectral-factor statement are Theorem~\ref{thm:fibre-fixed} and Theorem~\ref{thm:factor-fixed} in
-\S\ref{sec:model-correction}; a counterexample to the naive bridge is given there.
+\emph{Model caveat.}  The integer $q$ counts the prescribed rows of $L_0$ as well as the free
+rows, so Theorems~\ref{thm:fibre} and~\ref{thm:factor} are statements about the all-free model
+(\S\ref{sec:two-models}); the prescribed-row results are in \S\ref{sec:prescribed}, together
+with the counterexample showing that the naive passage between the two models fails.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -157,6 +157,39 @@ is a matrix whose entries are polynomials of degree at most one in $\lambda$. Th
 $d'$-dimensional subspaces of $\mathbb C^k$ is $\mathrm{Gr}(d',k)$; a subspace containing a fixed
 $U_0$ is written $U\supseteq U_0$. For a field $F$ and a set $S\subseteq F[\lambda]$, $\gcd S$ is the
 monic greatest common divisor, with $\gcd\varnothing=1$ by convention.
+
+\subsection{Two models: all-free rows and prescribed rows}\label{sec:two-models}
+
+The paper studies two models, and every result below says which one it is about.
+
+\emph{All-free model.}  All $q$ rows of $L=[L_0;R]$ are free.  Fixing the compressed row space
+$U$ and passing to the free rows, the admissible values of $H_A$ form an affine fibre of dimension
+$q\,a$ when nonempty (Theorem~\ref{thm:fibre}), where $a=\dim(U\cap T_{\ker})$.  The criterion
+(\S\ref{sec:criterion}), the spectral obstruction (\S\ref{sec:bad}) and the outer region
+(\S\ref{sec:algorithms}) are stated in this model.
+
+\emph{Prescribed-row model.}  $L_0$ is fixed --- it is part of the observer to be designed --- and
+only the $r=q-r_0$ rows of $R$ vary.  The prescribed rows contribute the fixed compressed pair
+$(H_0,H_{A,0})=(L_0N,L_0AN)$, and the correct fibre has dimension $r\,a$, not $q\,a$
+(Theorem~\ref{thm:fibre-fixed}).  The naive passage from the all-free fibre to this one is false;
+\S\ref{sec:prescribed} gives the counterexample and the corrected spectral-factor theorem
+(Theorem~\ref{thm:factor-fixed}, under $\dim\mathcal B_0<r$).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.20\columnwidth}p{0.22\columnwidth}p{0.18\columnwidth}p{0.32\columnwidth}@{}}
+\toprule
+Model & Free variables & Fibre dimension & Results stated for it \\
+\midrule
+All-free & all $q$ rows of $L$ & $q\,a$ & \S II--V \\
+Prescribed-row & the $r=q-r_0$ rows of $R$ & $r\,a$ & \S\ref{sec:prescribed} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every statement is also tagged with its model in the text, and the artifact's documentation records
+which statements are kernel-checked.
+
 
 \subsection{Relation to the companion papers}\label{sec:symbols}
 
@@ -254,7 +287,7 @@ $UZ''\subseteq U+T$.
 \noindent\emph{Scope.} The fibre in Theorem~\ref{thm:fibre} is the fibre when all $q$ rows of $L$ are
 free. If $L_0$ is prescribed, its $r_0$ rows are fixed and the correct fibre has dimension
 $(q-r_0)a$, not $q a$; the fixed-row version is Theorem~\ref{thm:fibre-fixed} in
-\S\ref{sec:model-correction}. In particular, the dimension $q a$ is not the dimension of the
+\S\ref{sec:prescribed}. In particular, the dimension $q a$ is not the dimension of the
 original prescribed-row fibre.
 
 \begin{remark}\label{rem:T-invariant}
@@ -564,7 +597,7 @@ C[\lambda]$ this is the uniform badness claimed, and it shows $k\ge1$.
 
 \noindent\emph{Scope.} The proof uses $Y\in\mathbb C^{qa}$, i.e.\ all $q$ rows are free. For a
 prescribed block $L_0$ the correct parameter space is $\mathbb C^{ra}$ with $r=q-r_0$; the
-fixed-row version is Theorem~\ref{thm:factor-fixed} in \S\ref{sec:model-correction}. The
+fixed-row version is Theorem~\ref{thm:factor-fixed} in \S\ref{sec:prescribed}. The
 common-direction hypothesis is a hypothesis of the all-free model and does not by itself fix the
 prescribed-row bridge.
 
@@ -898,52 +931,21 @@ unavailable; whether some other randomised method decides it is open (Section~\r
 
 \subsection{Status of the results}\label{sec:status}
 
-For a paper meant to serve as a reference point, the status of every statement is collected here.
-``Proved'' means a complete proof in this paper; ``conditional'' means proved under a hypothesis
-that this paper states but does not establish; ``open'' means not settled here.
+The paper states assumptions and conclusions; the bookkeeping of which statement is proved,
+conditional or open, and which part of it is kernel-checked in the artifact, is kept in the
+artifact's documentation (\texttt{docs/paper\_v/CLAIM\_STATUS.md}) rather than in the body of the
+paper.  Two facts of that ledger matter for reading what follows: the stratified closedness and
+infeasibility results are conditional on the common-direction hypothesis, and the fixed-row
+results of \S\ref{sec:prescribed} are not covered by the formalisation of their all-free
+counterparts.
 
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}p{0.30\columnwidth}p{0.16\columnwidth}p{0.44\columnwidth}@{}}
-\toprule
-Result & Status & Remark \\
-\midrule
-Thm.~\ref{thm:fibre} (fibre) & proved & affine, all-free model; dimension $q\,a$; fixed-row: Thm.~\ref{thm:fibre-fixed} \\
-Thm.~\ref{thm:criterion} (criterion) & proved & $d'\ge1$; $\mathcal F_U\ne\varnothing$ \\
-Lemma~\ref{lem:specialize}, Cor.~\ref{cor:every-bad} & proved & specialisation \\
-Thm.~\ref{thm:intrinsic} (intrinsic form) & proved & \\
-Thm.~\ref{thm:witness} (witness) & conditional & $U$ rational; bit size poly in the resultant height $H_D$, not in $\mathcal L_{\mathrm{in}}$ alone (open (B)) \\
-Thm.~\ref{thm:rp} (one-sided test) & proved & soundness; probability given grids \\
-Thm.~\ref{thm:factor} (fixed factor) & proved & all-free model; $q>d'$, common direction; fixed-row: Thm.~\ref{thm:factor-fixed} under $\dim\mathcal B_0<r$ \\
-Prop.~\ref{prop:coeff} (coefficient test) & proved & uniform badness \\
-Cor.~\ref{cor:closed} (closedness) & conditional & on each stratum $a=\mathrm{const}$; global closedness is false, Ex.~\ref{ex:noclose}, (E) \\
-Thm.~\ref{thm:closed} (closed; not thin) & conditional & same stratum restriction; global statement false \\
-Thm.~\ref{thm:no} (infeasibility) & conditional & $q>d'$ + common direction \\
-Prop.~\ref{prop:drop}, \ref{prop:dependence} & proved & sufficient conditions \\
-Thm.~\ref{thm:regime} (regime) & conditional & $d'+\tau-k\ge s$, $d'\ge\dim U_0$, $q>d'$; sampling within a stratum \\
-Thm.~\ref{thm:t1} ($\tau=1$) & conditional & $a\ge1$; invariant subspaces finite \\
-Thm.~\ref{thm:fibre-fixed} (fixed-row fibre) & proved & prescribed $L_0$; dimension $r\,a=(q-r_0)a$; needs $G_0\in T^{r_0}$ and $H_0Z''+G_0\in U^{r_0}$ \\
-Thm.~\ref{thm:factor-fixed} (fixed-row factor) & proved & $d'\ge1$, $r\ge1$, $\dim\mathcal B_0<r$; the counterexample in \S\ref{sec:model-correction} violates the last hypothesis \\
-\bottomrule
-\end{tabular}
-\end{center}
+\section{The prescribed-row model}\label{sec:prescribed}
 
-The theorems that are not machine-checked in the artifact are of three kinds, and the reasons differ.
-Theorem~\ref{thm:factor} (13) uses the geometry of the Grassmannian and the incidence correspondence;
-Corollary~\ref{cor:closed} (12) and Theorems~\ref{thm:closed} (14) and~\ref{thm:no} (15) build on it.
-The fixed-row Theorem~\ref{thm:fibre-fixed} (28) needs no Grassmannian --- it is affine linear algebra ---
-but only its definitions and one degenerate branch are formalised.  Theorem~\ref{thm:factor-fixed} (29)
-needs the incidence-dimension estimate above, which is not formalised.  The split, including the steps
-that remain paper-side, is recorded in the artifact's documentation. Theorem~\ref{thm:criterion} is the boundary case: its sufficiency direction, its
-specialisation lemma, its root step, the Gauss step from the gcd over $\mathbb C(\mathbf y)[\lambda]$ to a
-primitive divisor over the coordinate ring, and the matrix instance that feeds the minors in are
-kernel-checked (the necessity direction is the single declaration
-\texttt{rank\_lt\_of\_gcd\_pos}). The global
-closedness question of Section~\ref{sec:open}(E) is not merely unproved:
-it is false (Example~\ref{ex:noclose}), so no strengthening of Corollary~\ref{cor:closed} along the
-strata is available.
+The preceding sections study the all-free model, in which the $q$ rows of $L$ are free.  The
+observer design problem prescribes $L_0$, so only the $r=q-r_0$ rows of $R$ vary; this section
+states the results for that model.  It also records where the naive passage between the two models
+fails.
 
-\subsection{Correction: prescribed rows versus free rows}\label{sec:model-correction}
 
 The integer $q$ in Theorem~\ref{thm:fibre} is the total number of rows of $L=[L_0;R]$, so it
 includes the $r_0$ prescribed rows of $L_0$. Only the $r=q-r_0$ rows of $R$ are free. Theorem~\ref{thm:fibre}

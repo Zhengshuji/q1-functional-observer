@@ -3,7 +3,7 @@ import Q1Paper.PaperV.Models.ExpandedAllRowsFree.Fibre.Fibre
 /-!
 Q1Paper/PaperV/Models/PrescribedRows/FixedRowFibre.lean
 
-§V-E, Theorem 28 (**the fixed-row fibre**).
+§VI, Theorem 28 (**the fixed-row fibre**).
 
 Paper statement (verbatim):
 

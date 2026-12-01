@@ -3,7 +3,7 @@ import Q1Paper.PaperV.Models.PrescribedRows.FixedRow
 /-!
 Q1Paper/PaperV/Models/PrescribedRows/FixedRowA0ker.lean
 
-§V-E, Theorem 29, first layer (**`A₀^ker` is the non-injectivity locus of the stacked fixed-row
+§VI, Theorem 29, first layer (**`A₀^ker` is the non-injectivity locus of the stacked fixed-row
 pencil map**).
 
 `A0ker` in `FixedRow.lean` is stated existentially: `α ∈ A₀^ker` iff some `v ≠ 0` is killed by the
