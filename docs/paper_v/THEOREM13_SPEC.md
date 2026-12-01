@@ -1,8 +1,8 @@
-> **关键模型更正（2026-11-30）：** Paper V 的 `q` 是总行数，包含固定 `L_0` 的 `r0` 行；Theorem 2/13 的 `q a` 维纤维是“全部 q 行自由”的扩大模型。固定行修正已写入论文 `paper_V_fibre.tex` 的引言（两模型段落与 `Model caveat`；本文档把修正后的定理记作 Theorem 2′/13′，论文本身按 `thm:*` 标签编号，反例与 $A_0^{\ker}$ 亦在其中），并见 [paper_v/MODEL_CORRECTION.md](paper_v/MODEL_CORRECTION.md)。现有 Theorem 13 Lean 文件只覆盖扩大模型；固定行 Theorem 13′ 目前仅在 `FixedRow.lean` 中 Lean 化了 `A0ker` 退化分支（`uniformBad_of_A0ker_univ`），主定理尚未 Lean 化。
+> **关键模型更正（2026-11-30）：** Paper V 的 `q` 是总行数，包含固定 `L_0` 的 `r0` 行；原 Theorem 2/13 的 `q a` 维纤维是“全部 q 行自由”的扩大模型。固定行修正已写入论文 `paper_V_fibre.tex` 的引言（两模型段落与 `Model caveat`；本文档把修正后的定理记作 Theorem 2′/13′，论文本身按 `thm:*` 标签编号），并见 [paper_v/MODEL_CORRECTION.md](paper_v/MODEL_CORRECTION.md)。**截至 2026-12-01：** 固定行 Theorem 28 的纤维非空、陪集形式与维数已形式化并进入审计；Theorem 29 的 `A0ker` 非平凡核、非单射及线性映射秩亏（`finrank range < d'`）也已形式化并进入审计。仍缺显式堆叠块矩阵 `Matrix.rank` 桥接、`B0/A0ker` 闭性、固定行 incidence 维数界及固定谱因子主结论。详见 [PAPER_V_FIXED_ROW_LEAN_PLAN.md](../development/PAPER_V_FIXED_ROW_LEAN_PLAN.md)。
 # Theorem 13 proof specification (paper-level; Lean bridge status)
 
-> This file records the exact mathematical interfaces needed to finish Theorem 13 in Lean.
-> It is a specification, not a proof and not an audited theorem.  The audited count remains 88.
+> This file records the exact mathematical interfaces needed to finish the **all-rows-free** Theorem 13 in Lean.
+> It is a specification, not a proof and not an audited theorem.  The Paper V audit currently contains 93 declarations; the fixed-row Theorem 28 / Theorem 29 L0-L1 declarations are audited separately, while the all-rows-free incidence-to-fixed-factor chain below remains research-level.
 
 ## Statement
 
@@ -61,6 +61,8 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 | `pivotSolveUnit` | pivot solve over a commutative ring when the pivot is a unit | done (`PivotUnit.lean`) |
 | `fixedP0red`/`A0ker` | fixed-row reduced pencil and degenerate incidence space | done (`FixedRow.lean`) |
 | `uniformBad_of_A0ker_univ` | `A0ker = A^1` degenerate branch | done (`FixedRow.lean`) |
+| fixed-row Theorem 28 fibre | nonemptiness, coset description and dimension `r·a` | done and audited (`FixedRowFibre.lean`, `FixedRowFibreDim.lean`) |
+| fixed-row Theorem 29 L1 | `A0ker` iff nontrivial kernel / non-injective / linear-map rank drop | done and audited (`FixedRowA0ker.lean`; explicit block-matrix `Matrix.rank` bridge still missing) |
 | `chartMap_surjective` | every incidence point with `Mv≠0` is in a chart | done (`ChartPoint.chartMap_surjective`) |
 | `chartCover_incidence` | finitely many charts cover `Mv≠0` | done in existential form (`ChartCover.cover_raw`, `cover_indexed`) |
 | `imageCoordEval_surjective` | `ℂ[Y] ↠ R_im` | done (`ImageCoordRing.lean`) |
@@ -91,7 +93,7 @@ Y_{i,ℓ} = ((αX - B₀)_i v - ∑_{r≠ℓ} Y_{i,r} (Mv)_r) / (Mv)_ℓ .
 
 - *Experimental*: standalone compiled kernel, not imported by `MainTheorems`.
 - *Integrated*: imported and used by the paper theorem entry.
-- *Audited*: in `ClaimsCheck` / `Audit` and in the 88 count.
+- *Audited*: in `ClaimsCheck` / `Audit` and in the 93-declaration count.
 
 All Theorem 13 research files below are **Experimental**:
 `ParamField`, `AlgebraicDependence`, `ChartParam`, `ImageCoordRing`, `Dependence`, `ChartIndex`.
