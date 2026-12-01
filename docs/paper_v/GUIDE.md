@@ -102,14 +102,16 @@ be cited as part of the 93 audited declarations.
 | `AwayEval.lean` | evaluation of `Localization.Away s` when `s ≠ 0` |
 | `AwayChart.lean` | `Away hw` chart parameters, `awayChartY`, and its incidence |
 | `PivotUnit.lean` | pivot solve over a commutative ring with a unit pivot |
-| `FixedRow.lean` | fixed-row `P0^red`, `A0^ker`, and the degenerate uniform-bad branch |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by
-`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All twenty
-files above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
+`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All nineteen
+research files above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
 parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
 chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich
-factor/irreducibility argument.  The detailed interface list is in
+factor/irreducibility argument.  `Models/PrescribedRows/FixedRow.lean` is deliberately not in this
+research-only table: it is imported transitively by the audited `FixedRowA0ker.lean` as the base
+fixed-row model.  Its definitions and degenerate branch do not complete the fixed-row spectral-factor
+theorem; see the fixed-row coverage rows above and the detailed interface list in
 [paper_v/THEOREM13_SPEC.md](paper_v/THEOREM13_SPEC.md).
 
 ## What is certified exactly
