@@ -159,9 +159,10 @@ Theorem 15 (infeasibility, a logical consequence of the closedness statement).
 * **Complete — the `A₀^ker` layer of Theorem 29** (`Models/PrescribedRows/FixedRowA0ker.lean`):
   the stacked fixed-row pencil as a linear map `A0kerLM α : v ↦ (P0 α v, (αX − B0) v, M v)`, with
   `mem_A0ker_iff_ne_bot` (`α ∈ A₀^ker` iff the kernel is nontrivial) and
-  `mem_A0ker_iff_not_injective` (iff the map is not injective).  The paper's rank form
-  `finrank (range) < d'` is the same statement through `finrank_range_add_finrank_ker`; the
-  `A₀^ker = 𝔸¹` / finite dichotomy is not formalised.
+  `mem_A0ker_iff_not_injective` (iff the map is not injective), and
+  `mem_A0ker_iff_finrank_lt` (the linear-map rank form `finrank (range) < d'`, via
+  `finrank_range_add_finrank_ker`).  Still missing are the explicit bridge to the paper's
+  stacked block-matrix `Matrix.rank` notation and the `A₀^ker = 𝔸¹` / finite dichotomy.
 
 *Paper only — the fixed-row spectral factor (Theorem 29).*  `Models/PrescribedRows/FixedRow.lean`
 provides the reduced fixed pencil `fixedP0red`, the incidence set `A0ker`, the predicate
