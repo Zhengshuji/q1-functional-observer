@@ -60,7 +60,7 @@ theorem exists_eval_ne_zero_of_isUnit_gcd {K : Type*} [Field K] [IsAlgClosed K]
     {ι : Type*} (s : Finset ι) (f : ι → Polynomial K) (hne : ∀ i ∈ s, f i ≠ 0)
     (hgcd : IsUnit (s.gcd f)) (x : K) : ∃ i ∈ s, (f i).eval x ≠ 0 := by
   have h := (isUnit_gcd_iff_no_common_root s f hne).mp hgcd x
-  push_neg at h
+  push Not at h
   obtain ⟨i, hi, hne0⟩ := h
   exact ⟨i, hi, by simpa [Polynomial.IsRoot.def] using hne0⟩
 

@@ -27,6 +27,7 @@ theorem mulVecLin_neg (M : Matrix m n K) :
   ext v
   simp [ ]
 
+omit [Fintype m] in
 /-- Negating a matrix does not change its rank. -/
 theorem matrixRank_neg (M : Matrix m n K) : matrixRank (-M) = matrixRank M := by
   unfold matrixRank

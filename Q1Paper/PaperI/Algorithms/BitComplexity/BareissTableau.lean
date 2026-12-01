@@ -75,17 +75,17 @@ lemma prefMap_apply {k : ℕ} (t : Fin k) (h : t.val < n) :
   unfold prefMap
   rw [dite_eq_left h]
 
-omit [NeZero n] in
-omit [NeZero n] in
 /-- `snocIdx f a : Fin (k+1) → Fin n` agrees with `f` on `{0, …, k-1}` and equals `a` at `k`. -/
 def snocIdx {k : ℕ} (f : Fin k → Fin n) (a : Fin n) : Fin (k + 1) → Fin n :=
   fun t => if h : t.val < k then f ⟨t.val, h⟩ else a
 
+omit [NeZero n] in
 lemma snocIdx_lt {k : ℕ} (f : Fin k → Fin n) (a : Fin n) (t : Fin (k + 1))
     (h : t.val < k) : snocIdx f a t = f ⟨t.val, h⟩ := by
   unfold snocIdx
   rw [dite_eq_left h]
 
+omit [NeZero n] in
 lemma snocIdx_ge {k : ℕ} (f : Fin k → Fin n) (a : Fin n) (t : Fin (k + 1))
     (h : ¬ t.val < k) : snocIdx f a t = a := by
   unfold snocIdx
