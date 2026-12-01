@@ -52,7 +52,7 @@ theorem exists_ne_root_of_card (p : Polynomial K) (hp : p ≠ 0) (S : Finset K)
     (hS : p.natDegree < S.card) : ∃ x ∈ S, ¬ p.IsRoot x := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hall : S.filter (fun x => p.IsRoot x) = S := by
     ext x
     simp only [Finset.mem_filter]

@@ -75,11 +75,11 @@ complete, which is a strictly smaller set.
 `Q1Paper/PaperV/MainTheorems.lean` records this split; `Q1Paper/PaperV/Claims.lean` says it
 item by item.  Nothing is silently omitted.
 
-## Theorem 13 research progress (experimental, outside the 88)
+## Theorem 13 research progress (experimental, outside the 93)
 
 The following files are compiled in CI as **standalone research kernels**.  They are *not*
 imported by `MainTheorems.lean`, *not* in `ClaimsCheck.lean`/`Audit.lean`, and therefore must not
-be cited as part of the 88 audited declarations.
+be cited as part of the 93 audited declarations.
 
 | File | Content |
 |---|---|
@@ -102,14 +102,16 @@ be cited as part of the 88 audited declarations.
 | `AwayEval.lean` | evaluation of `Localization.Away s` when `s ≠ 0` |
 | `AwayChart.lean` | `Away hw` chart parameters, `awayChartY`, and its incidence |
 | `PivotUnit.lean` | pivot solve over a commutative ring with a unit pivot |
-| `FixedRow.lean` | fixed-row `P0^red`, `A0^ker`, and the degenerate uniform-bad branch |
 
 Status language: **Experimental** = compiles standalone; **Integrated** = imported by
-`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All twenty
-files above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
+`MainTheorems` with the interface proved; **Audited** = in `ClaimsCheck`/`Audit`.  All nineteen
+research files above are Experimental.  The remaining bridges for Theorem 13 are the two-way chart
 parameterisation (`chartMap_spec`, `chartMap_surjective`, finite chart cover), the product of the
 chart elimination polynomials, the denominator clearing/specialisation, and the finite-monich
-factor/irreducibility argument.  The detailed interface list is in
+factor/irreducibility argument.  `Models/PrescribedRows/FixedRow.lean` is deliberately not in this
+research-only table: it is imported transitively by the audited `FixedRowA0ker.lean` as the base
+fixed-row model.  Its definitions and degenerate branch do not complete the fixed-row spectral-factor
+theorem; see the fixed-row coverage rows above and the detailed interface list in
 [paper_v/THEOREM13_SPEC.md](paper_v/THEOREM13_SPEC.md).
 
 ## What is certified exactly
@@ -140,7 +142,7 @@ CI.
 | Theorem 28 (fixed-row fibre): prescribed block fixed, free block a product of `r` cosets
 | `fixedRowFibre`, `mem_fixedRowFibre`, `fixedRowFibre_nonempty_iff`, `fixedRowFibre_nonempty_iff_sup`, `fixedRowFibre_eq_coset` | `PrescribedRows/FixedRowFibre.lean` |
 | Theorem 28 (dimension `r·a`) | `fixedRowDir`, `mem_fixedRowDir`, `fixedRowDirEquiv`, `finrank_fixedRowDir` | `PrescribedRows/FixedRowFibreDim.lean` |
-| Theorem 29, `A₀^ker` layer: `α ∈ A₀^ker` iff the stacked pencil map has a nontrivial kernel (equivalently, is not injective) | `A0kerLM`, `A0kerLM_apply`, `mem_A0ker_iff_ne_bot`, `mem_A0ker_iff_not_injective` | `PrescribedRows/FixedRowA0ker.lean` |
+| Theorem 29, `A₀^ker` layer: `α ∈ A₀^ker` iff the stacked pencil map has a nontrivial kernel (equivalently, is not injective, or has `finrank range < d'`) | `A0kerLM`, `A0kerLM_apply`, `mem_A0ker_iff_ne_bot`, `mem_A0ker_iff_not_injective`, `mem_A0ker_iff_finrank_lt` | `PrescribedRows/FixedRowA0ker.lean` |
 | Lemma 5 (specialisation), Corollary 10 | `natDegree_map_eval_of_leadingCoeff_const`, `map_dvd_of_dvd`, `specialized_common_factor` | `Specialize.lean` |
 | Thm 4's leading-coefficient step | `coeff_one_C_mul_X_sub_C`, `natDegree_C_mul_X_sub_C_le`, `coeff_det_smul_sub_X`, `coeff_det_smul_sub_X_ne_zero` | `LeadingCoeff.lean` |
 | Thm 4's algebraic core (gcd ↔ no common root) | `gcd_ne_zero`, `exists_root_of_not_isUnit`, `isCoprime_iff_no_common_root`, `gcd_eq_one_iff_no_common_root`, `exists_common_root_of_not_isUnit` | `GcdRoot.lean` |

@@ -3,9 +3,11 @@
 **目标：** 把修正后的 Paper V 固定行模型（论文编号**定理 28 / 定理 29**；本文档沿用旧称 Theorem 2′ / 13′）形式化到可审查的 Lean 内核；
 不把“全自由模型”的旧文件冒充为原问题证明。
 
-**当前基线：** `paper/paper_V_fibre.tex` 引言中的两模型更正（论文编号定理 28/29）已通过 ChatGPT 数学终审；
-`Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean` 已编译，含 `fixedP0red`、`A0ker`、`UniformBad` 与退化分支
-`uniformBad_of_A0ker_univ`。
+**当前基线（2026-12-01）：** 两模型更正（论文编号定理 28/29）已进入英文与中文论文。
+L0（定理 28 固定行纤维及维数）已在 `FixedRowFibre.lean` / `FixedRowFibreDim.lean` 完成；
+L1 的核心（`A0ker` 的核非平凡／映射非单射刻画）已在 `FixedRowA0ker.lean` 完成。
+这三组声明已进入 `MainTheorems`、`ClaimsCheck` 与 `Audit`；Paper V 当前审计为 93 条声明。
+**定理 29 的固定谱因子结论仍未形式化**，不能因 L1 核心完成而标成完整。
 
 ## 1. 现有 Lean 资产与适用范围
 
@@ -23,21 +25,24 @@
 
 ## 2. 缺口分层
 
-### L0：固定行线性代数（先做）
+### L0：固定行线性代数（已完成并进入审计）
 
-- 定义固定块 `H0=L0N`、`HA0=L0AN`、`G0=HA0-H0Z''`；
-- 定义固定行纤维
-  $$\mathcal F_{U,L0}=\{G_0\}\times\prod_{i=r_0+1}^{q}(T\cap(U-H_iZ'')),$$
-  并证明非空条件与自由方向维数 `r a`；
-- 验收：`fixedFibre_mem_iff`、`fixedFibre_dim`（`Module.finrank`/仿射空间维数）、
-  `fixedFibre_empty_iff`。
+- `FixedRowFibre.lean` 定义固定行纤维，证明 `fixedRowFibre_nonempty_iff`、
+  `fixedRowFibre_nonempty_iff_sup` 与 `fixedRowFibre_eq_coset`；
+- `FixedRowFibreDim.lean` 定义方向空间并证明 `finrank_fixedRowDir`，维数为
+  \(r\cdot\dim(T\cap U)\)；
+- 以上声明已进入 Paper V 的 `MainTheorems`、`ClaimsCheck`、`Audit`。
+  不再把 L0 作为待办事项。
 
-### L1：固定行谱集 `B0` 与 `A0ker`
+### L1：固定行谱集 `B0` 与 `A0ker`（核心已完成，仍有缺口）
 
-- `B0={((α,[v])):P0^red(α)v=0}`；
-- 证明 `A0ker = {α : rank[P0^red(α); αX-B0; M] < d'}`（秩–零空间等价）；
-- 证明 `B0`/`A0ker` 是代数闭集（用子式零点描述）；
-- 验收：`A0ker_iff_rank_lt`、`B0_isClosed`、`A0ker_isClosed`。
+- `FixedRow.lean` 定义 `fixedP0red`、`A0ker`、`UniformBad` 与退化分支；
+- `FixedRowA0ker.lean` 定义堆叠线性映射 `A0kerLM`，并证明
+  `mem_A0ker_iff_ne_bot`、`mem_A0ker_iff_not_injective` 与
+  `mem_A0ker_iff_finrank_lt`（线性映射的像维数小于列数）；
+- 仍缺：把该线性映射秩亏显式桥接到论文堆叠块矩阵的 `Matrix.rank` 记号、
+  `B0`/`A0ker` 的代数闭性，以及 `A0ker=\mathbb A^1` 或有限集的二分；
+- 验收：补齐秩形式桥接与闭性声明；二分可作为后续独立目标。
 
 ### L2：固定行 incidence 维数（关键瓶颈）
 
@@ -55,24 +60,25 @@
 - 可复用 `EliminationProduct` 与 all-free 的 `ChartElimination` 结构；
 - 验收：`fixed_factor_of_pointwise_bad`（在 L2 的维数输入下）。
 
-### L4：集成与审计
+### L4：集成与审计（L0/L1 核心已完成）
 
-- 新模块只在 `FixedRow` 命名空间，不导入旧 `MainTheorems`；
-- 待 L1–L3 完成后再决定是否加入 `ClaimsCheck/Audit`；
-- 未完成前保持 Experimental，不增加 88 条审计计数。
+- `FixedRowFibre`、`FixedRowFibreDim`、`FixedRowA0ker` 已导入 Paper V 的
+  `MainTheorems`，并进入 `ClaimsCheck/Audit`；
+- Paper V 的审计数为 93，不再使用旧的 88 条计数；
+- 定理 29 的 incidence 维数与固定谱因子声明仍不得加入 complete 标签，除非相应证明真正进入审计。
 
 ## 3. 顺序与依赖
 
 ```
-L0 固定行纤维
+L0 固定行纤维与维数（已完成）
    ↓
-L1 B0 / A0ker 秩等价与闭性
+L1 A0ker 核／线性映射秩亏刻画（已完成）→ 矩阵秩桥接与闭性（待做）
    ↓
-L2 incidence 维数（或 paper-only 条件）
+L2 incidence 维数（关键瓶颈）
    ↓
 L3 固定谱因子
    ↓
-L4 集成/审计
+L4 集成/审计（L0/L1 核心已完成）
 ```
 
 **不要**先做 L3：它依赖 L2 的维数输入；**不要**把 L0 做成旧 `ChartPoint` 的改名，
@@ -80,19 +86,19 @@ L4 集成/审计
 
 ## 4. 现实边界
 
-- L0/L1 是纯线性代数与多项式零点，Lean 可行；
+- L0 已完成；L1 的核与线性映射秩亏刻画已完成；矩阵秩桥接与闭性仍属可行的线性代数／代数几何前置工作；
 - L2 需要代数几何维数；当前仓库的 all-free 版本也只做到“图表覆盖 + 消去多项式非零”，
   尚未做“在 Z 上消失”；固定行 L2 不会更简单；
 - 因此计划允许两种交付：
   1. **强交付**：L2 用图表/trdeg 完成，L3 完成；
-  2. **条件交付**：L1 完成，L3 以 `dim B0<r` 为显式 Lean 假设，L2 留 paper-only。
+  2. **条件交付**：L1 的核刻画已完成；尚缺的秩形式／闭性须作为显式假设或 paper-only 前置，L3 以 `dim B0<r` 为显式 Lean 假设，L2 留 paper-only。
 - 无论哪种，都不把定理 29（旧称 Theorem 13′）标成已 Lean 化，直到 L3 的声明进入审计。
 
 ## 5. 验收标准
 
 - 每个阶段：`lake env lean` 0 error、axioms 仅 `propext/Classical.choice/Quot.sound`；
-- L0：固定行纤维的 mem/dim 引理；
-- L1：`A0ker_iff_rank_lt` 与闭性；
+- L0：已完成；固定行纤维的 mem/coset/dim 声明已审计；
+- L1：核非平凡／非单射及线性映射秩亏形式已完成；矩阵秩桥接与闭性仍待补；
 - L2：明确的维数定理或明确的 paper-only 标记；
 - L3：固定谱因子声明；
 - 文档：`PAPER_V_GUIDE`/`PAPER_V_THEOREM13_SPEC` 同步状态，不夸大。

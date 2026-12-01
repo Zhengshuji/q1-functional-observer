@@ -44,6 +44,7 @@ def RankIndependentOfScalar (H H_A : Matrix m n K) : Prop :=
 def SpectralCondition (H H_A : Matrix m n K) : Prop :=
   ∀ z : K, matrixRank (z • H - H_A) = matrixRank H
 
+omit [Fintype m] in
 /-- The two forms of constant rank are equivalent. -/
 theorem hasConstantRank_iff_rankIndependent (H H_A : Matrix m n K) :
     HasConstantRank H H_A ↔ RankIndependentOfScalar H H_A := by
@@ -53,11 +54,13 @@ theorem hasConstantRank_iff_rankIndependent (H H_A : Matrix m n K) :
   · intro h
     exact ⟨matrixRank ((0 : K) • H - H_A), fun z => h z 0⟩
 
+omit [Fintype m] in
 /-- The paper's condition is the special case `r = rank H`. -/
 theorem spectralCondition_hasConstantRank (H H_A : Matrix m n K)
     (h : SpectralCondition H H_A) : HasConstantRank H H_A :=
   ⟨matrixRank H, h⟩
 
+omit [Fintype m] in
 /-- At `z = 0` the pencil is `-H_A`, so the spectral condition gives
 `rank H_A = rank H`.  This is the step that turns the algebraic inclusion
 `row H_A ⊆ row H` into the equality `row H_A = row H`. -/
@@ -65,6 +68,7 @@ theorem spectralCondition_zero (H H_A : Matrix m n K)
     (h : SpectralCondition H H_A) : matrixRank ((0 : K) • H - H_A) = matrixRank H :=
   h 0
 
+omit [Fintype m] [Fintype n] in
 /-- Definitional unfolding at `z = 0`. -/
 theorem spectralCondition_zero_eq_zero (H H_A : Matrix m n K) :
     ((0 : K) • H - H_A) = -H_A := by

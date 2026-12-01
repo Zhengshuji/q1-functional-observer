@@ -73,21 +73,23 @@ def prefMap (k : ℕ) : Fin k → Fin n :=
 lemma prefMap_apply {k : ℕ} (t : Fin k) (h : t.val < n) :
     prefMap (n := n) k t = ⟨t.val, h⟩ := by
   unfold prefMap
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 /-- `snocIdx f a : Fin (k+1) → Fin n` agrees with `f` on `{0, …, k-1}` and equals `a` at `k`. -/
 def snocIdx {k : ℕ} (f : Fin k → Fin n) (a : Fin n) : Fin (k + 1) → Fin n :=
   fun t => if h : t.val < k then f ⟨t.val, h⟩ else a
 
+omit [NeZero n] in
 lemma snocIdx_lt {k : ℕ} (f : Fin k → Fin n) (a : Fin n) (t : Fin (k + 1))
     (h : t.val < k) : snocIdx f a t = f ⟨t.val, h⟩ := by
   unfold snocIdx
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
+omit [NeZero n] in
 lemma snocIdx_ge {k : ℕ} (f : Fin k → Fin n) (a : Fin n) (t : Fin (k + 1))
     (h : ¬ t.val < k) : snocIdx f a t = a := by
   unfold snocIdx
-  rw [dif_neg h]
+  rw [dite_eq_right h]
 
 /-- Appending the index `k` to the prefix embedding of length `k` gives the prefix
 embedding of length `k+1`. -/
@@ -98,7 +100,7 @@ lemma snocIdx_prefMap (k : ℕ) (hk : k < n) :
   · rw [snocIdx_lt _ _ _ h, prefMap_apply _ (by omega), prefMap_apply _ (by omega)]
   · rw [snocIdx_ge _ _ _ h, prefMap_apply _ (by omega)]
     apply Fin.ext
-    simp only [Fin.val_mk]
+    simp only []
     omega
 
 /-! ## 2.  The leading principal minor `Δ k` and the bordered minor -/
@@ -146,6 +148,7 @@ lemma bord_self (A : Matrix (Fin n) (Fin n) K) (k : ℕ) (hk : k < n) :
 
 /-! ## 3.  Transport of `Fin k ⊕ Fin m` determinants to the `Fin (k+m)` shape -/
 
+omit [NeZero n] in
 /-- `Sum.elim f (fun _ => a)` composed with `finSumFinEquiv.symm` is `snocIdx f a`. -/
 lemma elim_comp_symm_one {k : ℕ} (f : Fin k → Fin n) (a : Fin n) (t : Fin (k + 1)) :
     Sum.elim f (fun _ : Fin 1 => a) (finSumFinEquiv.symm t) = snocIdx f a t := by
@@ -162,6 +165,7 @@ lemma elim_comp_symm_one {k : ℕ} (f : Fin k → Fin n) (a : Fin n) (t : Fin (k
     rw [hc, snocIdx_ge _ _ _ h]
     rfl
 
+omit [NeZero n] in
 /-- The two-extra-indices version: `Sum.elim f (Fin.cases p q)` composed with
 `finSumFinEquiv.symm` is `snocIdx (snocIdx f p) q`. -/
 lemma elim_comp_symm_two {k : ℕ} (f : Fin k → Fin n) (p q : Fin n) (t : Fin (k + 2)) :

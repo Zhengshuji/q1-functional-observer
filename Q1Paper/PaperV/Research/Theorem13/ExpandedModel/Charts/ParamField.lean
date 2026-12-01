@@ -30,7 +30,7 @@ theorem paramFrac_trdeg (N : ℕ) :
     Algebra.trdeg ℂ (ParamFrac ℂ N) = N := by
   have hx : IsTranscendenceBasis ℂ (fun i : Fin N => (MvPolynomial.X i : Param ℂ N)) :=
     IsTranscendenceBasis.mvPolynomial (Fin N) ℂ
-  haveI : Algebra.IsAlgebraic (Param ℂ N) (ParamFrac ℂ N) := by
+  have : Algebra.IsAlgebraic (Param ℂ N) (ParamFrac ℂ N) := by
     have hself : Algebra.IsAlgebraic (Param ℂ N) (Param ℂ N) :=
       ⟨fun x => isAlgebraic_algebraMap (R := Param ℂ N) (A := Param ℂ N) x⟩
     exact (IsFractionRing.isAlgebraic_iff' (Param ℂ N) (Param ℂ N) (ParamFrac ℂ N)).mp hself

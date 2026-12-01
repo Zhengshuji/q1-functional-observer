@@ -595,12 +595,12 @@ theorem claim7_DEC_succ {p r0 n : ℕ} (C : Matrix (Fin p) (Fin n) K)
     intro i h
     ext k
     simp only [R', Matrix.of_apply]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
   have hgen0 : ∀ (i : Fin (r + 1)), ¬ ((i : ℕ) < r) → R' i = 0 := by
     intro i h
     ext k
     simp only [R', Matrix.of_apply]
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     simp
   have hR' : Q1Subspace.rowSpace R' = Q1Subspace.rowSpace R := by
     apply le_antisymm

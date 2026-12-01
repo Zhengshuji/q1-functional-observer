@@ -88,7 +88,7 @@ theorem exists_det_submatrix_ne_zero_of_rank_pos {m n : Type*} [Fintype m] [Fint
     omega
   have hex : ∃ i j, M i j ≠ 0 := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     exact hne (by ext i j; exact hall i j)
   obtain ⟨i, j, hij⟩ := hex
   refine ⟨fun _ => i, fun _ => j, ?_⟩

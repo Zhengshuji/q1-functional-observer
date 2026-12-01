@@ -263,7 +263,7 @@ theorem tab_one_den_eq_one {n : ℕ} [NeZero n] (A : Matrix (Fin n) (Fin n) ℤ)
     rw [hval, Rat.den_intCast]
   · have hcopy : stepMat (intToRat A) (intToRat A) 0 i j = (intToRat A) i j := by
       unfold stepMat
-      rw [dif_pos hn, dif_neg h]
+      rw [dite_eq_left hn, dite_eq_right h]
     rw [hcopy]
     simp only [intToRat, Matrix.map_apply]
     exact Rat.den_intCast (A i j)

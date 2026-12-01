@@ -36,13 +36,14 @@ theorem rowSpan_le_range (M : Matrix n m K) :
   funext j
   simp [Matrix.vecMulLinear, Matrix.vecMul]
 
+omit [DecidableEq n] in
 /-- 行映射的像在行空间里。 -/
 theorem range_le_rowSpan (M : Matrix n m K) :
     LinearMap.range (Matrix.vecMulLinear M) ≤ rowSpan M := by
   rintro _ ⟨u, rfl⟩
   have h : Matrix.vecMulLinear M u = ∑ i, u i • M i := by
     ext j
-    simp only [Matrix.vecMulLinear, Matrix.vecMul, Finset.sum_apply]
+    simp only [Matrix.vecMulLinear, Finset.sum_apply]
     exact Finset.sum_congr rfl fun x _ => by simp [Pi.smul_apply, smul_eq_mul]
   rw [h]
   exact Submodule.sum_mem _ fun i _ =>

@@ -51,7 +51,7 @@
 | Proposition 2 谱下界 $a+1\le s_0+t$ | Formal | `CLAIMS.md` literal |
 | Proposition 3 紧性（含实设计的图与桥） | Formal | `CLAIMS.md` literal |
 | Theorem 4 的序半与调用次数算术 | Formal | `CLAIMS.md` literal |
-| Corollary 5（`OPT` 的二分） | Partial | `CLAIMS.md` 标 `partial`：只证可行分支，无 $+\infty$ 分支，无可执行判定过程 |
+| Corollary 5（`OPT(Q)`） | Partial | `BinarySearch.lean` 形式化二分及 $\log_2 N+1$ 次折半界；`Oracle.lean` 对给定 `DecisionOracle` 形式化通用阈值与 $+\infty$ 分支。仍缺该通用契约到论文 `tMin/tMinC` 规格的完整桥接、可执行 DEC oracle（`decOrderPred` 为 `noncomputable`）及端到端位成本 |
 | `FIND` 的提升引理（广义逆、chart 行提升、公共分母） | Partial | `CLAIMS.md` grade=ingredient |
 | 精确采样及其位复杂度分析 | Paper-only | `CLAIMS.md` "Not formalised"：引用文献，未形式化 |
 | 搜索算法本身（`thm:interface` 的构造部分） | Paper-only | 同上 |
@@ -75,7 +75,8 @@
 | Theorem 8／19 的计数核与 resultant 核 | Partial | `Claims.lean` §V：核是 Lean，$D_c$ 的实例化、$c$-次数界、高度与单边性在论文 |
 | Theorem 22 的逻辑骨架 | Partial | `Claims.lean` §V：有限列表的构造在论文 |
 | §V 的三个例子 | Computational | `verification/tests/paper_v/fibre_examples.py`、`verification/checkers/paper_v/fibre.py` |
-| 固定行模型（`Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean`） | Partial | `docs/START_HERE.md`：只有定义与一个退化分支；论文的定理 28（固定行纤维）与定理 29（固定行谱因子，需 $\dim\mathcal B_0<r$）仍是论文级，**不得**因定理 13 的部分形式化而算作已形式化 |
+| 固定行模型（`FixedRow.lean`、`FixedRowFibre.lean`、`FixedRowFibreDim.lean`、`FixedRowA0ker.lean`） | Partial | 定理 28 的固定行纤维、陪集与维数已形式化；定理 29 的 $A_0^{\ker}$ 非平凡核、映射非单射及线性映射秩亏（$\operatorname{finrank}(\operatorname{range})<d'$）形式已完成。仍缺到论文堆叠块矩阵的显式 $\operatorname{rank}$ 桥接、$\mathcal B_0/A_0^{\ker}$ 闭性、incidence 维数界与固定谱因子结论。 |
+
 | `Q1Paper/PaperV/Research/` 的 26 个模块（含 Theorem 13 的 chart/消元/incidence 研究） | Research | `Q1Paper/PaperV/Claims.lean`、`docs/paper_v/GUIDE.md`：不在正式链、不在审计 |
 | Theorem 8／19 的概率与 resultant 细节（各项常数与界） | 见 Claims 表 | `Claims.lean` §V 的分项说明；不在此处复述 |
 

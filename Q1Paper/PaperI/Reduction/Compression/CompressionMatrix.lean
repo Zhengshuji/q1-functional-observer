@@ -55,7 +55,7 @@ theorem rank_fromRows_add_map {m n p : Type*} [Fintype m] [Fintype n] [Fintype p
     refine LinearMap.ext ?_
     intro v
     apply Prod.ext <;> funext i <;>
-      simp [e, Q1Paper.sumArrowEquivProd, Matrix.mulVecLin_apply, Matrix.fromRows_apply_inl,
+      simp [e, Q1Paper.sumArrowEquivProd, Matrix.fromRows_apply_inl,
         Matrix.fromRows_apply_inr, Matrix.mulVec]
   have hrange :
       (P.mulVecLin.prod M.mulVecLin).range =
@@ -125,19 +125,19 @@ theorem ker_fromRows_eq_map {m p n k : Type*}
       have hmul : (L * N).mulVec w = L.mulVec (N.mulVec w) := by
         have h := congrArg (fun g : (k → K) →ₗ[K] (m → K) => g w)
           (Matrix.mulVecLin_mul (M := L) (N := N))
-        simpa [Matrix.mulVecLin_apply] using h
+        simp
       rw [hmul, hw', hL]
     · show N.mulVecLin w = v
-      simpa [Matrix.mulVecLin_apply] using hw'
+      exact hw'
   · intro hv
     obtain ⟨w, hwker, hwv⟩ := Submodule.mem_map.mp hv
     have hwv' : N.mulVec w = v := by
-      simpa [Matrix.mulVecLin_apply] using hwv
+      simpa using hwv
     have hLN : (L * N).mulVec w = 0 := hwker
     have hmul : (L * N).mulVec w = L.mulVec (N.mulVec w) := by
       have h := congrArg (fun g : (k → K) →ₗ[K] (m → K) => g w)
         (Matrix.mulVecLin_mul (M := L) (N := N))
-      simpa [Matrix.mulVecLin_apply] using h
+      simp
     have hL : L.mulVec v = 0 := by
       rw [← hwv', ← hmul]
       exact hLN
@@ -340,7 +340,7 @@ theorem DEC_complex_iff_compressed {p r0 n k : ℕ}
       (Matrix.fromRows ((C.map (algebraMap ℝ ℂ)) * (A.map (algebraMap ℝ ℂ)))
         (C.map (algebraMap ℝ ℂ))).mulVecLin.ker) :
     DECℂ C A L0 r ↔ ∃ R : Matrix (Fin r) (Fin n) ℝ,
-      let Cc : Matrix (Fin p) (Fin n) ℂ := C.map (algebraMap ℝ ℂ)
+      let _Cc : Matrix (Fin p) (Fin n) ℂ := C.map (algebraMap ℝ ℂ)
       let Ac : Matrix (Fin n) (Fin n) ℂ := A.map (algebraMap ℝ ℂ)
       let L : Matrix (Fin r0 ⊕ Fin r) (Fin n) ℂ :=
         (Matrix.fromRows L0 R).map (algebraMap ℝ ℂ)

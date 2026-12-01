@@ -69,14 +69,14 @@ noncomputable def divAt (M : Matrix (Fin n) (Fin n) K) (l : ℕ) : K :=
 
 /-- The first step divides by `1`. -/
 lemma divAt_zero (M : Matrix (Fin n) (Fin n) K) : divAt M 0 = 1 := by
-  rw [divAt, dif_pos rfl]
+  rw [divAt, dite_eq_left rfl]
 
 /-- The step with new pivot index `l+1` divides by the diagonal entry `M l l`. -/
 lemma divAt_succ (M : Matrix (Fin n) (Fin n) K) {l : ℕ} (hl : l < n) :
     divAt M (l + 1) = M ⟨l, hl⟩ ⟨l, hl⟩ := by
   have h : ¬ (l + 1 = 0) := by omega
   have h2 : (l + 1) - 1 < n := by omega
-  rw [divAt, dif_neg h, dif_pos h2]
+  rw [divAt, dite_eq_right h, dite_eq_left h2]
   have harg : (⟨(l + 1) - 1, h2⟩ : Fin n) = ⟨l, hl⟩ := by
     apply Fin.ext
     show (l + 1) - 1 = l
@@ -102,15 +102,15 @@ lemma stepMat_apply_of (M P : Matrix (Fin n) (Fin n) K) {l : ℕ} (hn : l < n)
     stepMat M P l i j
       = (M ⟨l, hn⟩ ⟨l, hn⟩ * M i j - M i ⟨l, hn⟩ * M ⟨l, hn⟩ j) / divAt P l := by
   unfold stepMat
-  rw [dif_pos hn, dif_pos (show l < i.val ∧ l < j.val from ⟨hi, hj⟩)]
+  rw [dite_eq_left hn, dite_eq_left (show l < i.val ∧ l < j.val from ⟨hi, hj⟩)]
 
 /-- The value of `stepMat` on an entry it leaves alone. -/
 lemma stepMat_apply_of_not (M P : Matrix (Fin n) (Fin n) K) {l : ℕ} {i j : Fin n}
     (hi : ¬ l < i.val) : stepMat M P l i j = M i j := by
   unfold stepMat
   by_cases hn : l < n
-  · rw [dif_pos hn, dif_neg (show ¬ (l < i.val ∧ l < j.val) from fun h => hi h.1)]
-  · rw [dif_neg hn]
+  · rw [dite_eq_left hn, dite_eq_right (show ¬ (l < i.val ∧ l < j.val) from fun h => hi h.1)]
+  · rw [dite_eq_right hn]
 
 /-- The state of the recursion at stage `k`: the tableau `T k` paired with `T (k-1)`,
 where `T (-1) := A` (its diagonal entry is consulted only conceptually at `k = 0`, where

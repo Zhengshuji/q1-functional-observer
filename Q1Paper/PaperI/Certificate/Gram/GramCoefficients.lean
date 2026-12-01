@@ -27,7 +27,7 @@ theorem eval_eq_sum_fin_coeff {p : K[X]} {ω : ℕ} (h : p.natDegree ≤ ω) (x 
   rw [Polynomial.eval_eq_sum_range' (by omega : p.natDegree < ω + 1)]
   rw [Finset.sum_fin_eq_sum_range]
   refine Finset.sum_congr rfl fun i hi => ?_
-  rw [dif_pos (Finset.mem_range.mp hi)]
+  rw [dite_eq_left (Finset.mem_range.mp hi)]
 
 /-- The coefficient of `X^a` in the minor indexed by `(I, J)`. -/
 noncomputable def minorCoeff {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X]) (ω : ℕ)
@@ -98,7 +98,7 @@ theorem gramKernelEval_eq_coeff_sum {q ℓ : ℕ} (ω : ℕ) (P : Matrix (Fin q)
 supplied by 
 atDegree_maximalMinor_le). -/
 theorem gramKernelEval_pencil_eq_coeff_sum {K : Type*} [Field K] {q k : ℕ}
-    (H HA : Matrix (Fin q) (Fin k) K) {ω : ℕ} (hω : 1 ≤ ω) (lam mu : K) :
+    (H HA : Matrix (Fin q) (Fin k) K) {ω : ℕ} (_hω : 1 ≤ ω) (lam mu : K) :
     gramKernelEval ω (pencil H HA) lam mu =
       ∑ a : Fin (ω + 1), ∑ b : Fin (ω + 1),
         coeffGram (pencil H HA) ω (a : ℕ) (b : ℕ) * lam ^ (a : ℕ) * mu ^ (b : ℕ) :=

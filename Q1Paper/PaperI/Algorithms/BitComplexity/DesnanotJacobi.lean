@@ -158,7 +158,7 @@ theorem dj_block_of_det_ne_zero (k : ℕ) {K : Type*} [Field K]
     (fromBlocks A₁₁ B C D).det * A₁₁.det
       = bBorder k A₁₁ B C D 0 0 * bBorder k A₁₁ B C D 1 1
         - bBorder k A₁₁ B C D 0 1 * bBorder k A₁₁ B C D 1 0 := by
-  letI : Invertible A₁₁ := Matrix.invertibleOfIsUnitDet A₁₁ (isUnit_iff_ne_zero.mpr h)
+  let : Invertible A₁₁ := Matrix.invertibleOfIsUnitDet A₁₁ (isUnit_iff_ne_zero.mpr h)
   exact dj_block_of_invertible k A₁₁ B C D
 
 /-! ## 4.  The identity in general (no hypothesis on `A₁₁`) -/

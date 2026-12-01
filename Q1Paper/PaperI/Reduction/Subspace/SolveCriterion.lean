@@ -68,6 +68,7 @@ section Single
 
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
 
+omit [Fintype m] in
 /-- **Solvability is membership in the column space**: `A x = b` is solvable exactly when `b`
 lies in the row space of `Aᵀ`, i.e. in the span of the columns of `A`. -/
 theorem exists_mulVec_eq_iff_mem_rowSpace (A : Matrix m n K) (b : m → K) :

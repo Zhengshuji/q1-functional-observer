@@ -16,9 +16,9 @@ that common kernel, which is the object both forms talk about:
 * `mem_A0ker_iff_ne_bot` — `α ∈ A₀^ker` iff the kernel is nontrivial;
 * `mem_A0ker_iff_not_injective` — iff the map is not injective.
 
-The rank inequality `finrank (range) < d'` is the same statement through
-`LinearMap.finrank_range_add_finrank_ker`; it is recorded in the next layer together with the
-`A₀^ker = 𝔸¹` / finite dichotomy, since that is where the dimension bookkeeping is used.
+The linear-map rank form `finrank (range) < d'` is also proved below via
+`LinearMap.finrank_range_add_finrank_ker`.  Still separate are the explicit identification with
+the paper's stacked block-matrix rank and the `A₀^ker = 𝔸¹` / finite dichotomy.
 
 No `sorry`, no custom axiom.
 -/

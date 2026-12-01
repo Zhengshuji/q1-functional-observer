@@ -110,7 +110,7 @@ theorem claim4_converse {r0 r n m : ℕ} (L0 : Matrix (Fin r0) (Fin n) K)
       change (R * M) i ∈ (W ⊓ V)
       rw [hR i]
       by_cases h : (i : ℕ) < d
-      · simpa [w, h] using (b ⟨i, h⟩).2
+      · simp [w, h]
       · simp [w, h]
     · -- every basis vector of `U` is a row of `R * M`
       have himg : ⇑(W ⊓ V).subtype '' (Set.range ⇑b)

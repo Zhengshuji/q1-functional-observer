@@ -62,7 +62,7 @@ Route: `k^q ≤ L^q ≤ (L+1)^q ≤ (L+1)^(q+1)` and `q+1 ≤ 2^(q+1) ≤ (L+1)^
 multiply the two `(L+1)^(q+1)` bounds and use `(q+1)+(q+1) = 2*(q+1)`.
 
 The hypothesis `1 ≤ q` is not used (see the file header). -/
-theorem chart_count_le {q k L : ℕ} (hq : 1 ≤ q) (hk : k ≤ L) (hL : 2 ≤ L) :
+theorem chart_count_le {q k L : ℕ} (_hq : 1 ≤ q) (hk : k ≤ L) (hL : 2 ≤ L) :
     (q + 1) * k ^ q ≤ (L + 1) ^ (2 * (q + 1)) := by
   have hkq : k ^ q ≤ (L + 1) ^ (q + 1) := by
     calc k ^ q ≤ L ^ q := Nat.pow_le_pow_left hk q
@@ -85,7 +85,7 @@ Route: `k^q ≤ L^q` and `q+1 ≤ 2^(q+1) ≤ 2^(q+2) ≤ L^(q+2)`; multiply,
 then `(q+2) + q = 2*q + 2`.
 
 The hypothesis `1 ≤ q` is not used (see the file header). -/
-theorem chart_count_le_pow {q k L : ℕ} (hq : 1 ≤ q) (hk : k ≤ L) (hL : 2 ≤ L) :
+theorem chart_count_le_pow {q k L : ℕ} (_hq : 1 ≤ q) (hk : k ≤ L) (hL : 2 ≤ L) :
     (q + 1) * k ^ q ≤ L ^ (2 * q + 2) := by
   have hkq : k ^ q ≤ L ^ q := Nat.pow_le_pow_left hk q
   have hq1 : q + 1 ≤ L ^ (q + 2) := by
@@ -122,7 +122,7 @@ theorem exp_compose {c2 q : ℕ} :
 
 The hypothesis `hL : 2 ≤ L` is not needed by the proof (see the file header). -/
 theorem beta_le_L_pow (β n q L : ℕ) (hβ : β ≤ 240 * q * n ^ 5 * L) (hn : n ≤ L) (hq : q ≤ L)
-    (hL : 2 ≤ L) : β ≤ 240 * L ^ 7 := by
+    (_hL : 2 ≤ L) : β ≤ 240 * L ^ 7 := by
   have hn5 : n ^ 5 ≤ L ^ 5 := Nat.pow_le_pow_left hn 5
   have h : q * n ^ 5 * L ≤ L ^ 7 := by
     have hq5 : q * n ^ 5 ≤ L * L ^ 5 := Nat.mul_le_mul hq hn5

@@ -14,6 +14,7 @@ open Q1Paper Q1Subspace
 variable {R S : Type*} [Semiring R] [Semiring S]
 variable {m₁ m₂ : Type*} [Fintype m₁] [Fintype m₂] {n : Type*} [Fintype n]
 
+omit [Semiring R] [Semiring S] [Fintype m₁] [Fintype m₂] [Fintype n] in
 /-- **`fromRows` commutes with `map`.** -/
 theorem fromRows_map (f : R → S) (A : Matrix m₁ n R) (B : Matrix m₂ n R) :
     (Matrix.fromRows A B).map f = Matrix.fromRows (A.map f) (B.map f) := by

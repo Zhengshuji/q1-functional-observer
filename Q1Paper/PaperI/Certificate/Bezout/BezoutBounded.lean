@@ -70,8 +70,8 @@ theorem coeff_sum_C_mul_X_pow_mul {R : Type*} [CommRing R] {ι : Type*} [Fintype
     rw [mul_comm (Polynomial.C (c i k)) (Polynomial.X ^ (k : ℕ)), mul_assoc]
   rw [h, Polynomial.coeff_X_pow_mul']
   by_cases hk : (k : ℕ) ≤ d
-  · rw [if_pos hk, if_pos hk, Polynomial.coeff_C_mul]
-  · rw [if_neg hk, if_neg hk, mul_zero]
+  · rw [ite_eq_left hk, ite_eq_left hk, Polynomial.coeff_C_mul]
+  · rw [ite_eq_right hk, ite_eq_right hk, mul_zero]
 
 /-! ## The truncated linear system -/
 
@@ -191,19 +191,19 @@ theorem exists_rat_bounded_bezout_of_real_bounded_bezout_arb
       intro i k
       by_cases hk : (k : ℕ) ≤ (d : ℕ)
       · rw [truncSysMatrix]
-        rw [if_pos hk, if_pos hk]
+        rw [ite_eq_left hk, ite_eq_left hk]
         exact (Polynomial.coeff_map (p := f i) (algebraMap ℚ ℝ) ((d : ℕ) - (k : ℕ))).symm
       · rw [truncSysMatrix]
-        rw [if_neg hk, if_neg hk]
+        rw [ite_eq_right hk, ite_eq_right hk]
         simp
     simp only [hA']
     have hb' : ((truncSysRhs (∑ j : ι, (f j).natDegree + ω + 1)) d : ℝ)
         = (if (d : ℕ) = 0 then (1 : ℝ) else 0) := by
       rw [truncSysRhs]
       by_cases hd0 : (d : ℕ) = 0
-      · rw [if_pos hd0, if_pos hd0]
+      · rw [ite_eq_left hd0, ite_eq_left hd0]
         norm_num
-      · rw [if_neg hd0, if_neg hd0]
+      · rw [ite_eq_right hd0, ite_eq_right hd0]
         norm_num
     rw [hb', ← hcoeff]
     exact Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun k _ => mul_comm _ _))
@@ -247,7 +247,7 @@ theorem exists_rat_bounded_bezout_of_real_bounded_bezout_arb
     have hge : ∑ j : ι, (f j).natDegree + ω + 1 ≤ d := by omega
     rw [Polynomial.coeff_one]
     have hd0 : ¬ d = 0 := by omega
-    rw [if_neg hd0]
+    rw [ite_eq_right hd0]
     apply Polynomial.coeff_eq_zero_of_natDegree_lt
     have hbound : (∑ i : ι, coeffFamily ω y i * f i).natDegree
         ≤ (ω - 1) + ∑ j : ι, (f j).natDegree := by

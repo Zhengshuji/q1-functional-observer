@@ -131,18 +131,18 @@ theorem exists_sigma_of_linearMap {ι : Type*} [Fintype ι] [DecidableEq ι]
   | n + 1, K, hK, g => by
     by_cases hsmall : Module.finrank ℂ ↥K ≤ n
     · exact exists_sigma_of_linearMap n K hsmall g
-    · push_neg at hsmall
+    · push Not at hsmall
       have hKne : K ≠ ⊥ := by
         intro h
         rw [h] at hsmall
         simp at hsmall
       obtain ⟨c₀, hc₀K, hc₀ne⟩ : ∃ c₀ ∈ K, c₀ ≠ 0 := by
         by_contra h
-        push_neg at h
+        push Not at h
         exact hKne ((Submodule.eq_bot_iff K).mpr h)
       have hex : ∃ i, c₀ i ≠ 0 := by
         by_contra h
-        push_neg at h
+        push Not at h
         exact hc₀ne (funext h)
       obtain ⟨i₀, hi₀⟩ := hex
       let proj₀ : (ι → ℂ) →ₗ[ℂ] ℂ := LinearMap.proj (φ := fun _ : ι => ℂ) i₀
@@ -253,6 +253,7 @@ theorem range_coeffMap :
     rw [Finset.sum_eq_single i (fun b _ hb => by simp [Pi.single_eq_of_ne hb]) (by simp)]
     simp
 
+omit [FiniteDimensional ℂ V] in
 /-- **Dimension of the kernel of `M`**: `finrank (ker M) = q - r`. -/
 theorem finrank_ker_coeffMap :
     Module.finrank ℂ ↥(LinearMap.ker (coeffMap S q p)) =
@@ -260,7 +261,7 @@ theorem finrank_ker_coeffMap :
   have h := LinearMap.finrank_range_add_finrank_ker (coeffMap S q p)
   rw [range_coeffMap] at h
   have hq : Module.finrank ℂ (Fin q → ℂ) = q := by
-    simpa using finrank_fintype_fun_eq_card ℂ (η := Fin q)
+    simp
   rw [hq] at h
   omega
 

@@ -20,17 +20,20 @@ open Module
 variable {K : Type*} [Field K]
   {m n : Type*} [Fintype m] [Fintype n]
 
+omit [Fintype m] in
 /-- Negating a matrix does not change the range of its column map. -/
 theorem mulVecLin_neg (M : Matrix m n K) :
     Matrix.mulVecLin (-M) = -Matrix.mulVecLin M := by
   ext v
-  simp [Matrix.mulVecLin_apply, Matrix.neg_mulVec]
+  simp
 
+omit [Fintype m] in
 /-- Negating a matrix does not change its rank. -/
 theorem matrixRank_neg (M : Matrix m n K) : matrixRank (-M) = matrixRank M := by
   unfold matrixRank
   rw [mulVecLin_neg, LinearMap.range_neg]
 
+omit [Fintype m] in
 /-- At `z = 0` the spectral condition reads `rank H_A = rank H`. -/
 theorem rank_of_spectralCondition (H H_A : Matrix m n K)
     (h : SpectralCondition H H_A) : Matrix.rank H_A = Matrix.rank H := by

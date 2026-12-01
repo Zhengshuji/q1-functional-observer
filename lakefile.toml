@@ -4,6 +4,9 @@ defaultTargets = ["Q1Paper"]
 
 [[lean_lib]]
 name = "Q1Paper"
+# Mathlib v4.35 uses the module system. This project intentionally remains on
+# classic Lean modules until a coordinated migration updates imports and visibility.
+allowNonModules = true
 
 # Mathlib pinned to the release matching lean-toolchain (leanprover/lean4:v4.35.0).
 # The first `lake build` fetches it; run `lake exe cache get` once for a fast start.

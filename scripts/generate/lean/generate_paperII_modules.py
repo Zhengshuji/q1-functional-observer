@@ -100,6 +100,7 @@ def render() -> str:
         "| `S04_LowerBound.lean` | the spectral lower bound |",
         "| `S05_Tightness.lean` | tightness (Proposition 3) |",
         "| `S06_RealDesigns.lean` | the real-design specification `DECℂ` |",
+        "| `S07_Algorithms.lean` | the algorithmic interface theorem: bisection, OPT, and FIND lifting |",
         "| `All.lean` | all of the above |",
         "",
     ]

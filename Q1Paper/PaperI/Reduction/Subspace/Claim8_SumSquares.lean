@@ -120,7 +120,7 @@ theorem exists_det_ne_zero_of_gramBlock_ne_zero {j : ℕ} (M : Matrix (Fin m) (F
     (S : Set.powersetCard (Fin m) j) (h : gramBlock M S ≠ 0) :
     ∃ T : Set.powersetCard (Fin n) j, (M.submatrix (rowEmb S) (colEmb T)).det ≠ 0 := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact h (by
     rw [gramBlock_eq_sum_sq]
     exact Finset.sum_eq_zero (fun T _ => by rw [hc T]; simp))
@@ -148,7 +148,7 @@ theorem sum_pos_iff_exists_pos {ι : Type*} [Fintype ι] (f : ι → ℝ) (hf : 
   constructor
   · intro h
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hzero : ∑ i, f i = 0 := Finset.sum_eq_zero (fun i _ => le_antisymm (hc i) (hf i))
     rw [hzero] at h
     exact lt_irrefl 0 h
@@ -265,14 +265,14 @@ theorem elemSymm_eq_zero_iff_rank_lt (M : Matrix (Fin m) (Fin n) ℝ) (j : ℕ) 
   constructor
   · intro h0
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hpos : 0 < elemSymm M j := (elemSymm_pos_iff_rank_ge M j).mpr hlt
     rw [h0] at hpos
     exact lt_irrefl 0 hpos
   · intro hlt
     have hle : elemSymm M j ≤ 0 := by
       by_contra hc
-      push_neg at hc
+      push Not at hc
       exact absurd ((elemSymm_pos_iff_rank_ge M j).mp hc) (by omega)
     exact le_antisymm hle (elemSymm_nonneg M j)
 

@@ -271,7 +271,7 @@ The four entry points and their separate jobs:
 
 | file | thm | def | first declarations | header summary |
 |---|---:|---:|---|---|
-| `RowSpaceAlgebraic.lean` | 4 | 1 | `rowSpace`, `rowSpace_eq_span_col_transpose`, `rank_eq_finrank_rowSpace`, `rowSpace_fromRows`, … |  |
+| `RowSpaceAlgebraic.lean` | 4 | 1 | `rowSpace`, `rowSpace_eq_span_col_transpose`, `rowSpace_fromRows`, `rank_eq_finrank_rowSpace`, … |  |
 
 ## `Q1Paper/Core/Subspaces/` — Core — subspaces and projections
 

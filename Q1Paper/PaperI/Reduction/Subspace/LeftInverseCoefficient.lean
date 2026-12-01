@@ -44,7 +44,7 @@ theorem spoly_mul_pencil {d : ℕ} (S : Fin (d + 1) → Matrix (Fin ω) (Fin q) 
             (Polynomial.X ^ ((j : ℕ) + 1) : K[X]) • ((S j * Xm).map (C : K →+* K[X])))
         - (∑ j : Fin (d + 1),
             (Polynomial.X ^ (j : ℕ) : K[X]) • ((S j * Gm).map (C : K →+* K[X]))) := by
-  simp only [spoly, pencil, Matrix.sum_mul, Matrix.mul_sub, Finset.sum_sub_distrib]
+  simp only [spoly, pencil, Matrix.sum_mul, Matrix.mul_sub]
   congr 1
   · refine Finset.sum_congr rfl ?_
     intro j _
@@ -60,7 +60,7 @@ theorem spoly_mul_pencil_zero {S : Fin 1 → Matrix (Fin ω) (Fin q) K}
     (hX : S 0 * Xm = 0) (hG : S 0 * Gm = -1) :
     spoly (d := 0) S * pencil Xm Gm = 1 := by
   have hsp : spoly (d := 0) S = (S 0).map (C : K →+* K[X]) := by
-    simp [spoly, Fin.sum_univ_one]
+    simp [spoly]
   rw [hsp, pencil, Matrix.mul_sub, Matrix.mul_smul]
   rw [← Matrix.map_mul, ← Matrix.map_mul, hX, hG]
   simp [Matrix.map_neg, Matrix.map_one, Matrix.map_zero]

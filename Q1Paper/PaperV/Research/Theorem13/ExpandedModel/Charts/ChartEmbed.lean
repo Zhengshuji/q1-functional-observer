@@ -34,7 +34,7 @@ theorem embedYFree_extract {K : Type*} [Zero K] {q a : ℕ} (ha1 : 1 ≤ a) (l :
   funext i r
   by_cases hr : r = l
   · simp [embedYFree, hr]
-  · simp only [embedYFree, extractYFree, dif_neg hr]
+  · simp only [embedYFree, extractYFree, dite_eq_right hr]
     have hn : (a - 1) + 1 = a := Nat.sub_add_cancel ha1
     have hspec := vIndexOf_spec l ha1 r hr
     have hcast : Fin.cast hn ((l.cast hn.symm).succAbove (vIndexOf l ha1 r hr)) = r := by

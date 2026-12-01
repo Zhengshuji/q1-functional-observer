@@ -7,6 +7,8 @@
 **状态：** 数学更正；已写入论文正文（`paper/paper_V_fibre.tex` 引言的两模型段落与 "Model caveat" 段）。
 论文按 `thm:*` 标签编号，**不存在** "Theorem 2′/13′" 或 "§ Model correction" 这两处名字——那是本文档
 自己的称呼。本文档不是 Lean 结论。
+
+**Lean 状态（2026-12-01）：** 固定行 Theorem 28 的纤维非空、陪集与维数已形式化并进入 Paper V 审计；Theorem 29 的 `A0ker` 非平凡核、非单射及线性映射秩亏形式也已形式化并进入审计。仍缺显式堆叠矩阵秩桥接、`B0/A0ker` 闭性、固定行 incidence 维数界和固定谱因子主结论。以 [PAPER_V_FIXED_ROW_LEAN_PLAN.md](../development/PAPER_V_FIXED_ROW_LEAN_PLAN.md) 为当前实施状态。
 **触发：** 用户指出 Paper V 把固定的 prescribed rows 与 free rows 混为一谈。
 **结论：** Paper V 的纤维/Theorem 13 适用于“全部 q 行都可自由变化”的扩大模型；它不能直接
 用于原始固定 $L_0$ 的问题。下面的反例给出直接证据。

@@ -66,18 +66,18 @@ theorem tMin_le_iff_dec
   constructor
   · intro hle
     by_cases h : (tMinSet A N L0).Nonempty
-    · rw [tMin, dif_pos h] at hle
+    · rw [tMin, dite_eq_left h] at hle
       have hle' : sInf (tMinSet A N L0) ≤ r := WithTop.coe_le_coe.mp hle
       obtain ⟨V, hV0, hVT, hVf, hVt⟩ := Nat.sInf_mem h
       exact feasible_to_DEC C A L0 N hN hV0 hVT hVf (by rw [hVt]; exact hle')
-    · rw [tMin, dif_neg h] at hle
+    · rw [tMin, dite_eq_right h] at hle
       exact absurd hle (WithTop.not_top_le_coe r)
   · intro hdec
     obtain ⟨V, hV0, hVT, hVf, hVt⟩ := DEC_to_feasible_c C A L0 N hN hdec
     have hne : (tMinSet A N L0).Nonempty := ⟨_, V, hV0, hVT, hVf, rfl⟩
     have hle : sInf (tMinSet A N L0) ≤ r :=
       le_trans (Nat.sInf_le ⟨V, hV0, hVT, hVf, rfl⟩) hVt
-    rw [tMin, dif_pos hne]
+    rw [tMin, dite_eq_left hne]
     exact WithTop.coe_le_coe.mpr hle
 
 /-! ### 3. The bound `t_min ≤ 2ℓ` -/
@@ -131,7 +131,7 @@ theorem tMin_le_two_ell (A : Matrix (Fin n) (Fin n) ℝ) (N : Matrix (Fin n) (Fi
   have h1 : sInf (tMinSet A N L0) ≤ t (W0 A N L0) V :=
     Nat.sInf_le ⟨V, hV0, hVT, hVf, rfl⟩
   have h2 : t (W0 A N L0) V ≤ 2 * ell A N := t_le_two_ell A N L0 hV0 hVT hVf
-  rw [tMin, dif_pos hne]
+  rw [tMin, dite_eq_left hne]
   exact WithTop.coe_le_coe.mpr (le_trans h1 h2)
 
 /-! ### 4. The minimum order is attained -/
@@ -147,7 +147,7 @@ theorem dec_sInf_tMinSet
     (hne : (tMinSet A N L0).Nonempty) :
     PaperI.DEC C (Ac A) (L0c L0) (sInf (tMinSet A N L0)) := by
   refine (tMin_le_iff_dec C A L0 N hN (sInf (tMinSet A N L0))).mp ?_
-  rw [tMin, dif_pos hne]
+  rw [tMin, dite_eq_left hne]
 
 /-- **The abstract minimum-order problem.**  For a monotone predicate `P` on the
 number of free rows with a feasible order, the least feasible order is `sInf {r | P r}`;
@@ -172,12 +172,12 @@ theorem le_tMin_of_lowerBound
     ((finrank ℂ ↥(Q1Subspace.pi1 (W0 A N L0) ⊔ Q1Subspace.pi2 (W0 A N L0))
         - finrank ℂ ↥(W0 A N L0) + 1 : ℕ) : WithTop ℕ) ≤ tMin A N L0 := by
   by_cases hne : (tMinSet A N L0).Nonempty
-  · rw [tMin, dif_pos hne]
+  · rw [tMin, dite_eq_left hne]
     refine WithTop.coe_le_coe.mpr ?_
     obtain ⟨V₀, hV0, hVT, hVf, hVt⟩ := Nat.sInf_mem hne
     rw [← hVt]
     exact lowerBound_sub hV0 hVf (hω V₀ hV0 hVT hVf) hs₀
-  · rw [tMin, dif_neg hne]
+  · rw [tMin, dite_eq_right hne]
     exact le_top
 
 

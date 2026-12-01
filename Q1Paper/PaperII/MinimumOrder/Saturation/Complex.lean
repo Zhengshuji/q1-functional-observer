@@ -107,7 +107,7 @@ theorem dec_saturates
 theorem dec_mono_complex
     (C : Matrix (Fin p) (Fin n) ℂ) (A : Matrix (Fin n) (Fin n) ℝ)
     (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℂ)
-    (hN : N.mulVecLin.range = (Matrix.fromRows (C * Ac A) C).mulVecLin.ker)
+    (_hN : N.mulVecLin.range = (Matrix.fromRows (C * Ac A) C).mulVecLin.ker)
     {r r' : ℕ} (hrr : r ≤ r') (h : PaperI.DEC C (Ac A) (L0c L0) r) :
     PaperI.DEC C (Ac A) (L0c L0) r' := by
   -- pad one row at a time from `r` to `r'`

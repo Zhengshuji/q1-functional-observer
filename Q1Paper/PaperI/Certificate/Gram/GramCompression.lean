@@ -49,7 +49,7 @@ theorem windowGram_entry {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X]) (ω :
   refine Finset.sum_congr rfl fun j _ => ?_
   by_cases h1 : (j : ℕ) ≤ (t : ℕ)
   · by_cases h2 : (j : ℕ) ≤ (t' : ℕ)
-    · rw [if_pos ⟨h1, h2⟩]
+    · rw [ite_eq_left ⟨h1, h2⟩]
       have hsimp : ∀ i : Set.powersetCard (Fin q) ω × Set.powersetCard (Fin ℓ) ω,
           Z (i, j) t * Z (i, j) t'
             = minorCoeff P ω ((t : ℕ) - (j : ℕ)) i.1 i.2 *
@@ -59,9 +59,9 @@ theorem windowGram_entry {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[X]) (ω :
       simp only [hsimp]
       rw [coeffGram, ← Finset.sum_product']
       simp
-    · rw [if_neg (by omega)]
+    · rw [ite_eq_right (by omega)]
       simp [Z, Q1Paper.windowMatrix, windowMinorFamily, h2]
-  · rw [if_neg (by omega)]
+  · rw [ite_eq_right (by omega)]
     simp [Z, Q1Paper.windowMatrix, windowMinorFamily, h1]
 
 /-- The compressed coefficient matrix of the window Gram form. -/

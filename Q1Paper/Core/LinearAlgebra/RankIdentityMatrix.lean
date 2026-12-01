@@ -47,7 +47,7 @@ theorem rank_fromRows_add_map {m n p : ℕ}
     refine LinearMap.ext ?_
     intro v
     apply Prod.ext <;> funext i <;>
-      simp [e, sumArrowEquivProd, Matrix.mulVecLin_apply, Matrix.fromRows_apply_inl,
+      simp [e, sumArrowEquivProd, Matrix.fromRows_apply_inl,
         Matrix.fromRows_apply_inr, Matrix.mulVec]
   have hrange :
       (P.mulVecLin.prod M.mulVecLin).range =

@@ -242,7 +242,7 @@ theorem exists_row_coefficients {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ)
   refine ⟨fun a i => (Classical.choose (hex a)) i, ?_⟩
   ext a j
   have h := congrFun (Classical.choose_spec (hex a)) j
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.row, Matrix.mul_apply,
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.row,
     Matrix.submatrix_apply, id_eq] at h ⊢
   exact h.symm
 
@@ -358,7 +358,7 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
       (mulVec_cramer_div (MM.submatrix ρ κ) (fun k' => MM (ρ k') (j : Fin n)) hdet) k
     rw [Matrix.mulVec_apply_eq_sum] at h
     rw [Matrix.mul_apply, hCm]
-    simp only [Matrix.submatrix_apply, Matrix.neg_apply, Pi.neg_apply]
+    simp only [Matrix.submatrix_apply, Matrix.neg_apply]
     simpa using h
   -- the two column-selection identities
   have hWE : (MM.submatrix ρ id) * E = MM.submatrix ρ κ := by
@@ -395,19 +395,19 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
       rw [hE]
       simp only [Matrix.submatrix_apply, id_eq, Matrix.one_apply]
       by_cases h : i = κ k
-      · rw [if_pos h, if_pos h.symm, one_mul]
-      · rw [if_neg h, if_neg (fun hh => h hh.symm), zero_mul]
+      · rw [ite_eq_left h, ite_eq_left h.symm, one_mul]
+      · rw [ite_eq_right h, ite_eq_right (fun hh => h hh.symm), zero_mul]
     rw [Matrix.mul_apply]
     rw [Finset.sum_congr rfl (fun k _ => hterm k)]
     by_cases h : ∃ k, κ k = i
-    · rw [dif_pos h]
-      refine (Finset.sum_eq_single h.choose ?_ ?_).trans (if_pos h.choose_spec)
+    · rw [dite_eq_left h]
+      refine (Finset.sum_eq_single h.choose ?_ ?_).trans (ite_eq_left h.choose_spec)
       · intro b _ hb
-        exact if_neg (fun hh => hb (hκ (hh.trans h.choose_spec.symm)))
+        exact ite_eq_right (fun hh => hb (hκ (hh.trans h.choose_spec.symm)))
       · intro hnot
         exact absurd (Finset.mem_univ h.choose) hnot
-    · rw [dif_neg h]
-      exact Finset.sum_eq_zero (fun k _ => if_neg (fun hh => h ⟨k, hh⟩))
+    · rw [dite_eq_right h]
+      exact Finset.sum_eq_zero (fun k _ => ite_eq_right (fun hh => h ⟨k, hh⟩))
   have hentry : ∀ (i : Fin n) (j : Jt), N0 i j
       = if h : ∃ k, κ k = i then Cm h.choose j else (if i = (j : Fin n) then 1 else 0) := by
     intro i j
@@ -418,12 +418,12 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
     rw [hadd, hEC, hPmval]
     by_cases h : ∃ k, κ k = i
     · have hPm0 : (if i = (j : Fin n) then (1 : ℚ) else 0) = 0 := by
-        rw [if_neg]
+        rw [ite_eq_right]
         intro hh
         obtain ⟨k0, hk0⟩ := h
         exact j.2 ⟨k0, by rw [hk0, hh]⟩
-      simp only [hPm0, add_zero, dif_pos h]
-    · simp only [dif_neg h, zero_add]
+      simp only [hPm0, add_zero, dite_eq_left h]
+    · simp only [dite_eq_right h, zero_add]
   -- ### (5) the Cramer entries are ratios of two minors
   have hCm_bound : ∀ (k : Fin MM.rank) (j : Jt), bitLenRat (Cm k j) ≤ tauM MM tau := by
     intro k j
@@ -457,13 +457,13 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
     intro i j
     rw [hentry]
     by_cases h : ∃ k, κ k = i
-    · rw [dif_pos h]
+    · rw [dite_eq_left h]
       exact hCm_bound h.choose j
-    · rw [dif_neg h]
+    · rw [dite_eq_right h]
       by_cases hi : i = (j : Fin n)
-      · rw [if_pos hi, bitLenRat_one]
+      · rw [ite_eq_left hi, bitLenRat_one]
         exact one_le_tauM MM tau
-      · rw [if_neg hi, bitLenRat_zero]
+      · rw [ite_eq_right hi, bitLenRat_zero]
         exact one_le_tauM MM tau
   -- ### (6) the columns of `N0` are linearly independent
   have hLI : LinearIndependent ℚ N0.col := by
@@ -475,17 +475,17 @@ theorem exists_kernel_basis_bounded {m n : ℕ} (MM : Matrix (Fin m) (Fin n) ℚ
     have hterm : ∀ j : Jt, g j * N0 (j0 : Fin n) j = if j = j0 then g j else 0 := by
       intro j
       rw [hentry (j0 : Fin n) j,
-        dif_neg (show ¬∃ k, κ k = ((j0 : Jt) : Fin n) from fun hh => j0.2 hh)]
+        dite_eq_right (show ¬∃ k, κ k = ((j0 : Jt) : Fin n) from fun hh => j0.2 hh)]
       by_cases hj : ((j0 : Fin n)) = ((j : Fin n))
-      · rw [if_pos hj, if_pos (Subtype.ext hj.symm)]
+      · rw [ite_eq_left hj, ite_eq_left (Subtype.ext hj.symm)]
         ring
-      · rw [if_neg hj, if_neg (fun h : j = j0 => hj (by rw [h]))]
+      · rw [ite_eq_right hj, ite_eq_right (fun h : j = j0 => hj (by rw [h]))]
         ring
     have hsum : ∑ j, g j * N0 (j0 : Fin n) j = g j0 := by
       rw [Finset.sum_congr rfl (fun j _ => hterm j), Finset.sum_eq_single j0]
-      · rw [if_pos rfl]
+      · rw [ite_eq_left rfl]
       · intro b _ hb
-        rw [if_neg hb]
+        rw [ite_eq_right hb]
       · intro h
         exact absurd (Finset.mem_univ j0) h
     rw [hsum] at hval

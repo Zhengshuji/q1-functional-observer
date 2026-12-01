@@ -291,7 +291,7 @@ theorem feasible_of_phiPoint {p q n k ω : ℕ}
         algebraMap ℝ ℂ lam • (L * N).map (algebraMap ℝ ℂ) -
           (L * A * N).map (algebraMap ℝ ℂ) := by
       ext i j
-      simp [Matrix.map_apply, Matrix.sub_apply, Matrix.smul_apply, map_sub, map_mul]
+      simp [Matrix.map_apply, Matrix.sub_apply, Matrix.smul_apply]
     rw [← key, rank_map_ofReal] at hspec
     rw [hspec, hHr]
   exact raw_of_compressed C A L N hN h5a h5b

@@ -112,11 +112,11 @@ theorem decC_mono_add
   have hpad : ∀ i : Fin (r + c), ∀ h : (i : ℕ) < r, R' i = R ⟨i, h⟩ := by
     intro i h
     funext j
-    simp only [hR'def, dif_pos h]
+    simp only [hR'def, dite_eq_left h]
   have hzero : ∀ i : Fin (r + c), ¬ (i : ℕ) < r → R' i = 0 := by
     intro i h
     funext j
-    simp only [hR'def, dif_neg h, Pi.zero_apply]
+    simp only [hR'def, dite_eq_right h, Pi.zero_apply]
   -- its complexification, padded
   set Rc' : Matrix (Fin (r + c)) (Fin n) ℂ := fun i j => algebraMap ℝ ℂ (R' i j) with hRc'def
   have hpadC : ∀ i : Fin (r + c), ∀ h : (i : ℕ) < r, Rc' i = Rc R ⟨i, h⟩ := by

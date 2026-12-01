@@ -394,7 +394,7 @@ Witnesses: `C = 10 * k0 + C0 + 2`, `d = k0`.
 
 The hypotheses `1 ≤ ℓ` and `1 ≤ β` are part of the requested statement; the
 proof does **not** use them — see `theorem2_fpt_conditional_unconditional`. -/
-theorem theorem2_fpt_conditional (R : FptChartSpec) (hℓ : 1 ≤ R.dims.ell) (hβ : R.beta ≥ 1) :
+theorem theorem2_fpt_conditional (R : FptChartSpec) (_hℓ : 1 ≤ R.dims.ell) (_hβ : R.beta ≥ 1) :
     ∃ C d : ℕ, 0 < C ∧ 0 < d ∧
       R.totalCost ≤ C * (R.dims.ell + 2) ^ (C * (R.dims.ell + 1) ^ 2) * (R.beta + 1) ^ d :=
   theorem2_fpt_exists R

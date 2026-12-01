@@ -46,7 +46,7 @@ noncomputable def graphMap (U : Submodule K (Fin k → K)) (G : U →ₗ[K] U) (
     · rfl
     · show (((G (c • p.1) + (c * p.2) • b : U)) : Fin k → K)
         = c • ((G p.1 + p.2 • b : U) : Fin k → K)
-      simp only [map_smul, smul_add, smul_smul, Submodule.coe_add, Submodule.coe_smul, mul_comm]
+      simp only [map_smul, smul_add, smul_smul, Submodule.coe_add, Submodule.coe_smul]
 
 /-- **The graph-like subspace** `W(G,b) = {(h, G h + α b)}`. -/
 noncomputable def graphExt (U : Submodule K (Fin k → K)) (G : U →ₗ[K] U) (b : U) :
