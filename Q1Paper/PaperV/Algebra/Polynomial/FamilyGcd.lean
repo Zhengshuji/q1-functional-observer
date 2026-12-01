@@ -42,7 +42,7 @@ theorem isUnit_gcd_iff_no_common_root {K : Type*} [Field K] [IsAlgClosed K]
         rw [← hv]
         simp
       have h := congrArg (Polynomial.eval x) hmul
-      simpa using h
+      simp at h
     exact hnot hunit
   · intro h
     by_contra hnot
@@ -82,7 +82,7 @@ theorem not_isUnit_gcd_of_forall_eval_eq_zero {K : Type*} [Field K] [IsAlgClosed
       rw [← hv]
       simp
     have hc := congrArg (Polynomial.eval x) hmul
-    simpa using hc
+    simp at hc
   exact hnot hunit
 
 
