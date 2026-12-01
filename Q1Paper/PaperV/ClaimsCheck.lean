@@ -4,8 +4,8 @@ import Q1Paper.PaperV.MainTheorems
 Q1Paper/PaperV/ClaimsCheck.lean
 
 Machine-checked index: one `#check` per formalised item of `Claims.lean`.  A rename
-breaks this build instead of silently invalidating the claims table.  The 92
-declarations here are exactly the 92 `#print axioms` lines of `Audit.lean`.
+breaks this build instead of silently invalidating the claims table.  The 93
+declarations here are exactly the 93 `#print axioms` lines of `Audit.lean`.
 -/
 
 -- §II  The fibre (Theorem 2)
@@ -151,3 +151,4 @@ declarations here are exactly the 92 `#print axioms` lines of `Audit.lean`.
 #check @Q1Paper.PaperV.A0kerLM_apply
 #check @Q1Paper.PaperV.mem_A0ker_iff_ne_bot
 #check @Q1Paper.PaperV.mem_A0ker_iff_not_injective
+#check @Q1Paper.PaperV.mem_A0ker_iff_finrank_lt

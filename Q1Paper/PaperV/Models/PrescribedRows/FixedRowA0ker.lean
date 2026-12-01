@@ -75,4 +75,25 @@ theorem mem_A0ker_iff_not_injective (P0 : ℂ → Matrix (Fin r0) (Fin d') ℂ)
   rw [mem_A0ker_iff_ne_bot]
   exact not_congr (LinearMap.ker_eq_bot)
 
+/-- **Theorem 29 (L1, rank form).**  α lies in A₀^ker exactly when the stacked map drops rank,
+i.e. when the rank inrank (range) is below the number d' of columns. -/
+theorem mem_A0ker_iff_finrank_lt (P0 : ℂ → Matrix (Fin r0) (Fin d') ℂ)
+    (X B0 : Matrix (Fin r) (Fin d') ℂ) (M : Matrix (Fin a) (Fin d') ℂ) (α : ℂ) :
+    α ∈ A0ker P0 X B0 M ↔ Module.finrank ℂ (A0kerLM P0 X B0 M α).range < d' := by
+  rw [mem_A0ker_iff_ne_bot]
+  have hsum := LinearMap.finrank_range_add_finrank_ker (A0kerLM P0 X B0 M α)
+  have hd : Module.finrank ℂ (Fin d' → ℂ) = d' := Module.finrank_fin_fun
+  rw [hd] at hsum
+  constructor
+  · intro hne
+    have hpos : 0 < Module.finrank ℂ (A0kerLM P0 X B0 M α).ker := by
+      rw [Nat.pos_iff_ne_zero]
+      intro h0
+      exact hne (Submodule.finrank_eq_zero.mp h0)
+    omega
+  · intro hlt hbot
+    rw [hbot] at hsum
+    simp at hsum
+    omega
+
 end Q1Paper.PaperV

@@ -58,12 +58,12 @@ Paper I 只有 1 条（`Q1Paper/PaperII/Bridges/PaperI/API.lean`）、Paper V �
 |---|---|---|---|---|
 | `MainTheorems.lean` | "Lean 必须加载什么"——实现，import 列表就是正式链 | 110 import | 15 import | 26 import |
 | `Claims.lean` | "论文声称什么、在哪证明"——纯叙述，零声明；改名会让 `ClaimsCheck` 失败 | 生成（由 `generate_paperI_claims.py`） | 手写 | 手写，带 complete/partial/paper-only 三档 |
-| `ClaimsCheck.lean` | `#check` 索引：一个条目一行，名字必须解析 | 26 个 `#check` | 87 个 | 92 个 |
-| `Audit.lean` | 公理足迹：每条被审计声明一行 `#print axioms` | 443 行 `#print`（文件 499 行） | 188 行（文件 274 行） | 92 行（文件 157 行） |
+| `ClaimsCheck.lean` | `#check` 索引：一个条目一行，名字必须解析 | 26 个 `#check` | 87 个 | 93 个 |
+| `Audit.lean` | 公理足迹：每条被审计声明一行 `#print axioms` | 443 行 `#print`（文件 499 行） | 188 行（文件 274 行） | 93 行（文件 158 行） |
 | `CLAIMS.md` / `MODULES.md` | 给不读 Lean 的读者的同一张表；由生成器产出 | 有 | 有 | 无（以 `Claims.lean` 代替） |
 
 要点：**审计的声明数 ≠ 条目数**。Paper I 的 26 个 `#check` 对应 26 个带声明的条目，而 443 条审计
-覆盖这些条目背后的整条证明链；Paper V 的 92 与 92 恰好相等，是它"`#check` 集合 = `#print` 集合"
+覆盖这些条目背后的整条证明链；Paper V 的 93 与 93 恰好相等，是它"`#check` 集合 = `#print` 集合"
 的硬约束（`scripts/checks/lean/check_paperV_counts.py` 强制两边同集合，并检查文档里的数字）。
 
 ## 5. 这些文件由谁守住
@@ -75,7 +75,7 @@ Paper I 只有 1 条（`Q1Paper/PaperII/Bridges/PaperI/API.lean`）、Paper V �
 | `generate_audit.py --check` | `Q1Paper/PaperII/Audit.lean` 与声明树不漂移（Paper I/V 的审计是手写的） |
 | `check_audit_coverage.py` | `Q1Paper/PaperI/CLAIMS.md` 里每个条目的声明都出现在 `Q1Paper/PaperI/Audit.lean` |
 | `check_axiom_audit.py` | 每条审计只依赖 `propext`、`Classical.choice`、`Quot.sound`（`sorryAx` 会失败） |
-| `check_paperV_counts.py` | Paper V 的 `Audit` = `ClaimsCheck`（92 = 92），且文档中的"n declarations"与之一致 |
+| `check_paperV_counts.py` | Paper V 的 `Audit` = `ClaimsCheck`（93 = 93），且文档中的"n declarations"与之一致 |
 | `check_import_graph.py` | §3 的四条方向规则 |
 | `check_consistency.py` | 模块 docstring 自述路径、文档里提到的模块/声明名确实存在 |
 
@@ -88,11 +88,11 @@ Paper I 链上 107/123，Paper II 链上 16/29，Paper V 链上 27/60。
 **Research 的定义**：`PaperV/Research/` 下 26 个模块。它们能编译、是真实数学，但
 
 - 不被 `MainTheorems.lean` import（规则 4 的反向：只有 `Q1Paper/PaperV/Research/All.lean` 能引它们）；
-- 不出现在 `ClaimsCheck.lean` 与 `Audit.lean`（92 条里没有它们）；
+- 不出现在 `ClaimsCheck.lean` 与 `Audit.lean`（93 条里没有它们）；
 - 状态语言是 `docs/paper_v/GUIDE.md` 的三级：**Experimental**（可独立编译）/ **Integrated**
   （被 `MainTheorems` 引用且接口已证）/ **Audited**（在 `ClaimsCheck`/`Audit` 中）。26 个研究模块
   都只到 Experimental 一档：`MainTheorems` 不能 import 它们，`Audit.lean` 与 `ClaimsCheck.lean`
-  只 import `MainTheorems`，因此它们的名字不可能出现在 92 条审计里。
+  只 import `MainTheorems`，因此它们的名字不可能出现在 93 条审计里。
 
 **第三类：独立编译，既不在链上也不在 Research**。`Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean`
 （固定行模型）与 `Q1Paper/PaperI/Algorithms/FixedOrder/RenegarFaithful.lean` 都有 CI 里的单独构建目标。
@@ -108,5 +108,5 @@ Paper I 链上 107/123，Paper II 链上 16/29，Paper V 链上 27/60。
 2. **`MainTheorems` 是唯一的"正式链"判据**：不是目录名、不是文件位置，而是它的 import 列表。
    研究代码因此可以先长在 `Research/` 里，成熟后经一次显式改动（改 `MainTheorems` + 审计 + 声明表）
    才进入论文。
-3. **研究代码不污染审计数字**：92／188／443 这三个数字只有在"审计集合有明确边界"时才有意义；
+3. **研究代码不污染审计数字**：93／188／443 这三个数字只有在"审计集合有明确边界"时才有意义；
    边界由第 4 节的四个文件与第 5 节的检查器共同维持。

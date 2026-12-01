@@ -52,7 +52,7 @@ same thing.  Papers: `cd paper && pdflatex paper_I_dec.tex` (twice) or `latexmk 
 
 ## What is kernel-checked
 
-The three axiom audits print **443** (Paper I), **188** (Paper II) and **92** (Paper V)
+The three axiom audits print **443** (Paper I), **188** (Paper II) and **93** (Paper V)
 declarations; the accepted set is exactly `propext`, `Classical.choice`, `Quot.sound`
 (`scripts/checks/lean/check_axiom_audit.py` fails on anything else, including `sorryAx`).  There is
 no `sorry`, no `admit` and no custom axiom in the tree.
