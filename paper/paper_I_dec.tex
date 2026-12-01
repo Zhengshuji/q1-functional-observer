@@ -197,9 +197,10 @@ The threshold problem is
 \mathrm{MINDEC}(Q)=\bigvee_{q=r_0}^{\min(Q,n)}\mathrm{DEC}(q),
 \end{equation}
 a finite disjunction of decision instances. The algorithms below decide $\mathrm{DEC}$ and their
-affirmative certificates contain a witness. Only $\mathrm{DEC}$ is studied here: $\mathrm{OPT}$ and
-$\mathrm{FIND}$, together with the monotonicity and saturation of $\mathrm{DEC}$ in $q$ that make them
-tractable, are treated in the companion paper \cite{companion2}.
+affirmative certificates contain a witness. Only $\mathrm{DEC}$ is studied here.  Monotonicity in $q$ (Claim~\ref{lem:monotone}) is proved
+here, because the fixed-parameter algorithm pads a free block with zero rows and needs it;
+$\mathrm{OPT}$ and $\mathrm{FIND}$, together with the saturation of $\mathrm{DEC}$ in $q$ that makes
+them tractable, are treated in the companion paper \cite{companion2}.
 
 \begin{table}[!t]
 \centering
@@ -238,11 +239,14 @@ $\pi_1,\pi_2,\pi_\lambda$ & projections of $\mathbb R^{2k}$ \\
 Two published bounds confine the orders that have to be examined. Let $q_0$ be the algebraic
 lower bound of \cite{fer26a,fer26b}: the smallest order at which \eqref{eq:5a} can be satisfied,
 computed from the functional observability indices by a greedy rank recursion, hence in polynomial
-time. Every feasible order satisfies $q\ge q_0$, and the \emph{minimal} feasible order satisfies
+time. Every feasible order satisfies $q\ge q_0$.  When the prescribed rows are independent of the
+measured rows, $\operatorname{rank}[C;L_0]=p+r_0$, the \emph{minimal} feasible order also satisfies
 \begin{equation}\label{eq:range}
 q_0\le q_{\min}\le n_0-p,\qquad n_0=\operatorname{rank}\bigl[C;CA;\dots;CA^{n-1}\bigr],
 \end{equation}
-see \cite{fer26a,fer26b}; for an observable pair $n_0=n$. The upper bound is not a bound on every
+see \cite{fer26a,fer26b}; for an observable pair $n_0=n$.  The independence hypothesis cannot be
+dropped: the companion paper \cite{companion2} records an instance with $p=1$, $r_0=2$, $n_0=2$
+and $q_{\min}=2>n_0-p=1$.  Under that hypothesis the upper bound is not a bound on every
 feasible order: by Claim~\ref{lem:monotone} the predicate is monotone in $q$, so once some order at
 or below $n_0-p$ is feasible, every larger order is feasible too, and to compute $q_{\min}$ it
 suffices to test the orders up to $n_0-p$. In terms of the quotient dimension the range
