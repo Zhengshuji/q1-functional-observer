@@ -78,9 +78,11 @@ The formalisation is not a machine-checked copy of the papers, and the differenc
 * **The executable layer.**  `verification/` holds a Python model of the algorithms and a
   differential test on small instances.  That is experimental evidence, not verification, and
   `verification/README.md` labels it as such.
-* **Paper V's fixed-row model.**  Only the definitions and a degenerate branch are formalised
-  (`Models/PrescribedRows/FixedRow.lean`); the corrected fixed-row fibre and fixed spectral-factor
-  theorems are paper-level.
+* **Paper V's fixed-row model.**  Theorem 28's fixed-row fibre (nonemptiness, coset form and
+  dimension) is formalised in `FixedRowFibre.lean` / `FixedRowFibreDim.lean`.  Theorem 29's
+  `A₀^ker` kernel/non-injectivity characterisation is formalised in `FixedRowA0ker.lean`.
+  The incidence-dimension bound and the fixed spectral-factor conclusion of Theorem 29 remain
+  paper-level; the fixed-row result is therefore partial, not complete.
 * **Research code.**  `Q1Paper/PaperV/Research/` compiles and contains real lemmas, but it is not in
   the paper's theorem chain and not in the audit.  `Research/All.lean` is its only build entry.
 

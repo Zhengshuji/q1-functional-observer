@@ -75,11 +75,11 @@ complete, which is a strictly smaller set.
 `Q1Paper/PaperV/MainTheorems.lean` records this split; `Q1Paper/PaperV/Claims.lean` says it
 item by item.  Nothing is silently omitted.
 
-## Theorem 13 research progress (experimental, outside the 88)
+## Theorem 13 research progress (experimental, outside the 93)
 
 The following files are compiled in CI as **standalone research kernels**.  They are *not*
 imported by `MainTheorems.lean`, *not* in `ClaimsCheck.lean`/`Audit.lean`, and therefore must not
-be cited as part of the 88 audited declarations.
+be cited as part of the 93 audited declarations.
 
 | File | Content |
 |---|---|

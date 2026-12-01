@@ -75,7 +75,8 @@
 | Theorem 8／19 的计数核与 resultant 核 | Partial | `Claims.lean` §V：核是 Lean，$D_c$ 的实例化、$c$-次数界、高度与单边性在论文 |
 | Theorem 22 的逻辑骨架 | Partial | `Claims.lean` §V：有限列表的构造在论文 |
 | §V 的三个例子 | Computational | `verification/tests/paper_v/fibre_examples.py`、`verification/checkers/paper_v/fibre.py` |
-| 固定行模型（`Q1Paper/PaperV/Models/PrescribedRows/FixedRow.lean`） | Partial | `docs/START_HERE.md`：只有定义与一个退化分支；论文的定理 28（固定行纤维）与定理 29（固定行谱因子，需 $\dim\mathcal B_0<r$）仍是论文级，**不得**因定理 13 的部分形式化而算作已形式化 |
+| 固定行模型（`FixedRow.lean`、`FixedRowFibre.lean`、`FixedRowFibreDim.lean`、`FixedRowA0ker.lean`） | Partial | 定理 28 的固定行纤维、陪集与维数已形式化；定理 29 的 $A_0^{\ker}$ 核非平凡／映射非单射刻画已形式化。仍缺秩形式桥接、$\mathcal B_0/A_0^{\ker}$ 闭性、incidence 维数界与固定谱因子结论。 |
+
 | `Q1Paper/PaperV/Research/` 的 26 个模块（含 Theorem 13 的 chart/消元/incidence 研究） | Research | `Q1Paper/PaperV/Claims.lean`、`docs/paper_v/GUIDE.md`：不在正式链、不在审计 |
 | Theorem 8／19 的概率与 resultant 细节（各项常数与界） | 见 Claims 表 | `Claims.lean` §V 的分项说明；不在此处复述 |
 
