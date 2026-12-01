@@ -116,7 +116,7 @@ theorem tMin_eq_of_graph
     have hbot : Q1Subspace.pi1 (W0 A N L0) ⊔ Q1Subspace.pi2 (W0 A N L0) = ⊥ := by
       rw [h]
       simp only [Q1Subspace.pi1, Q1Subspace.pi2, Submodule.map_bot, sup_bot_eq]
-    haveI : Subsingleton ↥(Q1Subspace.pi1 (W0 A N L0) ⊔ Q1Subspace.pi2 (W0 A N L0)) := by
+    have : Subsingleton ↥(Q1Subspace.pi1 (W0 A N L0) ⊔ Q1Subspace.pi2 (W0 A N L0)) := by
       rw [hbot]
       infer_instance
     exact hb (Subsingleton.elim b 0)

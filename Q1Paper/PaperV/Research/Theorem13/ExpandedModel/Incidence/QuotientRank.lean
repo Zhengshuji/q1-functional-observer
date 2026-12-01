@@ -261,7 +261,7 @@ theorem finrank_ker_coeffMap :
   have h := LinearMap.finrank_range_add_finrank_ker (coeffMap S q p)
   rw [range_coeffMap] at h
   have hq : Module.finrank ℂ (Fin q → ℂ) = q := by
-    simpa using finrank_fintype_fun_eq_card ℂ (η := Fin q)
+    simp
   rw [hq] at h
   omega
 
