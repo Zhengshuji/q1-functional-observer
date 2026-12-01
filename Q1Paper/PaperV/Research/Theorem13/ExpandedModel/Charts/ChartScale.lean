@@ -32,14 +32,14 @@ theorem chartW_scale {K : Type*} [Field K] {a d' : ℕ} (M : Fin a → Fin d' �
     (c : K) (v : Fin d' → K) :
     chartW M (scaleV c v) = fun r => c * chartW M v r := by
   funext r
-  simp [chartW, scaleV, Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
+  simp [chartW, scaleV, Finset.mul_sum, mul_left_comm]
 
 /-- `(αX - B₀)(c v) = c ((αX - B₀) v)`. -/
 theorem chartC_scale {K : Type*} [Field K] {q d' : ℕ}
     (X B0 : Fin q → Fin d' → K) (α : K) (c : K) (v : Fin d' → K) :
     chartC X B0 α (scaleV c v) = fun i => c * chartC X B0 α v i := by
   funext i
-  simp [chartC, scaleV, Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm]
+  simp [chartC, scaleV, Finset.mul_sum, mul_assoc, mul_comm]
 
 /-- Scaling by a nonzero scalar preserves the row incidence equation. -/
 theorem incidence_scale_iff {K : Type*} [Field K] {q a d' : ℕ}

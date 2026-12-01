@@ -74,7 +74,7 @@ theorem exists_root_of_not_isUnit [IsAlgClosed K] {d : K[X]} (hd : d ≠ 0)
 algebraically closed field are coprime iff they have no common root.  "Coprime" is the
 unit-normalized form of "the gcd is a unit", so this needs no convention for `gcd`. -/
 theorem isCoprime_iff_no_common_root [IsAlgClosed K] (f g : K[X]) (hf : f ≠ 0)
-    (hg : g ≠ 0) : IsCoprime f g ↔ ∀ x : K, ¬ (f.IsRoot x ∧ g.IsRoot x) := by
+    (_hg : g ≠ 0) : IsCoprime f g ↔ ∀ x : K, ¬ (f.IsRoot x ∧ g.IsRoot x) := by
   constructor
   · rintro ⟨a, b, hab⟩ x hx
     obtain ⟨hfx, hgx⟩ := hx
@@ -82,7 +82,7 @@ theorem isCoprime_iff_no_common_root [IsAlgClosed K] (f g : K[X]) (hf : f ≠ 0)
     have key : a.eval x * f.eval x + b.eval x * g.eval x = 1 := by
       have := congrArg (Polynomial.eval x) hab
       simpa using this
-    simp only [hfx, hgx, mul_zero, zero_add, add_zero] at key
+    simp only [hfx, hgx, mul_zero, add_zero] at key
     exact one_ne_zero key.symm
   · intro h
     by_contra hcop
@@ -96,7 +96,7 @@ theorem isCoprime_iff_no_common_root [IsAlgClosed K] (f g : K[X]) (hf : f ≠ 0)
 
 /-- **Paper form.** With the gcd in monic (normalized) form — the convention under which one
 writes "the gcd equals `1`" — the equivalence holds literally. -/
-theorem gcd_eq_one_iff_no_common_root [IsAlgClosed K] (f g : K[X]) (hf : f ≠ 0) (hg : g ≠ 0)
+theorem gcd_eq_one_iff_no_common_root [IsAlgClosed K] (f g : K[X]) (_hf : f ≠ 0) (_hg : g ≠ 0)
     (hmon : (EuclideanDomain.gcd f g).Monic) :
     EuclideanDomain.gcd f g = 1 ↔ ∀ x : K, ¬ (f.IsRoot x ∧ g.IsRoot x) := by
   constructor
@@ -126,7 +126,7 @@ theorem gcd_eq_one_iff_no_common_root [IsAlgClosed K] (f g : K[X]) (hf : f ≠ 0
 common root: this is the step "a generic gcd of positive degree makes the fibre bad", used in the converse
 direction of the criterion. -/
 theorem exists_common_root_of_not_isUnit {K : Type*} [Field K] [IsAlgClosed K]
-    {f g : Polynomial K} (hf : f ≠ 0) (hg : g ≠ 0)
+    {f g : Polynomial K} (hf : f ≠ 0) (_hg : g ≠ 0)
     (h : ¬ IsUnit (EuclideanDomain.gcd f g)) :
     ∃ x : K, f.IsRoot x ∧ g.IsRoot x := by
   have hdvd_left : EuclideanDomain.gcd f g ∣ f := EuclideanDomain.gcd_dvd_left f g

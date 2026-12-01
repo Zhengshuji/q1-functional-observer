@@ -68,7 +68,7 @@ theorem finrank_range_prod [FiniteDimensional K E]
         finrank K ↥(Submodule.map g (LinearMap.ker f)) := by
   have hker : LinearMap.ker (f.prod g) = LinearMap.ker f ⊓ LinearMap.ker g := by
     ext x
-    simp [LinearMap.mem_ker, LinearMap.prod_apply, Submodule.mem_inf]
+    simp [LinearMap.mem_ker, Submodule.mem_inf]
   have h1 : finrank K E =
       finrank K ↥(LinearMap.range (f.prod g)) +
         finrank K ↥(LinearMap.ker f ⊓ LinearMap.ker g) := by

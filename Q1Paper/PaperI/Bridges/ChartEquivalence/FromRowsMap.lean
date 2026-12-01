@@ -15,6 +15,7 @@ variable {R S : Type*} [Semiring R] [Semiring S]
 variable {m₁ m₂ : Type*} [Fintype m₁] [Fintype m₂] {n : Type*} [Fintype n]
 
 /-- **`fromRows` commutes with `map`.** -/
+omit [Semiring R] [Semiring S] in
 theorem fromRows_map (f : R → S) (A : Matrix m₁ n R) (B : Matrix m₂ n R) :
     (Matrix.fromRows A B).map f = Matrix.fromRows (A.map f) (B.map f) := by
   ext i j

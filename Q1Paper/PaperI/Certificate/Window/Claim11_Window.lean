@@ -82,7 +82,7 @@ theorem no_common_complex_root_of_mem_rowSpace_window {ι : Type*} [Fintype ι]
   obtain ⟨g, hg1, hgd⟩ :=
     (exists_bezout_iff_mem_rowSpace_window (K := ℝ) f hω hdeg).mpr hmem
   by_contra h
-  push_neg at h
+  push Not at h
   have hmap : Q1Paper.complexify (∑ i, g i * f i)
       = ∑ i, Q1Paper.complexify (g i) * Q1Paper.complexify (f i) := by
     change (∑ i, g i * f i).map (algebraMap ℝ ℂ)

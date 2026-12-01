@@ -263,7 +263,7 @@ theorem real_compress {r0 n k r : ℕ}
     (A : Matrix (Fin n) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
     (L0 : Matrix (Fin r0) (Fin n) ℝ) (R : Matrix (Fin r) (Fin n) ℝ)
     (hW0 : W0 A (N.map (algebraMap ℝ ℂ)) L0 ≤ WR A (N.map (algebraMap ℝ ℂ)) L0 R)
-    (hfeas : IsFeasible (WR A (N.map (algebraMap ℝ ℂ)) L0 R)) :
+    (_hfeas : IsFeasible (WR A (N.map (algebraMap ℝ ℂ)) L0 R)) :
     ∃ R' : Matrix (Fin (t (W0 A (N.map (algebraMap ℝ ℂ)) L0)
         (WR A (N.map (algebraMap ℝ ℂ)) L0 R))) (Fin n) ℝ,
       WR A (N.map (algebraMap ℝ ℂ)) L0 R' = WR A (N.map (algebraMap ℝ ℂ)) L0 R := by
@@ -404,7 +404,7 @@ theorem decC_saturates {p r0 n k : ℕ}
     (hN : (N.map (algebraMap ℝ ℂ)).mulVecLin.range
       = (Matrix.fromRows ((C.map (algebraMap ℝ ℂ)) * (A.map (algebraMap ℝ ℂ)))
           (C.map (algebraMap ℝ ℂ))).mulVecLin.ker)
-    {r : ℕ} (h : t (W0 A (N.map (algebraMap ℝ ℂ)) L0) (TR A (N.map (algebraMap ℝ ℂ))) ≤ r)
+    {r : ℕ} (_h : t (W0 A (N.map (algebraMap ℝ ℂ)) L0) (TR A (N.map (algebraMap ℝ ℂ))) ≤ r)
     (hr : DecOrder C A L0 r) :
     DecOrder C A L0 (t (W0 A (N.map (algebraMap ℝ ℂ)) L0) (TR A (N.map (algebraMap ℝ ℂ)))) := by
   obtain ⟨R, hW0, hWT, hf, _ht⟩ :=
@@ -445,7 +445,7 @@ theorem tMinC_le_iff_decC {p r0 n k : ℕ}
   constructor
   · intro hle
     by_cases hne : (tMinCSet A N L0).Nonempty
-    · rw [tMinC, dif_pos hne] at hle
+    · rw [tMinC, dite_eq_left hne] at hle
       have hle' : sInf (tMinCSet A N L0) ≤ r := WithTop.coe_le_coe.mp hle
       obtain ⟨rr, R, hW0, hf, ht⟩ := Nat.sInf_mem hne
       have htle : t (W0 A (N.map (algebraMap ℝ ℂ)) L0)
@@ -456,7 +456,7 @@ theorem tMinC_le_iff_decC {p r0 n k : ℕ}
         (r := t (W0 A (N.map (algebraMap ℝ ℂ)) L0)
           (WR A (N.map (algebraMap ℝ ℂ)) L0 R)) (r' := r) hN htle ?_
       exact feasible_to_decC (C := C) (A := A) (L0 := L0) (N := N) (R := R) hN hW0 hf
-    · rw [tMinC, dif_neg hne] at hle
+    · rw [tMinC, dite_eq_right hne] at hle
       exact absurd hle (WithTop.not_top_le_coe r)
   · intro hr
     obtain ⟨R, hW0, _hWT, hf, ht⟩ :=
@@ -468,7 +468,7 @@ theorem tMinC_le_iff_decC {p r0 n k : ℕ}
     have hle : sInf (tMinCSet A N L0)
         ≤ t (W0 A (N.map (algebraMap ℝ ℂ)) L0) (WR A (N.map (algebraMap ℝ ℂ)) L0 R) :=
       Nat.sInf_le hmem
-    rw [tMinC, dif_pos hne]
+    rw [tMinC, dite_eq_left hne]
     exact WithTop.coe_le_coe.mpr (le_trans hle ht)
 
 
@@ -482,7 +482,7 @@ theorem decC_sInf_tMinCSet {p r0 n k : ℕ}
     (hne : (tMinCSet A N L0).Nonempty) :
     DecOrder C A L0 (sInf (tMinCSet A N L0)) := by
   refine (tMinC_le_iff_decC C A L0 N hN (sInf (tMinCSet A N L0))).mp ?_
-  rw [tMinC, dif_pos hne]
+  rw [tMinC, dite_eq_left hne]
 
 
 /-- **`t_min ≤ 2ℓ` for real designs.**  Every feasible real design has `W ≤ T` and
@@ -492,7 +492,7 @@ theorem tMinC_le_two_ell
     (L0 : Matrix (Fin r0) (Fin n) ℝ)
     (hne : (tMinCSet A N L0).Nonempty) :
     tMinC A N L0 ≤ ((2 * ell A (N.map (algebraMap ℝ ℂ)) : ℕ) : WithTop ℕ) := by
-  rw [tMinC, dif_pos hne]
+  rw [tMinC, dite_eq_left hne]
   refine WithTop.coe_le_coe.mpr ?_
   have hmem : sInf (tMinCSet A N L0) ∈ tMinCSet A N L0 := Nat.sInf_mem hne
   obtain ⟨r, R, hW0, hf, ht⟩ := hmem
@@ -525,8 +525,8 @@ theorem finrank_UC {k : ℕ} (U : Submodule ℝ (Fin k → ℝ)) :
     · intro x hx
       have hrepr := B.sum_repr (⟨x, hx⟩ : ↥U)
       have hco := congrArg (fun y : ↥U => (y : Fin k → ℝ)) hrepr
-      simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply,
-        Pi.smul_apply, smul_eq_mul] at hco
+      simp only [Submodule.coe_sum, Submodule.coe_smul,
+         ] at hco
       rw [show x = ∑ i, (B.repr ⟨x, hx⟩) i • (B i : Fin k → ℝ) from hco.symm]
       refine Submodule.sum_mem _ (fun i _ => ?_)
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
@@ -556,7 +556,7 @@ theorem tMin_le_tMinC (A : Matrix (Fin n) (Fin n) ℝ) (N : Matrix (Fin n) (Fin 
     tMin A (N.map (algebraMap ℝ ℂ)) L0 ≤ tMinC A N L0 := by
   classical
   by_cases hne : (tMinCSet A N L0).Nonempty
-  · rw [tMinC, dif_pos hne]
+  · rw [tMinC, dite_eq_left hne]
     obtain ⟨r, R, hW0, hf, ht⟩ := Nat.sInf_mem hne
     have hWT := WR_le_TR A N L0 r R
     have hle : tMin A (N.map (algebraMap ℝ ℂ)) L0
@@ -565,7 +565,7 @@ theorem tMin_le_tMinC (A : Matrix (Fin n) (Fin n) ℝ) (N : Matrix (Fin n) (Fin 
       tMin_le_of_feasible A (N.map (algebraMap ℝ ℂ)) L0 hW0 hWT hf
     rw [← ht]
     exact hle
-  · rw [tMinC, dif_neg hne]
+  · rw [tMinC, dite_eq_right hne]
     exact le_top
 
 /-- **Prop 1's `qmin-lb` for real designs**: `a + 1 − s₀ ≤ t_min^ℝ`. -/

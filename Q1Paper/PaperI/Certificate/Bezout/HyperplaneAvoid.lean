@@ -23,9 +23,10 @@ variable {K V ι : Type*} [Field K] [Infinite K]
   [AddCommGroup V] [Module K V]
 
 /-- If `ℓ` is a nonzero functional, there is a vector on which it does not vanish. -/
+omit [Infinite K] in
 theorem exists_apply_ne_zero {ℓ : V →ₗ[K] K} (h : ℓ ≠ 0) : ∃ y, ℓ y ≠ 0 := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact h (LinearMap.ext fun y => by simpa using hc y)
 
 /-- Finitely many nonzero linear functionals have a common nonvanishing point. -/

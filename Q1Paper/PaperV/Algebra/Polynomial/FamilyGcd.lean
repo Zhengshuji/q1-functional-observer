@@ -28,7 +28,7 @@ namespace Q1Paper.PaperV
 /-- **Theorem 4, family form.** For a finite family of nonzero polynomials over an algebraically
 closed field, the gcd of the family is a unit iff the family has no common root. -/
 theorem isUnit_gcd_iff_no_common_root {K : Type*} [Field K] [IsAlgClosed K]
-    {ι : Type*} (s : Finset ι) (f : ι → Polynomial K) (hne : ∀ i ∈ s, f i ≠ 0) :
+    {ι : Type*} (s : Finset ι) (f : ι → Polynomial K) (_hne : ∀ i ∈ s, f i ≠ 0) :
     IsUnit (s.gcd f) ↔ ∀ x : K, ¬ ∀ i ∈ s, (f i).IsRoot x := by
   constructor
   · rintro hg x hx
@@ -42,7 +42,7 @@ theorem isUnit_gcd_iff_no_common_root {K : Type*} [Field K] [IsAlgClosed K]
         rw [← hv]
         simp
       have h := congrArg (Polynomial.eval x) hmul
-      simpa using h
+      simp
     exact hnot hunit
   · intro h
     by_contra hnot
@@ -60,7 +60,7 @@ theorem exists_eval_ne_zero_of_isUnit_gcd {K : Type*} [Field K] [IsAlgClosed K]
     {ι : Type*} (s : Finset ι) (f : ι → Polynomial K) (hne : ∀ i ∈ s, f i ≠ 0)
     (hgcd : IsUnit (s.gcd f)) (x : K) : ∃ i ∈ s, (f i).eval x ≠ 0 := by
   have h := (isUnit_gcd_iff_no_common_root s f hne).mp hgcd x
-  push_neg at h
+  push Not at h
   obtain ⟨i, hi, hne0⟩ := h
   exact ⟨i, hi, by simpa [Polynomial.IsRoot.def] using hne0⟩
 
@@ -82,7 +82,7 @@ theorem not_isUnit_gcd_of_forall_eval_eq_zero {K : Type*} [Field K] [IsAlgClosed
       rw [← hv]
       simp
     have hc := congrArg (Polynomial.eval x) hmul
-    simpa using hc
+    simp
   exact hnot hunit
 
 

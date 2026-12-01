@@ -1,6 +1,6 @@
 
 import Mathlib.Data.Matrix.ColumnRowPartitioned
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Q1Paper.PaperI.Reduction.Subspace.RankConsistency
 

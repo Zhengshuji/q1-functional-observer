@@ -24,13 +24,13 @@ variable {K : Type*} [Field K]
 
 /-- An integer cast into `K[X]` has degree at most zero. -/
 theorem natDegree_intCast_le (c : ℤ) : ((c : K[X])).natDegree ≤ 0 := by
-  have h : ((c : K[X])) = C ((c : K)) := by push_cast; rfl
+  have h : ((c : K[X])) = C ((c : K)) := by rfl
   rw [h, natDegree_C]
 
 /-- A power of `-1` has degree zero. -/
 theorem natDegree_neg_one_pow (j : ℕ) : ((-1 : K[X]) ^ j).natDegree = 0 := by
   have h : (-1 : K[X]) = C (-1 : K) := by
-    simpa using (map_neg (C : K →+* K[X]) (1 : K)).symm
+    simp
   rw [h, ← C_pow, natDegree_C]
 
 /-- Row-graded determinant degree bound, by expansion along the first row. -/
@@ -92,7 +92,7 @@ theorem sum_ite_eq_zero_one {n : ℕ} (j : Fin n) :
     rw [Finset.sum_congr rfl (g := fun _ => (1 : ℕ)) ?_, Finset.sum_const, smul_eq_mul,
       mul_one]
     intro a ha
-    exact if_neg (Finset.mem_erase.mp ha).1
+    exact ite_eq_right (Finset.mem_erase.mp ha).1
   rw [hsplit, herase]
   simp only [reduceIte]
   rw [Finset.card_erase_of_mem hmem, Finset.card_univ, Fintype.card_fin]
@@ -114,9 +114,9 @@ theorem natDegree_adjugate_le {n : ℕ} (M : Matrix (Fin n) (Fin n) K[X])
   intro a b
   rw [Matrix.updateRow_apply]
   by_cases ha : a = j
-  · rw [if_pos ha, if_pos ha, Pi.single_apply]
+  · rw [ite_eq_left ha, ite_eq_left ha, Pi.single_apply]
     split_ifs <;> simp
-  · rw [if_neg ha, if_neg ha]
+  · rw [ite_eq_right ha, ite_eq_right ha]
     exact h a b
 
 end Q1Paper

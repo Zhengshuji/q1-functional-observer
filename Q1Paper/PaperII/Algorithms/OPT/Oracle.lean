@@ -72,7 +72,7 @@ order — the bisection's answer — and not `⊤`. -/
 theorem optUpTo_ne_top_of_upper_true {run : ℕ → Bool} {r0 Q M : ℕ}
     (hQ : ¬ Q < r0) (h : run (min (Q - r0) M) = true) :
     optUpTo run r0 Q M ≠ ⊤ := by
-  simp [optUpTo, hQ, h, WithTop.coe_ne_top]
+  simp [optUpTo, hQ, h]
 
 /-- **`OPT(Q)` is `⊤` or returns the least feasible `t` in the window.**  On a monotone oracle the
 answer is either `⊤` (no admissible order) or `r0 + t` where `t` lies in `[0, min (Q - r0) M]`, is
@@ -87,7 +87,7 @@ theorem optUpTo_spec {run : ℕ → Bool}
   by_cases hQ : Q < r0
   · exact Or.inl (optUpTo_empty hQ)
   · dsimp only [optUpTo]
-    rw [if_neg hQ]
+    rw [ite_eq_right hQ]
     by_cases hr : run (min (Q - r0) M) = true
     · have hfind := bisectGo_finds run hmono 0 (min (Q - r0) M) (Nat.zero_le _) hr (Or.inl rfl)
       refine Or.inr ⟨(bisectGo run ((min (Q - r0) M).log2 + 1) 0 (min (Q - r0) M)).1, ?_, ?_,
@@ -95,8 +95,8 @@ theorem optUpTo_spec {run : ℕ → Bool}
       · have hspec := bisectGo_spec run ((min (Q - r0) M).log2 + 1) 0 (min (Q - r0) M)
           (Nat.zero_le _)
         exact le_trans hspec.2.1 hspec.2.2.1
-      · rw [if_pos hr]
-    · exact Or.inl (by rw [if_neg hr])
+      · rw [ite_eq_left hr]
+    · exact Or.inl (by rw [ite_eq_right hr])
 
 /-- **The `+∞` contract.**  For a correct oracle on a monotone predicate, `OPT(Q)` answers `⊤`
 exactly when the threshold is empty or no `t` in the window satisfies the predicate.  In the paper's
@@ -106,7 +106,7 @@ theorem optUpTo_eq_top_iff {P : ℕ → Prop} (O : DecisionOracle P)
     (hmono : ∀ a b : ℕ, a ≤ b → O.run a = true → O.run b = true) {r0 Q M : ℕ} :
     optUpTo O.run r0 Q M = ⊤ ↔ Q < r0 ∨ ∀ t ≤ min (Q - r0) M, ¬ P t := by
   by_cases hQ : Q < r0
-  · simp [optUpTo_empty hQ, hQ]
+  · simp [ hQ]
   · constructor
     · intro htop
       refine Or.inr ?_

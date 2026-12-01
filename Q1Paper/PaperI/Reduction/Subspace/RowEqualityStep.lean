@@ -21,10 +21,11 @@ variable {K : Type*} [Field K]
   {m n : Type*} [Fintype m] [Fintype n]
 
 /-- Negating a matrix does not change the range of its column map. -/
+omit [Fintype m] in
 theorem mulVecLin_neg (M : Matrix m n K) :
     Matrix.mulVecLin (-M) = -Matrix.mulVecLin M := by
   ext v
-  simp [Matrix.mulVecLin_apply, Matrix.neg_mulVec]
+  simp [ ]
 
 /-- Negating a matrix does not change its rank. -/
 theorem matrixRank_neg (M : Matrix m n K) : matrixRank (-M) = matrixRank M := by

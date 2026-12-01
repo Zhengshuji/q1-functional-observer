@@ -104,7 +104,7 @@ private theorem sD_bound (L : ℕ) (hL : 2 ≤ L) :
 
 /-- The paper's actual `Φ` parameters satisfy the three analytic bounds. -/
 theorem phiCost_actual (p : PhiChart) (hq : 1 ≤ p.q) (hL : 2 ≤ p.L) (hqL : p.q ≤ p.L)
-    (hωq : p.omega ≤ p.q) (hωk : p.omega ≤ p.k)
+    (hωq : p.omega ≤ p.q) (_hωk : p.omega ≤ p.k)
     (hkn : p.k ≤ p.n) (hn : p.n ≤ p.L) :
     phiCost p ≤ 241 ^ 3 * (p.L + 1) ^ (33 * (p.q + 1) ^ 2) := by
   have hkL : p.k ≤ p.L := le_trans hkn hn

@@ -70,6 +70,7 @@ variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
 
 /-- **Solvability is membership in the column space**: `A x = b` is solvable exactly when `b`
 lies in the row space of `Aᵀ`, i.e. in the span of the columns of `A`. -/
+omit [Fintype m] in
 theorem exists_mulVec_eq_iff_mem_rowSpace (A : Matrix m n K) (b : m → K) :
     (∃ x : n → K, A.mulVec x = b) ↔ b ∈ rowSpace A.transpose := by
   have h := mem_rowSpan_iff_exists_vecMul (M := A.transpose) (w := b)

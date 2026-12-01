@@ -35,11 +35,11 @@ theorem windowRow_inj_eq_sign_mul {q ℓ : ℕ} (P : Matrix (Fin q) (Fin ℓ) K[
         Q1Paper.windowMatrix (windowMinorFamily P ω) ω (imagePair x, j) t := by
   unfold Q1Paper.windowMatrix windowMinorFamily
   by_cases h : (j : ℕ) ≤ (t : ℕ)
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     rw [maximalMinor_injective_coeff_eq_subset (P := P) (ρ := x.1.1) (hρ := x.1.2)
       (κ := x.2.1) (hκ := x.2.2) (a := (t : ℕ) - (j : ℕ))]
     rfl
-  · rw [if_neg h, if_neg h]
+  · rw [ite_eq_right h, ite_eq_right h]
     simp
 
 end Q1Paper.PaperI

@@ -20,7 +20,7 @@ open scoped BigOperators
 
 /-- Solve one row equation at the pivot `l`. -/
 noncomputable def pivotSolve {K : Type*} [Field K] {a : ℕ} (l : Fin a)
-    (w : Fin a → K) (c : K) (hw : w l ≠ 0) (yfree : Fin a → K) : Fin a → K :=
+    (w : Fin a → K) (c : K) (_hw : w l ≠ 0) (yfree : Fin a → K) : Fin a → K :=
   fun r => if r = l then
     (c - ∑ r ∈ (Finset.univ.erase l), yfree r * w r) / w l
   else yfree r
@@ -32,7 +32,7 @@ theorem pivotSolve_spec {K : Type*} [Field K] {a : ℕ} (l : Fin a)
   classical
   let S : K := ∑ r ∈ (Finset.univ.erase l), yfree r * w r
   have hpivot : pivotSolve l w c hw yfree l * w l = c - S := by
-    simp only [pivotSolve, if_pos]
+    simp only [pivotSolve, ite_eq_left]
     field_simp [hw]
     simp [S]
   have hfree : (∑ r ∈ (Finset.univ.erase l),
@@ -90,7 +90,7 @@ theorem pivotSolve_surjective {K : Type*} [Field K] {a : ℕ} (l : Fin a)
   funext r
   by_cases hr : r = l
   · rw [hr]
-    simp only [pivotSolve, if_pos]
+    simp only [pivotSolve, ite_eq_left]
     have hfree : (∑ x ∈ Finset.univ.erase l, (if x = l then 0 else Y x) * w x) =
         ∑ x ∈ Finset.univ.erase l, Y x * w x := by
       apply Finset.sum_congr rfl

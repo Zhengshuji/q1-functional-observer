@@ -109,7 +109,7 @@ and the components of the conjunction are, in order:
   "∃ preimage" form used here is the same condition, with the preimage `r_i`
   exhibited, and is what the soundness proof consumes.) -/
 def encodes {p r0 r n k ω : ℕ}
-    (C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
+    (_C : Matrix (Fin p) (Fin n) ℝ) (A : Matrix (Fin n) (Fin n) ℝ)
     (L0 : Matrix (Fin r0) (Fin n) ℝ) (N : Matrix (Fin n) (Fin k) ℝ)
     (X G : Matrix (Fin r0 ⊕ Fin r) (Fin ω) ℝ) (B : Matrix (Fin ω) (Fin k) ℝ)
     (XL : Matrix (Fin ω) (Fin r0 ⊕ Fin r) ℝ) (BR : Matrix (Fin k) (Fin ω) ℝ)
@@ -185,7 +185,7 @@ theorem spolyM_mul_pencilM {ι : Type*} [Fintype ι] {k : ℕ} {d : ℕ}
             • ((S j * X).map (Polynomial.C : K →+* K[X])))
         - (∑ j : Fin (d + 1), (Polynomial.X ^ (j : ℕ) : K[X])
             • ((S j * G).map (Polynomial.C : K →+* K[X]))) := by
-  simp only [spolyM, pencilM, Matrix.sum_mul, Matrix.mul_sub, Finset.sum_sub_distrib]
+  simp only [spolyM, pencilM, Matrix.sum_mul, Matrix.mul_sub]
   congr 1
   · refine Finset.sum_congr rfl ?_
     intro j _

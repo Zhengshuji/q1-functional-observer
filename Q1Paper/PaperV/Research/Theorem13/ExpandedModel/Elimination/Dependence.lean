@@ -23,7 +23,7 @@ namespace Q1Paper.PaperV
 def paramCount (q a d' : ℕ) : ℕ := q * a - q + d'
 
 /-- `paramCount` is strictly smaller than the number `qa` of image coordinates. -/
-theorem paramCount_lt {q a d' : ℕ} (hq : d' < q) (ha : a ≤ d') (ha1 : 1 ≤ a) :
+theorem paramCount_lt {q a d' : ℕ} (hq : d' < q) (_ha : a ≤ d') (ha1 : 1 ≤ a) :
     paramCount q a d' < q * a := by
   unfold paramCount
   have hqa : q ≤ q * a := Nat.le_mul_of_pos_right q (Nat.lt_of_lt_of_le Nat.zero_lt_one ha1)

@@ -24,6 +24,7 @@ open Q1Paper Q1Subspace Q1Paper.PaperI Q1Paper.PaperI.DecComplex
 variable {p n k : Type*} [Fintype p] [Fintype n] [Fintype k] [DecidableEq k]
 
 /-- **The real hypothesis gives `M * N = 0`.** -/
+omit [Fintype p] in
 theorem mul_eq_zero_of_range_le_ker (M : Matrix p n ℝ) (N : Matrix n k ℝ)
     (hN : N.mulVecLin.range = M.mulVecLin.ker) : M * N = 0 := by
   ext i j

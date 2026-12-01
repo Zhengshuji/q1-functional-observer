@@ -159,7 +159,7 @@ theorem graphMap_phiDom (U : Submodule ℝ (Fin k → ℝ)) (Gm : Matrix (Fin k)
   apply Prod.ext
   · rfl
   · simp only [graphMap, LinearMap.coe_mk, AddHom.coe_mk, phiPair_apply, phiDom_apply,
-      Submodule.coe_add, Submodule.coe_smul, GR_apply, h2, phiU_apply, h3, h4, map_add,
+      Submodule.coe_add, Submodule.coe_smul, GR_apply, h2, phiU_apply, map_add,
       map_smul]
     rw [show ((c : ℂ) • (phi (Fin k) (b : Fin k → ℝ)))
         = c • (phi (Fin k) (b : Fin k → ℝ)) from by
@@ -488,7 +488,7 @@ theorem tMinC_le_of_mem {A : Matrix (Fin n) (Fin n) ℝ} {N : Matrix (Fin n) (Fi
     {L0 : Matrix (Fin r0) (Fin n) ℝ} {m : ℕ} (hm : m ∈ tMinCSet A N L0) :
     tMinC A N L0 ≤ (m : WithTop ℕ) := by
   by_cases hne : (tMinCSet A N L0).Nonempty
-  · rw [tMinC, dif_pos hne]
+  · rw [tMinC, dite_eq_left hne]
     exact WithTop.coe_le_coe.mpr (Nat.sInf_le hm)
   · exact absurd ⟨_, hm⟩ hne
 

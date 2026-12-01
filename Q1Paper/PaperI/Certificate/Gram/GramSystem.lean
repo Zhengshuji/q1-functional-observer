@@ -37,7 +37,7 @@ theorem rowSpace_eq_range_transpose {m k : Type*} [Fintype m] [Fintype k] [Decid
   rw [← Q1Subspace.range_eq_rowSpan]
   have hmap : Matrix.vecMulLinear Z = (Matrix.transpose Z).mulVecLin := by
     ext v
-    simpa using (Matrix.vecMul_transpose (A := Matrix.transpose Z) v)
+    simp
   rw [hmap]
 
 /-- `range (Zᵀ * Z) = range Zᵀ` for a real matrix: the Gram matrix has the

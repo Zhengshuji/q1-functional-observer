@@ -196,14 +196,14 @@ theorem P_eq_vecMulVec (c : Fin 3 → ℂ) :
     P c = Matrix.vecMulVec ![1 - c 0, -c 1, 1 - c 2] (e 0) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [P_apply, fibreRow, H, Z, e, Matrix.vecMulVec_apply] <;> ring
+    simp [P_apply, fibreRow, H, Z, e, Matrix.vecMulVec_apply]
 
 /-- Off the `0`-th coordinate every entry of `P c` vanishes: the coordinate form of
 "every row of `P c` lies in `ℂ e 0`". -/
 theorem P_apply_of_ne_zero (c : Fin 3 → ℂ) (i : Fin 3) {j : Fin 4} (hj : j ≠ 0) :
     P c i j = 0 := by
   rw [P_eq_vecMulVec]
-  simp [Matrix.vecMulVec_apply, e, Pi.single_apply, hj]
+  simp [Matrix.vecMulVec_apply, e, hj]
 
 /-- Every row of `P c` lies in `span {e 0}`. -/
 theorem P_row_mem_span_e0 (c : Fin 3 → ℂ) (i : Fin 3) :
@@ -261,7 +261,7 @@ theorem rhoMat_zero : rhoMat 0 = fun i => ![e 0, 0, -e 2, -e 2] i := by
 /-- `rhoMat 1` has rows `e 0`, `e 0`, `e 1`, `e 0 + e 1`. -/
 theorem rhoMat_one : rhoMat 1 = fun i => ![e 0, e 0, e 1, e 0 + e 1] i := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [rhoMat, H, Z, e] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [rhoMat, H, Z, e]
 
 /-- `rank A ≤ card s` when the columns of `A` outside `s` vanish. -/
 theorem rank_le_card_of_support_cols {m : ℕ} (A : Matrix (Fin m) (Fin 4) ℂ) (s : Finset (Fin 4))
@@ -288,7 +288,7 @@ theorem rhoMat_one_le_two : (rhoMat 1).rank ≤ 2 := by
   · intro j hj i
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hj
     obtain ⟨hj0, hj1⟩ := hj
-    fin_cases i <;> fin_cases j <;> simp_all [rhoMat, H, Z, e] <;> ring
+    fin_cases i <;> fin_cases j <;> simp_all [rhoMat, H, Z, e]
 
 /-- Row and column selection `0 ↦ a`, `1 ↦ b`. -/
 abbrev pick (a b : Fin 4) : Fin 2 → Fin 4 := ![a, b]
@@ -303,7 +303,7 @@ theorem rhoMat_zero_minor :
 theorem rhoMat_one_minor :
     ((rhoMat 1).submatrix (pick 0 2) (pick 0 1)).det ≠ 0 := by
   rw [Matrix.det_fin_two]
-  simp [Matrix.submatrix, pick, rhoMat, H, Z, e] <;> ring
+  simp [Matrix.submatrix, pick, rhoMat, H, Z, e]
 
 /-- `ρ(0) = 2 = d'`. -/
 theorem rho_zero : rho 0 = 2 := by

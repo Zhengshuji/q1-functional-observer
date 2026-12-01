@@ -29,7 +29,7 @@ structure RawChartPoint {q a d' : ℕ}
 theorem exists_apply_ne_zero {K : Type*} [Zero K] {n : ℕ} {v : Fin n → K}
     (hv : v ≠ 0) : ∃ i, v i ≠ 0 := by
   by_contra h
-  push_neg at h
+  push Not at h
   exact hv (funext h)
 
 /-- Normalize a raw point into the chart `v_{j0}=1`, `(Mv)_l ≠ 0`. -/

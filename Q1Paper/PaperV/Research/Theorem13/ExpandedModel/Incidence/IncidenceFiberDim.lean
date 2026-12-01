@@ -58,7 +58,7 @@ theorem finrank_ker_rowEval {q a : ℕ} {w : Fin a → ℂ} (hw : w ≠ 0) :
     simp [Fintype.card_fin]
   have hdom : Module.finrank ℂ (Fin q → Fin a → ℂ) = q * a := by
     rw [Module.finrank_pi_fintype]
-    simp [Module.finrank_fintype_fun_eq_card, Fintype.card_fin, Finset.sum_const, mul_comm]
+    simp [Module.finrank_fintype_fun_eq_card, Fintype.card_fin, Finset.sum_const]
   have hrn := LinearMap.finrank_range_add_finrank_ker (rowEval (q := q) w)
   have hmul : q * a - q = q * (a - 1) := by
     rw [Nat.mul_sub_left_distrib]

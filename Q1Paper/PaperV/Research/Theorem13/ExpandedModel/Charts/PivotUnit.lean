@@ -29,7 +29,7 @@ theorem pivotSolveUnit_spec {K : Type*} [CommRing K] {a : ℕ} (l : Fin a)
   let S : K := ∑ r ∈ (Finset.univ.erase l), yfree r * w r
   have hu : (↑hw.unit : K) = w l := hw.unit_spec
   have hpivot : pivotSolveUnit l w c hw yfree l * w l = c - S := by
-    simp only [pivotSolveUnit, if_pos]
+    simp only [pivotSolveUnit, ite_eq_left]
     dsimp only [S]
     have hw_eq : w l = (↑hw.unit : K) := hu.symm
     calc (↑(hw.unit)⁻¹ : K) * (c - S) * w l

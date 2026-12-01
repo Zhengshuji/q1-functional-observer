@@ -98,8 +98,8 @@ theorem coeffM_one_zero [DecidableEq n] :
   rw [coeffM_apply, Matrix.one_apply]
   by_cases hij : i = j
   · subst hij
-    rw [if_pos rfl, Polynomial.coeff_one, if_pos rfl, Matrix.one_apply_eq]
-  · rw [if_neg hij, Polynomial.coeff_zero, Matrix.one_apply_ne hij]
+    rw [ite_eq_left rfl, Polynomial.coeff_one, ite_eq_left rfl, Matrix.one_apply_eq]
+  · rw [ite_eq_right hij, Polynomial.coeff_zero, Matrix.one_apply_ne hij]
 
 theorem coeffM_one_succ [DecidableEq n] (k : ℕ) :
     coeffM (1 : Matrix n n K[X]) (k + 1) = 0 := by
@@ -107,8 +107,8 @@ theorem coeffM_one_succ [DecidableEq n] (k : ℕ) :
   rw [coeffM_apply, Matrix.one_apply]
   by_cases hij : i = j
   · subst hij
-    rw [if_pos rfl, Polynomial.coeff_one, if_neg (Nat.succ_ne_zero k), Matrix.zero_apply]
-  · rw [if_neg hij, Polynomial.coeff_zero, Matrix.zero_apply]
+    rw [ite_eq_left rfl, Polynomial.coeff_one, ite_eq_right (Nat.succ_ne_zero k), Matrix.zero_apply]
+  · rw [ite_eq_right hij, Polynomial.coeff_zero, Matrix.zero_apply]
 
 end CoeffCalculus
 

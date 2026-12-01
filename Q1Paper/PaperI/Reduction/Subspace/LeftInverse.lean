@@ -68,7 +68,7 @@ theorem exists_leftInverse {Q : Matrix (Fin q) (Fin ω) K[X]}
 
 omit [IsAlgClosed K] in
 /-- Entries of the rectangular left inverse block have degree at most ω - 1. -/
-theorem natDegree_adjRowInverse_le {q ω : ℕ} (hω : 1 ≤ ω)
+theorem natDegree_adjRowInverse_le {q ω : ℕ} (_hω : 1 ≤ ω)
     (Q : Matrix (Fin q) (Fin ω) K[X]) (hlin : ∀ i j, (Q i j).natDegree ≤ 1)
     (e : Fin ω → Fin q) (i : Fin ω) (j : Fin q) :
     (adjRowInverse e Q i j).natDegree ≤ ω - 1 := by

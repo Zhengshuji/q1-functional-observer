@@ -41,7 +41,7 @@ theorem exists_forall_eval_ne_zero [Fintype ι] (p : ι → MvPolynomial σ K)
     (h : ∀ i, p i ≠ 0) : ∃ v : σ → K, ∀ i, MvPolynomial.eval v (p i) ≠ 0 := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   -- every point kills some member, hence kills the product
   have hprod : (∏ i, p i) = 0 := by
     apply eq_zero_of_forall_eval_eq_zero
@@ -58,7 +58,7 @@ theorem exists_eq_zero_of_forall_exists_eval_eq_zero [Fintype ι] (p : ι → Mv
     (hcov : ∀ v : σ → K, ∃ i, MvPolynomial.eval v (p i) = 0) : ∃ i, p i = 0 := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨v, hv⟩ := exists_forall_eval_ne_zero p hcon
   obtain ⟨i, hi⟩ := hcov v
   exact hv i hi

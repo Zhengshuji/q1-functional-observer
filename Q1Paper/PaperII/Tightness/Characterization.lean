@@ -137,7 +137,7 @@ theorem tMin_eq_of_graph
   have hub : tMin A N L0
       ≤ ↑((finrank ℂ ↥(Q1Subspace.pi1 (W0 A N L0) ⊔ Q1Subspace.pi2 (W0 A N L0)))
         + 1 - finrank ℂ ↥(W0 A N L0)) := by
-    rw [tMin, dif_pos hne]
+    rw [tMin, dite_eq_left hne]
     exact WithTop.coe_le_coe.mpr (by rw [← ht]; exact Nat.sInf_le hmem)
   exact le_antisymm hub (le_tMin_of_lowerBound_max A N L0 hω)
 
@@ -167,13 +167,13 @@ theorem exists_graph_of_tMin_eq
   classical
   have hne : (tMinSet A N L0).Nonempty := by
     by_contra h
-    rw [tMin, dif_neg h] at heq
+    rw [tMin, dite_eq_right h] at heq
     exact WithTop.not_top_le_coe _ (le_of_eq heq)
   obtain ⟨V, hV0, hVT, hVf, hVt⟩ := Nat.sInf_mem hne
   have hsInf : sInf (tMinSet A N L0)
       = finrank ℂ ↥(Q1Subspace.pi1 (W0 A N L0) ⊔ Q1Subspace.pi2 (W0 A N L0))
         + 1 - finrank ℂ ↥(W0 A N L0) := by
-    rw [tMin, dif_pos hne] at heq
+    rw [tMin, dite_eq_left hne] at heq
     exact WithTop.coe_inj.mp heq
   have ht : t (W0 A N L0) V
       = finrank ℂ ↥(Q1Subspace.pi1 (W0 A N L0) ⊔ Q1Subspace.pi2 (W0 A N L0))
@@ -227,7 +227,7 @@ theorem tMin_le_of_feasible
     tMin A N L0 ≤ ((t (W0 A N L0) V : ℕ) : WithTop ℕ) := by
   have hmem := mem_tMinSet A N L0 hV0 hVT hVf
   by_cases hne : (tMinSet A N L0).Nonempty
-  · rw [tMin, dif_pos hne]
+  · rw [tMin, dite_eq_left hne]
     exact WithTop.coe_le_coe.mpr (Nat.sInf_le hmem)
   · exact absurd ⟨_, hmem⟩ hne
 

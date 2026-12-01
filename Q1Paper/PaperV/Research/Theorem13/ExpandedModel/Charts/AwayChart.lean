@@ -60,7 +60,7 @@ theorem awayLift_awayV {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')
       else φ (chartVar ha1 ha (Sum.inr (Sum.inl (vIndexOf j0 (le_trans ha1 ha) j hj)))) := by
   by_cases hj : j = j0
   · simp [awayV, hj]
-  · simp only [awayV, dif_neg hj, awayLift_eq]
+  · simp only [awayV, dite_eq_right hj, awayLift_eq]
 
 /-- `M v` in the `Away` chart field. -/
 noncomputable def awayChartW {q a d' : ℕ} (ha1 : 1 ≤ a) (ha : a ≤ d')

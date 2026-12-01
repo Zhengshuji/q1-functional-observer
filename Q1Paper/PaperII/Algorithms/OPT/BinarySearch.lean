@@ -78,12 +78,12 @@ theorem bisectGo_spec (P : Nat → Bool) :
   | k + 1, lo, hi, h => by
     rw [bisectGo]
     by_cases hlt : lo < hi
-    · rw [if_pos hlt]
+    · rw [ite_eq_left hlt]
       have hw := half_width lo hi hlt
       have hm1 : lo ≤ (lo + hi) / 2 := by omega
       have hm2 : (lo + hi) / 2 + 1 ≤ hi := by omega
       by_cases hp : P ((lo + hi) / 2)
-      · rw [if_pos hp]
+      · rw [ite_eq_left hp]
         obtain ⟨a1, a2, a3, a4⟩ := bisectGo_spec P k lo ((lo + hi) / 2) hm1
         refine ⟨a1, a2, by omega, ?_⟩
         calc (bisectGo P k lo ((lo + hi) / 2)).2 - (bisectGo P k lo ((lo + hi) / 2)).1
@@ -92,7 +92,7 @@ theorem bisectGo_spec (P : Nat → Bool) :
           _ = (hi - lo) / 2 ^ (k + 1) := by
               rw [Nat.div_div_eq_div_mul, pow_succ]
               ring_nf
-      · rw [if_neg hp]
+      · rw [ite_eq_right hp]
         obtain ⟨a1, a2, a3, a4⟩ := bisectGo_spec P k ((lo + hi) / 2 + 1) hi hm2
         refine ⟨by omega, a2, a3, ?_⟩
         calc (bisectGo P k ((lo + hi) / 2 + 1) hi).2 - (bisectGo P k ((lo + hi) / 2 + 1) hi).1
@@ -101,7 +101,7 @@ theorem bisectGo_spec (P : Nat → Bool) :
           _ = (hi - lo) / 2 ^ (k + 1) := by
               rw [Nat.div_div_eq_div_mul, pow_succ]
               ring_nf
-    · rw [if_neg hlt]
+    · rw [ite_eq_right hlt]
       have hle : hi ≤ lo := by omega
       have hEq : hi = lo := le_antisymm hle h
       subst hEq
@@ -136,13 +136,13 @@ theorem bisectGo_invariant (P : Nat → Bool)
   | k + 1, lo, hi, h, hhi, hlo => by
     rw [bisectGo]
     by_cases hlt : lo < hi
-    · rw [if_pos hlt]
+    · rw [ite_eq_left hlt]
       have hm1 : lo ≤ (lo + hi) / 2 := by omega
       have hm2 : (lo + hi) / 2 + 1 ≤ hi := by omega
       by_cases hp : P ((lo + hi) / 2) = true
-      · rw [if_pos hp]
+      · rw [ite_eq_left hp]
         exact bisectGo_invariant P hmono k lo ((lo + hi) / 2) hm1 hp hlo
-      · rw [if_neg hp]
+      · rw [ite_eq_right hp]
         refine bisectGo_invariant P hmono k ((lo + hi) / 2 + 1) hi hm2 hhi ?_
         right
         have hsub : ((lo + hi) / 2 + 1) - 1 = (lo + hi) / 2 := by omega
@@ -150,7 +150,7 @@ theorem bisectGo_invariant (P : Nat → Bool)
         cases hb : P ((lo + hi) / 2) with
         | false => rfl
         | true => exact absurd hb hp
-    · rw [if_neg hlt]
+    · rw [ite_eq_right hlt]
       exact ⟨hhi, hlo⟩
 
 
@@ -254,7 +254,7 @@ noncomputable def decOrderPred {p : ℕ} (C : Matrix (Fin p) (Fin n) ℝ)
 @[simp] theorem decOrderPred_true_iff {p : ℕ} (C : Matrix (Fin p) (Fin n) ℝ)
     (A : Matrix (Fin n) (Fin n) ℝ) (L0 : Matrix (Fin r0) (Fin n) ℝ) (r : ℕ) :
     decOrderPred C A L0 r = true ↔ DecOrder C A L0 r := by
-  simp [decOrderPred, decide_eq_true_iff]
+  simp [decOrderPred]
 
 /-- **The OPT corollary for real designs.**  Bisection on `DecOrder` over `[0, 2ℓ]` returns the
 minimum order over real designs, so `t_min^ℝ` is found with `log2(2ℓ) + 1` calls. -/

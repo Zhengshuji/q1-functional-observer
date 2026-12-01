@@ -280,7 +280,7 @@ Beware: `ChartSpec` has no inhabitant (`chartSpec_empty`), so this statement is
 *vacuous*; the non-vacuous version is
 `theorem1_conditional_params_fixedDeg`. -/
 theorem theorem1_conditional_params (R : ChartSpec) {q n L : ℕ}
-    (hq : 1 ≤ q) (hL : 2 ≤ L) (hqn : q ≤ L) (hn : n ≤ L) :
+    (hq : 1 ≤ q) (hL : 2 ≤ L) (hqn : q ≤ L) (_hn : n ≤ L) :
     ∃ C d : ℕ, 0 < C ∧ 0 < d ∧ R.totalCost q L ≤ C * (L + 1) ^ (d * (q + 1) ^ 2) := by
   obtain ⟨C0, k0, hC0, hk0, hcost⟩ := R.renegar_le
   exact ⟨C0 * 241 ^ k0, 8 * k0 + 1,
@@ -381,7 +381,7 @@ theorem theorem1_bound_params_fixedDeg (R : ChartSpecFixedDeg) {q L C0 k0 : ℕ}
 /-- **Theorem 1, conditional on the repaired (satisfiable) specification.**
 Witnesses `C = C0 * 241^k0`, `d = 8*k0 + 1`. -/
 theorem theorem1_conditional_params_fixedDeg (R : ChartSpecFixedDeg) {q n L : ℕ}
-    (hq : 1 ≤ q) (hL : 2 ≤ L) (hqn : q ≤ L) (hn : n ≤ L) :
+    (hq : 1 ≤ q) (hL : 2 ≤ L) (hqn : q ≤ L) (_hn : n ≤ L) :
     ∃ C d : ℕ, 0 < C ∧ 0 < d ∧ R.totalCost q L ≤ C * (L + 1) ^ (d * (q + 1) ^ 2) := by
   obtain ⟨C0, k0, hC0, hk0, hcost⟩ := R.renegar_le
   exact ⟨C0 * 241 ^ k0, 8 * k0 + 1,
@@ -455,7 +455,7 @@ theorem chartSpecFixedDegInstance_cost_pos :
 `chartSpecFixedDegInstance`: the explicit witnesses are `C = 241 = 1 * 241^1`
 and `d = 9 = 8*1 + 1`. -/
 theorem theorem1_conditional_params_instance {q n L : ℕ}
-    (hq : 1 ≤ q) (hL : 2 ≤ L) (hqn : q ≤ L) (hn : n ≤ L) :
+    (hq : 1 ≤ q) (hL : 2 ≤ L) (hqn : q ≤ L) (_hn : n ≤ L) :
     chartSpecFixedDegInstance.totalCost q L ≤ 241 * (L + 1) ^ (9 * (q + 1) ^ 2) := by
   have h := theorem1_bound_params_fixedDeg (R := chartSpecFixedDegInstance)
     (C0 := 1) (k0 := 1) hq hL hqn ?_
