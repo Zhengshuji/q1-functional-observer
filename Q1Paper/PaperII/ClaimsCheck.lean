@@ -103,6 +103,15 @@ import Q1Paper.PaperII.Appendix.Main
 #check @Q1Paper.PaperII.bisectGo_finds
 #check @Q1Paper.PaperII.tMin_eq_bisectGo
 #check @Q1Paper.PaperII.tMinC_eq_bisectGo
+-- Corollary 5 (OPT(Q)): abstract oracle-level threshold contract
+#check @Q1Paper.PaperII.shiftOracle
+#check @Q1Paper.PaperII.optUpTo
+#check @Q1Paper.PaperII.optUpTo_empty
+#check @Q1Paper.PaperII.optUpTo_eq_top_of_upper_false
+#check @Q1Paper.PaperII.optUpTo_ne_top_of_upper_true
+#check @Q1Paper.PaperII.optUpTo_spec
+#check @Q1Paper.PaperII.optUpTo_eq_top_iff
+
 #check @Q1Paper.PaperII.appendix_pencil_kernel
 
 -- FIND witness lifting
