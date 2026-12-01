@@ -28,7 +28,7 @@ namespace Q1Paper.PaperV
 /-- **Theorem 4, family form.** For a finite family of nonzero polynomials over an algebraically
 closed field, the gcd of the family is a unit iff the family has no common root. -/
 theorem isUnit_gcd_iff_no_common_root {K : Type*} [Field K] [IsAlgClosed K]
-    {ι : Type*} (s : Finset ι) (f : ι → Polynomial K) (hne : ∀ i ∈ s, f i ≠ 0) :
+    {ι : Type*} (s : Finset ι) (f : ι → Polynomial K) (_hne : ∀ i ∈ s, f i ≠ 0) :
     IsUnit (s.gcd f) ↔ ∀ x : K, ¬ ∀ i ∈ s, (f i).IsRoot x := by
   constructor
   · rintro hg x hx

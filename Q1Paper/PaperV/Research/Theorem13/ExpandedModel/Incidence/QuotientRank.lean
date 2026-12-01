@@ -253,8 +253,8 @@ theorem range_coeffMap :
     rw [Finset.sum_eq_single i (fun b _ hb => by simp [Pi.single_eq_of_ne hb]) (by simp)]
     simp
 
-/-- **Dimension of the kernel of `M`**: `finrank (ker M) = q - r`. -/
 omit [FiniteDimensional ℂ V] in
+/-- **Dimension of the kernel of `M`**: `finrank (ker M) = q - r`. -/
 theorem finrank_ker_coeffMap :
     Module.finrank ℂ ↥(LinearMap.ker (coeffMap S q p)) =
       q - Module.finrank ℂ ↥(Submodule.span ℂ (Set.range fun i => Submodule.mkQ S (p i))) := by
