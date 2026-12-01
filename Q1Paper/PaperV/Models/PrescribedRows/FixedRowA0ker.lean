@@ -82,7 +82,7 @@ theorem mem_A0ker_iff_finrank_lt (P0 : ℂ → Matrix (Fin r0) (Fin d') ℂ)
     α ∈ A0ker P0 X B0 M ↔ Module.finrank ℂ (A0kerLM P0 X B0 M α).range < d' := by
   rw [mem_A0ker_iff_ne_bot]
   have hsum := LinearMap.finrank_range_add_finrank_ker (A0kerLM P0 X B0 M α)
-  have hd : Module.finrank ℂ (Fin d' → ℂ) = d' := Module.finrank_fin_fun
+  have hd : Module.finrank ℂ (Fin d' → ℂ) = d' := by simp
   rw [hd] at hsum
   constructor
   · intro hne
