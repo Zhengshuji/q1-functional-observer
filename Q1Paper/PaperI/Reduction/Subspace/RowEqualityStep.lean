@@ -25,7 +25,7 @@ omit [Fintype m] in
 theorem mulVecLin_neg (M : Matrix m n K) :
     Matrix.mulVecLin (-M) = -Matrix.mulVecLin M := by
   ext v
-  simp [ ]
+  simp
 
 omit [Fintype m] in
 /-- Negating a matrix does not change its rank. -/

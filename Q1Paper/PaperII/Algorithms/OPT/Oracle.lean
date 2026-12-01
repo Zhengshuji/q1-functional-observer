@@ -106,7 +106,7 @@ theorem optUpTo_eq_top_iff {P : ℕ → Prop} (O : DecisionOracle P)
     (hmono : ∀ a b : ℕ, a ≤ b → O.run a = true → O.run b = true) {r0 Q M : ℕ} :
     optUpTo O.run r0 Q M = ⊤ ↔ Q < r0 ∨ ∀ t ≤ min (Q - r0) M, ¬ P t := by
   by_cases hQ : Q < r0
-  · simp [ hQ]
+  · simp [hQ]
   · constructor
     · intro htop
       refine Or.inr ?_

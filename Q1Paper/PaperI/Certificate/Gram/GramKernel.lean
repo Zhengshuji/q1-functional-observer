@@ -96,7 +96,7 @@ theorem gramKernelEval_eq_double_sum {q ℓ : ℕ} (ω : ℕ) (P : Matrix (Fin q
 theorem gramKernelEval_eq_zero_of_lt {q ℓ : ℕ} (ω : ℕ) (P : Matrix (Fin q) (Fin ℓ) K[X])
     (lam mu : K) (h : ℓ < ω) : gramKernelEval ω P lam mu = 0 := by
   classical
-  haveI : IsEmpty (Set.powersetCard (Fin ℓ) ω) :=
+  have : IsEmpty (Set.powersetCard (Fin ℓ) ω) :=
     ⟨fun J => by
       have h1 : (J : Finset (Fin ℓ)).card ≤ ℓ := by
         simpa using Finset.card_le_univ (J : Finset (Fin ℓ))

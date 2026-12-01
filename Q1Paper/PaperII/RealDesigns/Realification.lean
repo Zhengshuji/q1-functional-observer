@@ -525,8 +525,7 @@ theorem finrank_UC {k : ℕ} (U : Submodule ℝ (Fin k → ℝ)) :
     · intro x hx
       have hrepr := B.sum_repr (⟨x, hx⟩ : ↥U)
       have hco := congrArg (fun y : ↥U => (y : Fin k → ℝ)) hrepr
-      simp only [Submodule.coe_sum, Submodule.coe_smul,
-         ] at hco
+      simp only [Submodule.coe_sum, Submodule.coe_smul] at hco
       rw [show x = ∑ i, (B.repr ⟨x, hx⟩) i • (B i : Fin k → ℝ) from hco.symm]
       refine Submodule.sum_mem _ (fun i _ => ?_)
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
