@@ -23,8 +23,8 @@ namespace Q1Paper.PaperV
 
 variable {K : Type*} [Field K] [IsAlgClosed K]
 
-/-- Specialising the embedded copy of `g ∈ K[λ]` gives `g` back. -/
 omit [IsAlgClosed K] in
+/-- Specialising the embedded copy of `g ∈ K[λ]` gives `g` back. -/
 theorem map_evalRingHom_map_C (g : Polynomial K) (t₀ : K) :
     Polynomial.map (Polynomial.evalRingHom t₀) (Polynomial.map Polynomial.C g) = g := by
   rw [Polynomial.map_map]

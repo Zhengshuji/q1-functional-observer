@@ -36,8 +36,8 @@ theorem rowSpan_le_range (M : Matrix n m K) :
   funext j
   simp [Matrix.vecMulLinear, Matrix.vecMul]
 
-/-- 行映射的像在行空间里。 -/
 omit [DecidableEq n] in
+/-- 行映射的像在行空间里。 -/
 theorem range_le_rowSpan (M : Matrix n m K) :
     LinearMap.range (Matrix.vecMulLinear M) ≤ rowSpan M := by
   rintro _ ⟨u, rfl⟩
