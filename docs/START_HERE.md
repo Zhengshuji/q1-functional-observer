@@ -27,7 +27,9 @@ Papers III and IV are not in this repository.
 
 1. This file.
 2. `docs/architecture/RESEARCH_MAP.md` — what each paper solves, and the relation between them.
-3. `docs/architecture/FORMALIZATION_SCOPE.md` — which result is `Formal`, `Partial`, `Conditional`,
+3. `docs/PAPER_SERIES_SCOPE.md` — the series' dependency map, the assumption matrix (which paper
+   needs `rank[C;L_0] = p + r_0`, which one separates the two fibre models), and the bilingual ledger.
+4. `docs/architecture/FORMALIZATION_SCOPE.md` — which result is `Formal`, `Partial`, `Conditional`,
    `Paper-only`, `Research` or `Computational`.
 4. `docs/architecture/ALGORITHM_IMPLEMENTATION_STATUS.md` — which algorithm has a runnable program,
    and which only has a paper proof or a Lean skeleton.

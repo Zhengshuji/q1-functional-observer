@@ -116,6 +116,7 @@ Each document has one job and says so where it is listed:
 | document | job |
 |---|---|
 | `docs/START_HERE.md` | the reading entry point, and what is *not* established |
+| `docs/PAPER_SERIES_SCOPE.md` | the series: questions, dependencies, assumption matrix, bilingual ledger |
 | `docs/architecture/RESEARCH_MAP.md` | what each paper solves, and how they relate |
 | `docs/architecture/PAPER_DEPENDENCIES.md` | mathematical dependencies versus Lean imports |
 | `docs/architecture/MATHEMATICAL_NOTATION.md` | the global symbols, and where they appear |
