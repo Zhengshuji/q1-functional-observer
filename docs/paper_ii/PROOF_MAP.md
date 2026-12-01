@@ -94,7 +94,7 @@ specification `DECℂ`.  The bridge between them is the real-compression lemma
 | Prop 3 over the real designs | `tMinC_eq_iff_real_graph`, with `tMinC_le_of_graph_real`, `tMinC_eq_of_real_graph` and `exists_real_graph_of_tMinC_eq`; the bridges are `exists_design_of_pairRowSpace`, `WR_eq_span_phiPair_WRreal`, `graphExt_span_phiPair`, `finrank_span_phiPair`, the projection commutations, the real points `re_im_mem_of_mem_span`/`mem_of_phi_mem_span` and `isFeasible_real_of_span_phiPair` |
 | Theorem 4, the construction part | `claim4_converse` plus the real sandwich converse `exists_design_of_pairRowSpace` (recovering the design from a given `W`) |
 | Prop 1 for real designs (`2ℓ`, spectral bound, `t_min ≤ t_min^ℝ`) | `tMinC_le_two_ell`, `le_tMinC_of_lowerBound`, `tMin_le_tMinC` |
-| Corollary 5 (OPT) | **partial**: `tMin_eq_bisectGo` and `tMinC_eq_bisectGo` prove the feasible branches; `Oracle.lean` adds the generic `Q)-truncated threshold contract, including the `+∞` branch, for a supplied `DecisionOracle`. Still missing: its full identification with the paper's `tMin`/`tMinC) specification and a concrete executable DEC backend |
+| Corollary 5 (OPT) | **partial**: `tMin_eq_bisectGo` and `tMinC_eq_bisectGo` prove the feasible branches; `Oracle.lean` adds the generic `Q`-truncated threshold contract, including the `+∞` branch, for a supplied `DecisionOracle`. Still missing: its full identification with the paper's `tMin`/`tMinC` specification and a concrete executable DEC backend |
 | Prop 2's non-degeneracy `ω > 0` | `omega_pos_of_nonzero` under `W₀ ≠ 0`, which is exactly the hypothesis added to Prop 3 in the paper |
 
 ## Verification
