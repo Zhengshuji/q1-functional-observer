@@ -140,13 +140,21 @@ PAPER_ITEMS = [
     ("cor:opt", "Corollary 5 (OPT) for real designs, feasible branch",
      "bisection on the DecOrder predicate over [0, 2 ell] returns t_min^R",
      ["Q1Paper.PaperII.tMinC_eq_bisectGo"], "partial"),
+    ("cor:opt", "Corollary 5 (OPT), abstract oracle contract",
+     "for a correct monotone `DecisionOracle`, `optUpTo` returns `⊤` iff the threshold is empty or "
+     "no feasible `t` lies in `[0, min (Q - r0) M]`; otherwise it returns the least feasible order",
+     ["Q1Paper.PaperII.shiftOracle", "Q1Paper.PaperII.optUpTo",
+      "Q1Paper.PaperII.optUpTo_empty", "Q1Paper.PaperII.optUpTo_eq_top_of_upper_false",
+      "Q1Paper.PaperII.optUpTo_ne_top_of_upper_true", "Q1Paper.PaperII.optUpTo_spec",
+      "Q1Paper.PaperII.optUpTo_eq_top_iff"], "partial"),
 ]
 
 NOT_FORMALISED = [
     ("thm:interface", "the executable search",
-     "the bisection itself is formalised as the computable `bisectGo`, with its invariant, its "
-     "termination and the call count; what is missing is an executable DEC oracle "
-     "(`decOrderPred` is `noncomputable`), the threshold parameter `Q`, and the `+infinity` branch"),
+     "the bisection and the abstract `OPT(Q)` contract, including the `+infinity` branch, are "
+     "formalised for a supplied `DecisionOracle` in `Algorithms/OPT/Oracle.lean`; what remains is "
+     "a concrete executable DEC oracle (`decOrderPred` is `noncomputable`) and a costed end-to-end "
+     "backend for the bit-complexity bound"),
     ("cor:find", "exact sampling and its bit-complexity analysis",
      "the chart data and feasibility certificate come from Paper I; the exact sampling backend "
      "and its bit-complexity analysis are cited from the literature, not formalised"),

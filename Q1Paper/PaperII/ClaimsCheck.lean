@@ -6,7 +6,7 @@ this build instead of silently invalidating the claims table.
 -/
 
 import Q1Paper.PaperII.MainTheorems
-import Q1Paper.PaperII.Algorithms.OPT.BinarySearch
+import Q1Paper.PaperII.Algorithms.OPT.Oracle
 import Q1Paper.PaperII.Appendix.Main
 
 -- §II  Standing results (from Paper I, reused)

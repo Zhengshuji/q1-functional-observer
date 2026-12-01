@@ -51,7 +51,7 @@
 | Proposition 2 谱下界 $a+1\le s_0+t$ | Formal | `CLAIMS.md` literal |
 | Proposition 3 紧性（含实设计的图与桥） | Formal | `CLAIMS.md` literal |
 | Theorem 4 的序半与调用次数算术 | Formal | `CLAIMS.md` literal |
-| Corollary 5（`OPT` 的二分） | Partial | `CLAIMS.md` 标 `partial`：只证可行分支，无 $+\infty$ 分支，无可执行判定过程 |
+| Corollary 5（`OPT(Q)`） | Partial | `BinarySearch.lean` 形式化二分与调用次数；`Oracle.lean` 对给定 `DecisionOracle` 形式化阈值 `Q` 与 $+\infty$ 分支。仍缺可执行 DEC oracle（`decOrderPred` 为 `noncomputable`）及 oracle 成本到端到端位复杂度的连接 |
 | `FIND` 的提升引理（广义逆、chart 行提升、公共分母） | Partial | `CLAIMS.md` grade=ingredient |
 | 精确采样及其位复杂度分析 | Paper-only | `CLAIMS.md` "Not formalised"：引用文献，未形式化 |
 | 搜索算法本身（`thm:interface` 的构造部分） | Paper-only | 同上 |

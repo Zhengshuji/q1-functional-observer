@@ -39,12 +39,13 @@ the linear-map/submodule version; *ingredient* = one step of a proof.
 | **Theorem 4 (the arithmetic of the call count)** (`thm:interface`) | log2 N + 1 halvings empty an interval of N candidates, so bisection over min(r, 2 ell) candidates makes O(log(ell+2)) calls | `Q1Paper.PaperII.lt_two_pow_log2_succ`, `Q1Paper.PaperII.div_two_pow_log2_succ_eq_zero`, `Q1Paper.PaperII.bisect_steps_le`, `Q1Paper.PaperII.log2_mono_le`, `Q1Paper.PaperII.half_width`, `Q1Paper.PaperII.bisectGo`, `Q1Paper.PaperII.bisectGo_spec`, `Q1Paper.PaperII.bisectGo_collapses`, `Q1Paper.PaperII.bisectGo_invariant`, `Q1Paper.PaperII.bisectGo_finds` | literal |
 | **Corollary 5 (OPT), feasible branch** (`cor:opt`) | bisection on the DEC predicate over [0, 2 ell] returns t_min: log2(2 ell) + 1 calls | `Q1Paper.PaperII.tMin_eq_bisectGo` | partial |
 | **Corollary 5 (OPT) for real designs, feasible branch** (`cor:opt`) | bisection on the DecOrder predicate over [0, 2 ell] returns t_min^R | `Q1Paper.PaperII.tMinC_eq_bisectGo` | partial |
+| **Corollary 5 (OPT), abstract oracle contract** (`cor:opt`) | for a correct monotone `DecisionOracle`, `optUpTo` returns `⊤` iff the threshold is empty or no feasible `t` lies in `[0, min (Q - r0) M]`; otherwise it returns the least feasible order | `Q1Paper.PaperII.shiftOracle`, `Q1Paper.PaperII.optUpTo`, `Q1Paper.PaperII.optUpTo_empty`, `Q1Paper.PaperII.optUpTo_eq_top_of_upper_false`, `Q1Paper.PaperII.optUpTo_ne_top_of_upper_true`, `Q1Paper.PaperII.optUpTo_spec`, `Q1Paper.PaperII.optUpTo_eq_top_iff` | partial |
 
 ## Not formalised
 
 | paper item | what is missing |
 |---|---|
-| **the executable search** (`thm:interface`) | the bisection itself is formalised as the computable `bisectGo`, with its invariant, its termination and the call count; what is missing is an executable DEC oracle (`decOrderPred` is `noncomputable`), the threshold parameter `Q`, and the `+infinity` branch |
+| **the executable search** (`thm:interface`) | the bisection and the abstract `OPT(Q)` contract, including the `+infinity` branch, are formalised for a supplied `DecisionOracle` in `Algorithms/OPT/Oracle.lean`; what remains is a concrete executable DEC oracle (`decOrderPred` is `noncomputable`) and a costed end-to-end backend for the bit-complexity bound |
 | **exact sampling and its bit-complexity analysis** (`cor:find`) | the chart data and feasibility certificate come from Paper I; the exact sampling backend and its bit-complexity analysis are cited from the literature, not formalised |
 | **the appendix instance (q_min = 4)** (`app:example`) | the full certificate is the Python layer (verification/tests/paper_ii/published_example.py); PaperII/Appendix.lean re-checks in Lean that the pencil at lambda = 0 is singular (appendix_pencil_kernel) |
 
