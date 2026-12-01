@@ -45,7 +45,7 @@ the linear-map/submodule version; *ingredient* = one step of a proof.
 
 | paper item | what is missing |
 |---|---|
-| **the executable search** (`thm:interface`) | the bisection and the abstract `OPT(Q)` contract, including the `+infinity` branch, are formalised for a supplied `DecisionOracle` in `Algorithms/OPT/Oracle.lean`; what remains is a concrete executable DEC oracle (`decOrderPred` is `noncomputable`) and a costed end-to-end backend for the bit-complexity bound |
+| **the executable search** (`thm:interface`) | the bisection and the generic `OPT(Q)` contract, including the abstract `+infinity` branch, are formalised for a supplied `DecisionOracle` in `Algorithms/OPT/Oracle.lean`; what remains is a concrete executable DEC oracle (`decOrderPred` is `noncomputable`), the bridge from this generic contract to the paper's `tMin`/`tMinC` statements, and a costed end-to-end backend for the bit-complexity bound |
 | **exact sampling and its bit-complexity analysis** (`cor:find`) | the chart data and feasibility certificate come from Paper I; the exact sampling backend and its bit-complexity analysis are cited from the literature, not formalised |
 | **the appendix instance (q_min = 4)** (`app:example`) | the full certificate is the Python layer (verification/tests/paper_ii/published_example.py); PaperII/Appendix.lean re-checks in Lean that the pencil at lambda = 0 is singular (appendix_pencil_kernel) |
 

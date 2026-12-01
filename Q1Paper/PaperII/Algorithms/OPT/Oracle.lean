@@ -18,11 +18,12 @@ therefore built at `fun t => DecOrder C A L0 (r0 + t)`; `shiftOracle` below does
 conversion, so `DecisionOracle (DecOrder C A L0)` can be reused without silently reading `t` as an
 order.
 
-Scope of what is proved here.  `optUpTo` is a definition; the four theorems below settle its branch
-structure and its witness — empty threshold, rejected upper end, accepted upper end, and the
-least-feasible-point specification.  What is *not* here: an executable decision backend (the oracle
-is a hypothesis), the `+∞`-vs-`tMin` contract phrased in terms of `tMinC`, and the constant in the
-call count.  Those belong to a `Threshold` module.
+Scope of what is proved here.  The theorems below establish the branch behaviour of `optUpTo`,
+the least-feasible-point specification, and the abstract `+∞` contract:
+`optUpTo_eq_top_iff` says that the result is `⊤` exactly when the window is empty or contains no
+feasible index.  What is *not* here: a concrete executable DEC oracle (the oracle is a hypothesis),
+the bridge identifying this generic `OPT(Q)` result with the paper's `tMin`/`tMinC` statements
+in the full design setting, and a costed end-to-end implementation.
 -/
 
 namespace Q1Paper.PaperII

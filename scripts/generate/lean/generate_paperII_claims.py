@@ -151,10 +151,11 @@ PAPER_ITEMS = [
 
 NOT_FORMALISED = [
     ("thm:interface", "the executable search",
-     "the bisection and the abstract `OPT(Q)` contract, including the `+infinity` branch, are "
+     "the bisection and the generic `OPT(Q)` contract, including the abstract `+infinity` branch, are "
      "formalised for a supplied `DecisionOracle` in `Algorithms/OPT/Oracle.lean`; what remains is "
-     "a concrete executable DEC oracle (`decOrderPred` is `noncomputable`) and a costed end-to-end "
-     "backend for the bit-complexity bound"),
+     "a concrete executable DEC oracle (`decOrderPred` is `noncomputable`), the bridge from this "
+     "generic contract to the paper's `tMin`/`tMinC` statements, and a costed end-to-end backend "
+     "for the bit-complexity bound"),
     ("cor:find", "exact sampling and its bit-complexity analysis",
      "the chart data and feasibility certificate come from Paper I; the exact sampling backend "
      "and its bit-complexity analysis are cited from the literature, not formalised"),

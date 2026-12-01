@@ -86,9 +86,10 @@ packaging of Proposition 3 and the real-design form of its tightness criterion).
   `Q1Paper.PaperII.exists_least_of_monotone`.  The `O(log(ℓ+2))` call count is formalised by
   `bisectGo` and its `Nat.log2(N)+1` halving bound in `Algorithms/OPT/BinarySearch.lean`.
 * **Corollary 5, abstract `OPT(Q)` contract**: `DecisionOracle`, `shiftOracle`, `optUpTo`,
-  `optUpTo_spec`, and `optUpTo_eq_top_iff` formalise the threshold and `+∞` branch for a
-  supplied correct monotone oracle (`Algorithms/OPT/Oracle.lean`).  The concrete DEC oracle
-  remains noncomputable.
+  `optUpTo_spec`, and `optUpTo_eq_top_iff` formalise the generic threshold and `+∞) branch
+  for a supplied correct monotone oracle (`Algorithms/OPT/Oracle.lean`).  This is not yet the
+  full paper-level identification with `tMin`/`tMinC); the concrete DEC oracle remains
+  noncomputable, and no costed backend is connected.
 -/
 
 /-! ## §III The spectral lower bound
