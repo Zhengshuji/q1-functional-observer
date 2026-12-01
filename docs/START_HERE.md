@@ -80,7 +80,8 @@ The formalisation is not a machine-checked copy of the papers, and the differenc
   `verification/README.md` labels it as such.
 * **Paper V's fixed-row model.**  Theorem 28's fixed-row fibre (nonemptiness, coset form and
   dimension) is formalised in `FixedRowFibre.lean` / `FixedRowFibreDim.lean`.  Theorem 29's
-  `A₀^ker` kernel/non-injectivity characterisation is formalised in `FixedRowA0ker.lean`.
+  `A₀^ker` kernel/non-injectivity characterisation and the linear-map rank-drop form
+  (`finrank range < d'`) are formalised in `FixedRowA0ker.lean`.
   The incidence-dimension bound and the fixed spectral-factor conclusion of Theorem 29 remain
   paper-level; the fixed-row result is therefore partial, not complete.
 * **Research code.**  `Q1Paper/PaperV/Research/` compiles and contains real lemmas, but it is not in

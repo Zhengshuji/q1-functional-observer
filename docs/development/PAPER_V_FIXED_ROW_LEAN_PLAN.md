@@ -38,9 +38,10 @@ L1 的核心（`A0ker` 的核非平凡／映射非单射刻画）已在 `FixedRo
 
 - `FixedRow.lean` 定义 `fixedP0red`、`A0ker`、`UniformBad` 与退化分支；
 - `FixedRowA0ker.lean` 定义堆叠线性映射 `A0kerLM`，并证明
-  `mem_A0ker_iff_ne_bot` 与 `mem_A0ker_iff_not_injective`；
-- 仍缺：把核非平凡改写为论文中的秩亏形式、`B0`/`A0ker` 的代数闭性，以及
-  `A0ker=\mathbb A^1` 或有限集的二分；
+  `mem_A0ker_iff_ne_bot`、`mem_A0ker_iff_not_injective` 与
+  `mem_A0ker_iff_finrank_lt`（线性映射的像维数小于列数）；
+- 仍缺：把该线性映射秩亏显式桥接到论文堆叠块矩阵的 `Matrix.rank` 记号、
+  `B0`/`A0ker` 的代数闭性，以及 `A0ker=\mathbb A^1` 或有限集的二分；
 - 验收：补齐秩形式桥接与闭性声明；二分可作为后续独立目标。
 
 ### L2：固定行 incidence 维数（关键瓶颈）
@@ -71,7 +72,7 @@ L1 的核心（`A0ker` 的核非平凡／映射非单射刻画）已在 `FixedRo
 ```
 L0 固定行纤维与维数（已完成）
    ↓
-L1 A0ker 核刻画（核心已完成）→ 秩形式与闭性（待做）
+L1 A0ker 核／线性映射秩亏刻画（已完成）→ 矩阵秩桥接与闭性（待做）
    ↓
 L2 incidence 维数（关键瓶颈）
    ↓
@@ -85,7 +86,7 @@ L4 集成/审计（L0/L1 核心已完成）
 
 ## 4. 现实边界
 
-- L0 已完成；L1 的核刻画已完成，秩形式与闭性仍属可行的线性代数／代数几何前置工作；
+- L0 已完成；L1 的核与线性映射秩亏刻画已完成；矩阵秩桥接与闭性仍属可行的线性代数／代数几何前置工作；
 - L2 需要代数几何维数；当前仓库的 all-free 版本也只做到“图表覆盖 + 消去多项式非零”，
   尚未做“在 Z 上消失”；固定行 L2 不会更简单；
 - 因此计划允许两种交付：
@@ -97,7 +98,7 @@ L4 集成/审计（L0/L1 核心已完成）
 
 - 每个阶段：`lake env lean` 0 error、axioms 仅 `propext/Classical.choice/Quot.sound`；
 - L0：已完成；固定行纤维的 mem/coset/dim 声明已审计；
-- L1：核非平凡／非单射已完成；秩形式与闭性仍待补；
+- L1：核非平凡／非单射及线性映射秩亏形式已完成；矩阵秩桥接与闭性仍待补；
 - L2：明确的维数定理或明确的 paper-only 标记；
 - L3：固定谱因子声明；
 - 文档：`PAPER_V_GUIDE`/`PAPER_V_THEOREM13_SPEC` 同步状态，不夸大。
