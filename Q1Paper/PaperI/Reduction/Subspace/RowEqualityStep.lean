@@ -20,8 +20,8 @@ open Module
 variable {K : Type*} [Field K]
   {m n : Type*} [Fintype m] [Fintype n]
 
-/-- Negating a matrix does not change the range of its column map. -/
 omit [Fintype m] in
+/-- Negating a matrix does not change the range of its column map. -/
 theorem mulVecLin_neg (M : Matrix m n K) :
     Matrix.mulVecLin (-M) = -Matrix.mulVecLin M := by
   ext v
