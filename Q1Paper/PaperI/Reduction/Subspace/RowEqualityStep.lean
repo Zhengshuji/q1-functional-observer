@@ -33,6 +33,7 @@ theorem matrixRank_neg (M : Matrix m n K) : matrixRank (-M) = matrixRank M := by
   unfold matrixRank
   rw [mulVecLin_neg, LinearMap.range_neg]
 
+omit [Fintype m] in
 /-- At `z = 0` the spectral condition reads `rank H_A = rank H`. -/
 theorem rank_of_spectralCondition (H H_A : Matrix m n K)
     (h : SpectralCondition H H_A) : Matrix.rank H_A = Matrix.rank H := by

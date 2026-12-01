@@ -148,6 +148,7 @@ lemma bord_self (A : Matrix (Fin n) (Fin n) K) (k : ℕ) (hk : k < n) :
 
 /-! ## 3.  Transport of `Fin k ⊕ Fin m` determinants to the `Fin (k+m)` shape -/
 
+omit [NeZero n] in
 /-- `Sum.elim f (fun _ => a)` composed with `finSumFinEquiv.symm` is `snocIdx f a`. -/
 lemma elim_comp_symm_one {k : ℕ} (f : Fin k → Fin n) (a : Fin n) (t : Fin (k + 1)) :
     Sum.elim f (fun _ : Fin 1 => a) (finSumFinEquiv.symm t) = snocIdx f a t := by
@@ -164,6 +165,7 @@ lemma elim_comp_symm_one {k : ℕ} (f : Fin k → Fin n) (a : Fin n) (t : Fin (k
     rw [hc, snocIdx_ge _ _ _ h]
     rfl
 
+omit [NeZero n] in
 /-- The two-extra-indices version: `Sum.elim f (Fin.cases p q)` composed with
 `finSumFinEquiv.symm` is `snocIdx (snocIdx f p) q`. -/
 lemma elim_comp_symm_two {k : ℕ} (f : Fin k → Fin n) (p q : Fin n) (t : Fin (k + 2)) :

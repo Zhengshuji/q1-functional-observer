@@ -125,14 +125,14 @@ theorem ker_fromRows_eq_map {m p n k : Type*}
       have hmul : (L * N).mulVec w = L.mulVec (N.mulVec w) := by
         have h := congrArg (fun g : (k → K) →ₗ[K] (m → K) => g w)
           (Matrix.mulVecLin_mul (M := L) (N := N))
-        simp
+        simpa using h
       rw [hmul, hw', hL]
     · show N.mulVecLin w = v
-      simp [Matrix.mulVecLin_apply]
+      exact hw'
   · intro hv
     obtain ⟨w, hwker, hwv⟩ := Submodule.mem_map.mp hv
     have hwv' : N.mulVec w = v := by
-      simpa [Matrix.mulVecLin_apply] using hwv
+      simpa using hwv
     have hLN : (L * N).mulVec w = 0 := hwker
     have hmul : (L * N).mulVec w = L.mulVec (N.mulVec w) := by
       have h := congrArg (fun g : (k → K) →ₗ[K] (m → K) => g w)
