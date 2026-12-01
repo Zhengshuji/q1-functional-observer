@@ -27,7 +27,7 @@ From the project root (`~/WorkSpace/lean4/Q1Paper`, toolchain `leanprover/lean4:
 
 ## Axiom policy
 
-Only `propext`, `Classical.choice` and `Quot.sound` are allowed.  Of the 194 audited declarations
+Only `propext`, `Classical.choice` and `Quot.sound` are allowed.  Of the 195 audited declarations
 one (`bisectGo`, a computable definition) depends on nothing at all, and every other one depends
 only on that three-axiom set; any declaration outside the policy fails `checks/lean/check_axiom_audit.py`.
 (The exact split is whatever the audit log prints — do not hard-code it here, it drifts.)

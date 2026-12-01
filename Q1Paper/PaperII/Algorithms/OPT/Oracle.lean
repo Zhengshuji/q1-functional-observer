@@ -98,4 +98,28 @@ theorem optUpTo_spec {run : ℕ → Bool}
       · rw [if_pos hr]
     · exact Or.inl (by rw [if_neg hr])
 
+/-- **The `+∞` contract.**  For a correct oracle on a monotone predicate, `OPT(Q)` answers `⊤`
+exactly when the threshold is empty or no `t` in the window satisfies the predicate.  In the paper's
+terms the predicate is `fun t => DEC (r0 + t)`, obtained from an oracle on orders by `shiftOracle`;
+this theorem is where "`⊤` means no admissible order up to `Q`" is proved. -/
+theorem optUpTo_eq_top_iff {P : ℕ → Prop} (O : DecisionOracle P)
+    (hmono : ∀ a b : ℕ, a ≤ b → O.run a = true → O.run b = true) {r0 Q M : ℕ} :
+    optUpTo O.run r0 Q M = ⊤ ↔ Q < r0 ∨ ∀ t ≤ min (Q - r0) M, ¬ P t := by
+  by_cases hQ : Q < r0
+  · simp [optUpTo_empty hQ, hQ]
+  · constructor
+    · intro htop
+      refine Or.inr ?_
+      intro t ht hPt
+      exact optUpTo_ne_top_of_upper_true hQ (hmono t _ ht ((O.correct t).mpr hPt)) htop
+    · intro h
+      rcases h with hlt | hnone
+      · exact absurd hlt hQ
+      · have hfalse : O.run (min (Q - r0) M) = false := by
+          cases hb : O.run (min (Q - r0) M) with
+          | false => rfl
+          | true =>
+            exact absurd ((O.correct (min (Q - r0) M)).mp hb) (hnone _ le_rfl)
+        exact optUpTo_eq_top_of_upper_false hQ hfalse
+
 end Q1Paper.PaperII

@@ -63,6 +63,7 @@ import Q1Paper.PaperII.Tightness.GraphExtraction.Main
 #print axioms Q1Paper.PaperII.optUpTo_eq_top_of_upper_false
 #print axioms Q1Paper.PaperII.optUpTo_ne_top_of_upper_true
 #print axioms Q1Paper.PaperII.optUpTo_spec
+#print axioms Q1Paper.PaperII.optUpTo_eq_top_iff
 
 -- Appendix/Main.lean
 #print axioms Q1Paper.PaperII.appendixPencil0
