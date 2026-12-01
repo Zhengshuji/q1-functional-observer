@@ -140,7 +140,7 @@ CI.
 | Theorem 28 (fixed-row fibre): prescribed block fixed, free block a product of `r` cosets
 | `fixedRowFibre`, `mem_fixedRowFibre`, `fixedRowFibre_nonempty_iff`, `fixedRowFibre_nonempty_iff_sup`, `fixedRowFibre_eq_coset` | `PrescribedRows/FixedRowFibre.lean` |
 | Theorem 28 (dimension `r·a`) | `fixedRowDir`, `mem_fixedRowDir`, `fixedRowDirEquiv`, `finrank_fixedRowDir` | `PrescribedRows/FixedRowFibreDim.lean` |
-| Theorem 29, `A₀^ker` layer: `α ∈ A₀^ker` iff the stacked pencil map has a nontrivial kernel (equivalently, is not injective, or has `finrank range < d'`) | `A0kerLM`, `A0kerLM_apply`, `mem_A0ker_iff_ne_bot`, `mem_A0ker_iff_not_injective` | `PrescribedRows/FixedRowA0ker.lean` |
+| Theorem 29, `A₀^ker` layer: `α ∈ A₀^ker` iff the stacked pencil map has a nontrivial kernel (equivalently, is not injective, or has `finrank range < d'`) | `A0kerLM`, `A0kerLM_apply`, `mem_A0ker_iff_ne_bot`, `mem_A0ker_iff_not_injective`, `mem_A0ker_iff_finrank_lt` | `PrescribedRows/FixedRowA0ker.lean` |
 | Lemma 5 (specialisation), Corollary 10 | `natDegree_map_eval_of_leadingCoeff_const`, `map_dvd_of_dvd`, `specialized_common_factor` | `Specialize.lean` |
 | Thm 4's leading-coefficient step | `coeff_one_C_mul_X_sub_C`, `natDegree_C_mul_X_sub_C_le`, `coeff_det_smul_sub_X`, `coeff_det_smul_sub_X_ne_zero` | `LeadingCoeff.lean` |
 | Thm 4's algebraic core (gcd ↔ no common root) | `gcd_ne_zero`, `exists_root_of_not_isUnit`, `isCoprime_iff_no_common_root`, `gcd_eq_one_iff_no_common_root`, `exists_common_root_of_not_isUnit` | `GcdRoot.lean` |
