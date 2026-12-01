@@ -17,12 +17,15 @@ namespace Q1Subspace
 open Module
 
 variable {K : Type*} [Field K]
-  {n m n0 r : Type*} [Fintype n] [Fintype m] [Fintype n0] [Fintype r]
-  [DecidableEq n] [DecidableEq n0]
+variable {n m n0 r : Type*}
 
 /-- 行空间：`M` 的各行张成的子空间。 -/
 def rowSpan (M : Matrix n m K) : Submodule K (m → K) :=
   Submodule.span K (Set.range (fun i : n => M i))
+
+section VecMul
+
+variable [Fintype n] [DecidableEq n]
 
 /-- 每一行都在行映射的像里。 -/
 theorem rowSpan_le_range (M : Matrix n m K) :
@@ -59,6 +62,8 @@ theorem mem_rowSpan_iff_exists_vecMul (M : Matrix n m K) (w : m → K) :
     exact ⟨u, hu⟩
   · rintro ⟨u, rfl⟩
     exact ⟨u, rfl⟩
+
+end VecMul
 
 /-- **沙包**：`L0` 的行空间包含在 `[L0; R]` 的行空间里。 -/
 theorem rowSpan_fromRows_left (L0 : Matrix n0 m K) (R : Matrix r m K) :
